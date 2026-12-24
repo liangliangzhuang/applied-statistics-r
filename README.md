@@ -20,6 +20,6 @@
 
 ## 课后习题和课件
 
-资源 v1.1 收录[全书 135 道习题与参考答案](https://liangliangzhuang.github.io/applied-statistics-r/#exercises)。每章提供题目导航、可展开的答案和单章 PDF。引用单题时可用[第 5 章第 2 题](https://liangliangzhuang.github.io/applied-statistics-r/exercises/ch05.html#q02)这样的链接。PDF 页脚保留原册页码，页面链接按分章 PDF 的实际位置跳转。
+资源 v1.2 收录[全书 135 道习题与参考答案](https://liangliangzhuang.github.io/applied-statistics-r/#exercises)。[全书合订 PDF](https://liangliangzhuang.github.io/applied-statistics-r/exercises/all.pdf) 和分章 PDF 均按习题、同号答案的顺序编排。网页保留逐题展开功能。引用单题时可用[第 5 章第 2 题](https://liangliangzhuang.github.io/applied-statistics-r/exercises/ch05.html#q02)这样的链接。分章 PDF 页脚保留合订版页码，页面链接按分章 PDF 的实际位置跳转。
 
 [教学课件](https://liangliangzhuang.github.io/applied-statistics-r/#slides)按章预留，待发布。

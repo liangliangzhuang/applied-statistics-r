@@ -7,7 +7,7 @@
 <title>第 10 章　R 语言编程进阶 · 习题与答案</title>
 <meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../site.css?v=11">
+<link rel="stylesheet" href="../site.css?v=12">
 <script defer src="practice.js"></script>
 </head>
 <body>
@@ -19,14 +19,14 @@
 
 <main class="wrap inner workbook">
 <a class="back" href="../index.html#exercises">← 全部习题与答案</a>
-<div class="title"><div><div class="kicker">第 10 章　/　课后习题</div><h1>R 语言编程进阶</h1></div><a class="fill" href="ch10.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="title"><div><div class="kicker">第 10 章　/　课后习题</div><h1>R 语言编程进阶</h1></div><a class="fill" href="ch10.pdf?v=12" download>下载本章习题与答案 ↓</a></div>
 <div class="related"><span>共 10 题</span><a href="../index.html#ch10">回到本章学习 →</a><a href="../downloads/ch10.zip" download>本章实验包 ↓</a></div>
 <div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>提取与列表</span></a><a href="#q02"><b>02</b><span>作用域</span></a><a href="#q03"><b>03</b><span>输入检查</span></a><a href="#q04"><b>04</b><span>重复计算</span></a><a href="#q05"><b>05</b><span>模拟误差</span></a><a href="#q06"><b>06</b><span>区间覆盖率</span></a><a href="#q07"><b>07</b><span>自助法</span></a><a href="#q08"><b>08</b><span>组间斜率</span></a><a href="#q09"><b>09</b><span>错误捕获</span></a><a href="#q10"><b>10</b><span>批量函数</span></a></div></aside>
 <div class="items"><div class="notice"><p>涉及 R 操作的习题，应给出主要代码、必要的图表及对结果的解释。进行随机模拟时，应注明随机种子、样本量和重复次数。需要修改原始数据时，请在副本中进行。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。先执行 <code>source("start.R", encoding="UTF-8")</code>。</p></div>
 <section id="q01" class="problem">
-<h2><a href="#q01">第 1 题</a>提取与列表</h2>
+<h2><a href="#q01">习题 1</a>提取与列表</h2>
 <div class="prompt"><p>第 10.1 节中的数据框 <code>quality_b</code> 记录了生产线 B 各批次的合格状态。比较 <code>quality_b["passed"]</code> 和 <code>quality_b[["passed"]]</code> 所得对象的类型与结构。若要将批次明细表、可判定批次数和合格率保存在同一个对象中，为什么可以使用列表？试建立该列表，并从中提取合格率。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>先查看两种提取结果，再把原表、可判定批次数及合格率保存在同一列表中。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>quality_b &lt;- data.frame(batch_id=c(&quot;B003&quot;,&quot;B004&quot;,&quot;B007&quot;,&quot;B010&quot;),
+<details class="answer"><summary><span>答案 1</span></summary><div class="solution"><p>先查看两种提取结果，再把原表、可判定批次数及合格率保存在同一列表中。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>quality_b &lt;- data.frame(batch_id=c(&quot;B003&quot;,&quot;B004&quot;,&quot;B007&quot;,&quot;B010&quot;),
                         passed=c(NA,TRUE,FALSE,TRUE))
 str(quality_b[&quot;passed&quot;])
 b &lt;- quality_b[[&quot;passed&quot;]]
@@ -37,11 +37,11 @@ result$rate</code></pre></details><pre tabindex="0" class="output"><code>&#x27;d
  $ passed: logi  NA TRUE FALSE TRUE
  logi [1:4] NA TRUE FALSE TRUE
 [1] 0.666667</code></pre><p>单中括号保留一列数据框，双中括号返回逻辑向量。列表可同时保存明细、数量和比例。已知状态 3 批，其中 2 批合格，取列表的 rate 元素得 2/3。</p><p>列表各元素可以有不同的数据类型、维数和长度，且可按名称提取。</p>
-<a class="readpdf" href="ch10.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=1" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q02" class="problem">
-<h2><a href="#q02">第 2 题</a>作用域</h2>
+<h2><a href="#q02">习题 2</a>作用域</h2>
 <div class="prompt"><p>将第 10.1 节中的全局变量 <code>default_tax_rate</code> 由 0.13 改为 0.09。对于不含税价格为 100 元的商品，分别写出 <code>add_tax_implicit(100)</code>、<code>add_tax(100)</code> 和 <code>add_tax(100, tax_rate = default_tax_rate)</code> 的预期结果，再运行代码加以核对。结合参数的默认值和变量的作用域，解释三次调用所得的结果。若在 <code>add_tax_implicit()</code> 的函数体开头加入 <code>default_tax_rate &lt;- 0.05</code>，再次调用 <code>add_tax_implicit(100)</code> 后，函数的返回值和全局变量的值各是多少？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>按含税价格等于不含税价格乘以一加税率计算。第一种调用在外部查找税率，第二种采用函数定义中的默认值，第三种显式传入当前税率，故预期依次为 109、113 和 109 元。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>default_tax_rate &lt;- .09
+<details class="answer"><summary><span>答案 2</span></summary><div class="solution"><p>按含税价格等于不含税价格乘以一加税率计算。第一种调用在外部查找税率，第二种采用函数定义中的默认值，第三种显式传入当前税率，故预期依次为 109、113 和 109 元。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>default_tax_rate &lt;- .09
 c(add_tax_implicit(100),add_tax(100),
   add_tax(100,tax_rate=default_tax_rate))
 local_price &lt;- function(price) {
@@ -50,14 +50,14 @@ local_price &lt;- function(price) {
 }
 c(local_price(100),default_tax_rate)</code></pre></details><pre tabindex="0" class="output"><code>[1] 109 113 109
 [1] 105.00   0.09</code></pre><p>在副本函数内赋值使局部同名变量优先被使用，故返回 105 元，函数外的税率仍为 0.09。</p>
-<a class="readpdf" href="ch10.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=2" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q03" class="problem">
-<h2><a href="#q03">第 3 题</a>输入检查</h2>
+<h2><a href="#q03">习题 3</a>输入检查</h2>
 <div class="prompt"><p>使用第 10.3 节中加入输入检查后的函数 <code>summarise_numeric()</code>，分别处理以下八种输入。</p>
 <p><code>c(2, 4, 6)</code>，<code>c(2, NA, 6)</code>，<code>c(NA_real_, NA_real_)</code>，<code>c(2, NA)</code>，<code>c(2, 4, Inf)</code>，<code>c("2", "4")</code>，<code>c(5, 5, 5)</code>，<code>matrix(1:4, nrow = 2)</code>。</p>
 <p>（1）先判断哪些输入能够得到统计结果，再利用 <code>tryCatch()</code> 或 <code>safely()</code> 逐项验证，将各项输入、预期结果、实际结果或错误信息列入同一张表中。</p>
 <p>（2）只有一个有效观测值与多个有效观测值完全相同这两种情形，在计算样本标准差时有何区别？若只需计算均值，函数对有效观测数的要求应如何调整？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）预期第 1、2、7 项可算。先检查是否为非空实数向量，再排除缺失，检查有效个数与有限性。保留错误信息可避免第一次失败就中断后续任务。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>inputs &lt;- list(c(2,4,6),c(2,NA,6),c(NA_real_,NA_real_),
+<details class="answer"><summary><span>答案 3</span></summary><div class="solution"><p>（1）预期第 1、2、7 项可算。先检查是否为非空实数向量，再排除缺失，检查有效个数与有限性。保留错误信息可避免第一次失败就中断后续任务。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>inputs &lt;- list(c(2,4,6),c(2,NA,6),c(NA_real_,NA_real_),
   c(2,NA),c(2,4,Inf),c(&quot;2&quot;,&quot;4&quot;),c(5,5,5),matrix(1:4,2))
 check &lt;- function(x) tryCatch({
   z &lt;- summarise_numeric(x)
@@ -80,13 +80,13 @@ data.frame(input=c(&quot;2,4,6&quot;,&quot;2,NA,6&quot;,&quot;NA,NA&quot;,&quot;
 6    text       FALSE     FALSE x 必须是非空的一维实数向量。
 7   5,5,5        TRUE      TRUE         mean 5.000, sd 0.000
 8  matrix       FALSE     FALSE x 必须是非空的一维实数向量。</code></pre><p>（2）一个有效值使样本方差的分母 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> 为零。多个相同值的离差平方和为零，但分母为正，所以样本标准差为零。只算均值可将要求改为至少一个非缺失有限值。</p>
-<a class="readpdf" href="ch10.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=2" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q04" class="problem">
-<h2><a href="#q04">第 4 题</a>重复计算</h2>
+<h2><a href="#q04">习题 4</a>重复计算</h2>
 <div class="prompt"><p>选取 <code>mtcars</code> 数据集中的燃油效率（<code>mpg</code>）、马力（<code>hp</code>）、车重（<code>wt</code>）和排量（<code>disp</code>），完成下列计算。</p>
 <p>（1）分别利用 <code>for</code> 循环、<code>lapply()</code> 和 <code>purrr::map()</code> 对各列调用 <code>summarise_numeric()</code>，将三种方法的结果分别整理为每个变量占一行的数据框，并用 <code>all.equal()</code> 核对结果。</p>
 <p>（2）若只需计算各变量的均值，分别使用 <code>vapply()</code> 和 <code>purrr::map_dbl()</code> 完成计算。若要判断每款汽车的燃油效率是否达到全部车型的平均水平，怎样利用向量化运算完成？说明这两项计算所得向量的长度及各元素的含义。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）保持列顺序一致，给循环结果设置与原表相同的名称，以变量名作为行的标识。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>v &lt;- mtcars[c(&quot;mpg&quot;,&quot;hp&quot;,&quot;wt&quot;,&quot;disp&quot;)]
+<details class="answer"><summary><span>答案 4</span></summary><div class="solution"><p>（1）保持列顺序一致，给循环结果设置与原表相同的名称，以变量名作为行的标识。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>v &lt;- mtcars[c(&quot;mpg&quot;,&quot;hp&quot;,&quot;wt&quot;,&quot;disp&quot;)]
 u &lt;- setNames(vector(&quot;list&quot;,ncol(v)),names(v))
 for(j in seq_along(v)) u[[j]] &lt;- summarise_numeric(v[[j]])
 tab &lt;- function(x) as.data.frame(dplyr::bind_rows(x,.id=&quot;var&quot;))
@@ -116,13 +116,13 @@ c(length(above),sum(above))</code></pre></details><pre tabindex="0" class="outpu
       mpg        hp        wt      disp
  20.09062 146.68750   3.21725 230.72188
 [1] 32 14</code></pre><p>共有 32 个判断，其中 14 款车的燃油效率达到或超过全体平均数。</p>
-<a class="readpdf" href="ch10.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=4" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q05" class="problem">
-<h2><a href="#q05">第 5 题</a>模拟误差</h2>
+<h2><a href="#q05">习题 5</a>模拟误差</h2>
 <div class="prompt"><p>利用例 10.7 中的函数 <code>simulate_pi_path()</code>，独立进行 100 次模拟，每次使用不同的随机种子，投点 10 000 次。</p>
 <p>（1）在每次模拟中，分别记录累计投点 1 000 次和 10 000 次时圆周率的估计值及模拟标准误。对两种投点次数，分别计算 100 个估计值的样本标准差，并与相应的模拟标准误的平均值进行比较。</p>
 <p>（2）在这 100 次模拟中，有多少次在投点次数由 1 000 增至 10 000 后，估计值的绝对误差反而增大？结合第（1）问的结果，说明增加投点次数对估计精度的影响。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）每次用同一条模拟路径的两个位置作比较。若圆内比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math>，圆周率估计为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mover><mi>p</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">4\hat p</annotation></semantics></math>，估计的模拟标准误为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msqrt><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">4\sqrt{\hat p(1-\hat p)/n}</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>a &lt;- sapply(1:100,function(i) {
+<details class="answer"><summary><span>答案 5</span></summary><div class="solution"><p>（1）每次用同一条模拟路径的两个位置作比较。若圆内比例为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math>，圆周率估计为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mover><mi>p</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">4\hat p</annotation></semantics></math>，估计的模拟标准误为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msqrt><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">4\sqrt{\hat p(1-\hat p)/n}</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>a &lt;- sapply(1:100,function(i) {
   d &lt;- simulate_pi_path(10000,i)
   k &lt;- c(1000,10000)
   c(d$pi_estimate[k],d$estimated_mc_se[k])
@@ -133,13 +133,13 @@ sum(abs(a[2,]-pi)&gt;abs(a[1,]-pi))</code></pre></details><pre tabindex="0" clas
 [1,]  1000 0.0517768 0.0519471
 [2,] 10000 0.0172573 0.0164209
 [1] 17</code></pre><p>（2）100 次估计的样本标准差衡量实际的重复波动，平均模拟标准误是从各次投点资料估算的波动。两者较接近。</p><p>种子依次为 1 至 100。在 1000、10000 点处，估计值标准差为 0.05178、0.01726，平均模拟标准误为 0.05195、0.01642。17 次的绝对误差反而增加。增加投点数改善整体精度，不能保证每条轨迹都更接近真值。</p>
-<a class="readpdf" href="ch10.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=5" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q06" class="problem">
-<h2><a href="#q06">第 6 题</a>区间覆盖率</h2>
+<h2><a href="#q06">习题 6</a>区间覆盖率</h2>
 <div class="prompt"><p>按照例 10.8 的方法，从正态总体 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>50</mn><mo>,</mo><msup><mn>10</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(50,10^2)</annotation></semantics></math> 中反复独立抽取样本，按总体方差未知的情形构造总体均值的 95% 置信区间。</p>
 <p>（1）固定样本量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">n=25</annotation></semantics></math>，分别根据前 100 次、前 1 000 次和全部 10 000 次抽样的结果估计覆盖率。为什么各次估计结果不一定恰好等于 95%？</p>
 <p>（2）将样本量改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n=100</annotation></semantics></math>，重复抽样 10 000 次。比较两种样本量下置信区间的平均长度和覆盖比例。增加每次抽样的样本量与增加重复抽样次数，对区间长度和覆盖率估计精度的影响有何不同？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mi>t</mi><mn>0.975</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">h=t_{0.975}(n-1)s/\sqrt n</annotation></semantics></math> 计算半宽。每次检查 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mn>50</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">|\bar x-50|\le h</annotation></semantics></math> 是否成立，取逻辑值的平均数估计覆盖率。前两种重复次数使用同一批模拟的前缀。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>study &lt;- function(n) {
+<details class="answer"><summary><span>答案 6</span></summary><div class="solution"><p>用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mi>t</mi><mn>0.975</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>s</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">h=t_{0.975}(n-1)s/\sqrt n</annotation></semantics></math> 计算半宽。每次检查 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mn>50</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">|\bar x-50|\le h</annotation></semantics></math> 是否成立，取逻辑值的平均数估计覆盖率。前两种重复次数使用同一批模拟的前缀。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>study &lt;- function(n) {
   set.seed(2026)
   r &lt;- replicate(10000,{
     x &lt;- rnorm(n,50,10)
@@ -152,13 +152,13 @@ sum(abs(a[2,]-pi)&gt;abs(a[1,]-pi))</code></pre></details><pre tabindex="0" clas
 rbind(n25=study(25),n100=study(100))</code></pre></details><pre tabindex="0" class="output"><code>                        length
 n25  0.95 0.947 0.9517 8.17081
 n100 0.96 0.946 0.9489 3.95582</code></pre><p>种子 2026。n=25 时前 100、1000、10000 次覆盖率为 95.00%、94.70%、95.17%，平均长度 8.171。n=100 时全部覆盖率 94.89%，平均长度 3.956。样本量影响区间长度，重复次数影响覆盖率估计的精度。</p><p>重复 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 次时，覆盖率的模拟标准误约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>0.95</mn><mo>×</mo><mn>0.05</mn><mi>/</mi><mi>B</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{0.95\times0.05/B}</annotation></semantics></math>，故有限次估计不必恰为 95%。</p>
-<a class="readpdf" href="ch10.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=6" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q07" class="problem">
-<h2><a href="#q07">第 7 题</a>自助法</h2>
+<h2><a href="#q07">习题 7</a>自助法</h2>
 <div class="prompt"><p>利用例 10.9 中 15 名职工的通勤时间数据，分别进行 2 000 次和 10 000 次有放回重抽样，估计样本均值的标准误，并用百分位法构造总体平均通勤时间的 95% 置信区间。</p>
 <p>（1）将两次计算所得的自助标准误和置信区间列入同一张表中。增加重抽样次数能否达到增加受访职工人数的效果？说明理由。</p>
 <p>（2）若这 15 条记录来自同一名职工连续 15 个工作日的通勤时间，研究对象和观测值之间的关系发生了什么变化？直接沿用原来的重抽样方法可能存在哪些问题？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>每次从 15 人中等概率有放回抽取 15 人，计算一个均值。用这些均值的样本标准差估计标准误，用 2.5% 和 97.5% 分位数作区间端点。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>boot &lt;- function(B) {
+<details class="answer"><summary><span>答案 7</span></summary><div class="solution"><p>每次从 15 人中等概率有放回抽取 15 人，计算一个均值。用这些均值的样本标准差估计标准误，用 2.5% 和 97.5% 分位数作区间端点。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>boot &lt;- function(B) {
   set.seed(2026)
   x &lt;- commute_time_minutes
   z &lt;- replicate(B,mean(sample(x,length(x),replace=TRUE)))
@@ -167,13 +167,13 @@ n100 0.96 0.946 0.9489 3.95582</code></pre><p>种子 2026。n=25 时前 100、10
 rbind(boot(2000),boot(10000))</code></pre></details><pre tabindex="0" class="output"><code>         B mean      se    2.5%   97.5%
 [1,]  2000 35.2 2.72628 30.2650 40.8000
 [2,] 10000 35.2 2.69155 30.2667 40.7333</code></pre><p>种子 2026，原均值 35.2 分钟。2000 次标准误 2.726，区间 [30.265,40.800]。10000 次为 2.692、[30.267,40.733]。重抽样不能增加独立受访人数。同一人的连续记录可能相关，可考虑分块抽样，推断范围也应改变。</p><p>后一情形的研究对象是该职工在相应时期的通勤时间。普通重抽样破坏日期间相关性，不能用来推断不同职工间的差异。</p>
-<a class="readpdf" href="ch10.pdf#page=5" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=7" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q08" class="problem">
-<h2><a href="#q08">第 8 题</a>组间斜率</h2>
+<h2><a href="#q08">习题 8</a>组间斜率</h2>
 <div class="prompt"><p>按照第 10.5 节的方法，将 <code>mtcars</code> 中的汽车按气缸数分组，分别建立燃油效率关于车重的一元线性回归模型，显著性水平取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>。</p>
 <p>（1）提取各组的样本量、车重回归系数的估计值、标准误及 95% 置信区间，并利用 <code>coef()</code> 和 <code>confint()</code> 核对提取结果。比较 6 缸组和 8 缸组。前者的斜率估计值绝对值较大，为什么后者的斜率检验反而得到较小的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 值？</p>
 <p>（2）有人认为，8 缸组的回归斜率显著异于 0，而 6 缸组的不显著，因此两组的总体回归斜率存在显著差异。试仅选取这两组数据，利用车重与组别的交互项检验这一判断。写出原假设，说明检验所依据的假定，并解释检验结果。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）在各气缸数组内分别拟合模型，从结果中提取斜率及区间，再用基础函数核对。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>groups &lt;- split(car_data,car_data$cylinders)
+<details class="answer"><summary><span>答案 8</span></summary><div class="solution"><p>（1）在各气缸数组内分别拟合模型，从结果中提取斜率及区间，再用基础函数核对。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>groups &lt;- split(car_data,car_data$cylinders)
 fits &lt;- lapply(groups,fit_group_model)
 info &lt;- function(g) {
   a &lt;- broom::tidy(g,conf.int=TRUE)[2,]
@@ -194,13 +194,13 @@ confint(m)[4,]</code></pre></details><pre tabindex="0" class="output"><code>  Es
   0.587668   2.181488   0.269389   0.790873
    2.5 %   97.5 %
 -4.01487  5.19020 </code></pre><p>假定组内线性关系成立、误差独立正态且方差相等。差值约为 0.588，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.791</mn></mrow><annotation encoding="application/x-tex">p=0.791</annotation></semantics></math>，不足以认为两斜率不同。两次单独检验各自与零比较，不能替代组间检验。</p>
-<a class="readpdf" href="ch10.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=8" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q09" class="problem">
-<h2><a href="#q09">第 9 题</a>错误捕获</h2>
+<h2><a href="#q09">习题 9</a>错误捕获</h2>
 <div class="prompt"><p>保留第 10.5 节中三个组的原始数据，另以 4 缸组的数据建立三个副本。在第一个副本中删除车重变量，第二个副本中仅保留前 3 条记录，第三个副本中将所有车型的车重改为该组的平均车重。</p>
 <p>（1）将三个测试任务穿插在原有的分组建模任务中，利用 <code>safely()</code> 和 <code>map()</code> 批量拟合模型，列出各项任务的名称、执行状态及错误信息。</p>
 <p>（2）利用 <code>stopifnot()</code> 检查未能完成拟合的是否恰好为三个测试任务，并核对其余三组的斜率估计值与第 8 题第（1）问的结果是否一致。为什么只核对拟合成功的模型个数还不够？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）保留三个原始分组，另建三个失败任务。用 safely 保留结果和错误，避免整个列表因单组错误而停止。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>a &lt;- groups[[1]]
+<details class="answer"><summary><span>答案 9</span></summary><div class="solution"><p>（1）保留三个原始分组，另建三个失败任务。用 safely 保留结果和错误，避免整个列表因单组错误而停止。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>a &lt;- groups[[1]]
 tasks &lt;- list(g4=a,no_wt=subset(a,select=-weight_1000_lb),
   g6=groups[[2]],few=head(a,3),g8=groups[[3]],
   flat=transform(a,weight_1000_lb=mean(weight_1000_lb)))
@@ -224,15 +224,15 @@ b &lt;- vapply(z[c(&quot;g4&quot;,&quot;g6&quot;,&quot;g8&quot;)],function(v) co
 stopifnot(isTRUE(all.equal(unname(b),unname(est[,&quot;b&quot;]))))
 b</code></pre></details><pre tabindex="0" class="output"><code>      g4       g6       g8
 -5.64703 -2.78011 -2.19244 </code></pre><p>缺列、样本量不足和解释变量无变异分别触发输入检查。若正常组误失败且测试组误通过，成功数仍可能为 3，故只核对数量不够。</p>
-<a class="readpdf" href="ch10.pdf#page=7" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=9" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q10" class="problem">
-<h2><a href="#q10">第 10 题</a>批量函数</h2>
+<h2><a href="#q10">习题 10</a>批量函数</h2>
 <div class="prompt"><p>在第 9 题的基础上，编写一个批量拟合回归模型的函数。以带有任务名称的分组数据列表为输入，返回一个包含以下三个元素的列表。</p>
 <p>（1）<code>results</code>，保存拟合成功的各组名称、有效观测数、斜率估计值及其 95% 置信区间。</p>
 <p>（2）<code>status</code>，保存全部任务的名称、执行状态和错误信息。</p>
 <p>（3）<code>metadata</code>，记录数据来源、分组依据、模型公式、R 及主要程序包的版本。</p>
 <p>对同一组输入连续调用该函数两次，核对两次返回的统计结果和任务执行状态是否一致。若要根据返回的列表编写分析报告，应如何利用这三个元素说明分析方法、计算结果及未能纳入比较的组别？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>保留第 9 题的安全拟合函数和状态整理函数。结果表仅汇总成功模型，状态表保留所有任务。先建零行结果表以处理全部失败的情形。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>batch &lt;- function(tasks) {
+<details class="answer"><summary><span>答案 10</span></summary><div class="solution"><p>保留第 9 题的安全拟合函数和状态整理函数。结果表仅汇总成功模型，状态表保留所有任务。先建零行结果表以处理全部失败的情形。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>batch &lt;- function(tasks) {
   stopifnot(is.list(tasks),!is.null(names(tasks)),
             !anyNA(names(tasks)),all(nzchar(names(tasks))),!anyDuplicated(names(tasks)))
   z &lt;- purrr::map(tasks,safe)
@@ -286,7 +286,7 @@ c(fitted=nrow(bad$results),failed=sum(!bad$status$ok))
 identical(names(bad$results),names(out$results))</code></pre></details><pre tabindex="0" class="output"><code>fitted failed
      0      3
 [1] TRUE</code></pre><p>结果表有 0 行，状态表仍保留 3 条失败记录。这样，即使所有任务都失败，也可以由状态表查明原因，不会把空表解释为没有待分析的分组。</p><p>报告的方法部分根据 metadata 注明数据来源、变量单位和软件环境。根据 results 报告各组斜率与区间，依据 status 列出未纳入的任务及其原因。重复调用一致只说明本次计算可复现，仍需第 9 题的独立核对。</p>
-<a class="readpdf" href="ch10.pdf#page=8" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch10.pdf?v=12#page=10" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section></div></div>
 <div class="next"><a href="ch09.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch11.html">下一章习题 →</a></div></main>
 <footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

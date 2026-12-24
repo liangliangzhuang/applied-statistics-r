@@ -7,7 +7,7 @@
 <title>第 1 章　绪论 · 习题与答案</title>
 <meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../site.css?v=11">
+<link rel="stylesheet" href="../site.css?v=12">
 <script defer src="practice.js"></script>
 </head>
 <body>
@@ -19,73 +19,73 @@
 
 <main class="wrap inner workbook">
 <a class="back" href="../index.html#exercises">← 全部习题与答案</a>
-<div class="title"><div><div class="kicker">第 1 章　/　课后习题</div><h1>绪论</h1></div><a class="fill" href="ch01.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="title"><div><div class="kicker">第 1 章　/　课后习题</div><h1>绪论</h1></div><a class="fill" href="ch01.pdf?v=12" download>下载本章习题与答案 ↓</a></div>
 <div class="related"><span>共 10 题</span><a href="../index.html#ch01">回到本章学习 →</a><a href="../downloads/ch01.zip" download>本章实验包 ↓</a></div>
 <div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>周末调查</span></a><a href="#q02"><b>02</b><span>顾客构成</span></a><a href="#q03"><b>03</b><span>反推组均值</span></a><a href="#q04"><b>04</b><span>覆盖偏差</span></a><a href="#q05"><b>05</b><span>量表可比性</span></a><a href="#q06"><b>06</b><span>培训效果</span></a><a href="#q07"><b>07</b><span>预测评价</span></a><a href="#q08"><b>08</b><span>统计史举例</span></a><a href="#q09"><b>09</b><span>复现与效度</span></a><a href="#q10"><b>10</b><span>方案举例</span></a></div></aside>
 <div class="items"><div class="notice"><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。</p></div>
 <section id="q01" class="problem">
-<h2><a href="#q01">第 1 题</a>周末调查</h2>
+<h2><a href="#q01">习题 1</a>周末调查</h2>
 <div class="prompt"><p>某商场希望了解周末到店顾客的购物体验。说明调查对象、调查时间和需要记录的主要变量，提出两个研究问题，分别说明如何运用描述统计和推断统计加以研究。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>以某商场一个指定周末营业时间内的到店顾客为调查对象。若考察每名顾客的体验，多次到店者只登记一次。调查应覆盖两天的不同营业时段，不能只在收银台抽取已经购物的顾客。记录到店时段、购物与否、等候时间、满意程度等。</p><p>（1）各时段的等候时间有何差别？先在样本中按时段列出人数、中位数和四分位距，绘制并列箱线图。这是对已有资料的描述。</p><p>（2）全体到店顾客中满意者占多大比例？事先规定哪些等级算作满意。分时段抽样，按各时段实际客流量加权，用样本满意率估计总体满意率，并按抽样设计估计标准误。若要推及一般周末，还应抽取多个周末。</p>
-<a class="readpdf" href="ch01.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 1</span></summary><div class="solution"><p>以某商场一个指定周末营业时间内的到店顾客为调查对象。若考察每名顾客的体验，多次到店者只登记一次。调查应覆盖两天的不同营业时段，不能只在收银台抽取已经购物的顾客。记录到店时段、购物与否、等候时间、满意程度等。</p><p>（1）各时段的等候时间有何差别？先在样本中按时段列出人数、中位数和四分位距，绘制并列箱线图。这是对已有资料的描述。</p><p>（2）全体到店顾客中满意者占多大比例？事先规定哪些等级算作满意。分时段抽样，按各时段实际客流量加权，用样本满意率估计总体满意率，并按抽样设计估计标准误。若要推及一般周末，还应抽取多个周末。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=1" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q02" class="problem">
-<h2><a href="#q02">第 2 题</a>顾客构成</h2>
+<h2><a href="#q02">习题 2</a>顾客构成</h2>
 <div class="prompt"><p>根据表 1.2，假定第三季度受访顾客中新顾客占 30%，两类顾客的平均得分与前两季度相同。计算第三季度受访顾客的平均得分，并说明与第二季度相比，平均得分的变化是怎样产生的。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>设新顾客所占的比重为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>。两类顾客的平均得分分别为 4.0 和 4.5，因而全体受访顾客的平均得分为</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>4.0</mn><mi>w</mi><mo>+</mo><mn>4.5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4.5</mn><mo>−</mo><mn>0.5</mn><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar x=4.0w+4.5(1-w)=4.5-0.5w.</annotation></semantics></math></p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>w &lt;- c(Q2 = 0.40, Q3 = 0.30)
+<details class="answer"><summary><span>答案 2</span></summary><div class="solution"><p>设新顾客所占的比重为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>。两类顾客的平均得分分别为 4.0 和 4.5，因而全体受访顾客的平均得分为</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>4.0</mn><mi>w</mi><mo>+</mo><mn>4.5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4.5</mn><mo>−</mo><mn>0.5</mn><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar x=4.0w+4.5(1-w)=4.5-0.5w.</annotation></semantics></math></p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>w &lt;- c(Q2 = 0.40, Q3 = 0.30)
 score &lt;- 4*w + 4.5*(1-w)
 score
 diff(score)</code></pre></details><pre tabindex="0" class="output"><code>  Q2   Q3
 4.30 4.35
   Q3
 0.05 </code></pre><p>第三季度平均得分为 4.35 分，较第二季度提高 0.05 分。新顾客的平均得分较低，其比重下降了 10 个百分点，因而总平均数提高。两组平均得分均未改变，不能据此认定服务质量有所提高。</p>
-<a class="readpdf" href="ch01.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch01.pdf?v=12#page=1" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q03" class="problem">
-<h2><a href="#q03">第 3 题</a>反推组均值</h2>
+<h2><a href="#q03">习题 3</a>反推组均值</h2>
 <div class="prompt"><p>若第二季度受访顾客中新、老顾客各占一半，老顾客的平均得分仍为 4.5 分，全部受访顾客的平均得分为 4.3 分，求新顾客的平均得分。比较本题与表 1.2 中第二季度的结果，说明仅报告平均得分可能遗漏哪些信息。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>设新顾客平均得分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。由两类顾客各占一半，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi>x</mi><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>4.5</mn><mo>=</mo><mn>4.3</mn></mrow><annotation encoding="application/x-tex">0.5x+0.5\times4.5=4.3</annotation></semantics></math>。移项后有</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>4.3</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mn>4.5</mn></mrow><mn>0.5</mn></mfrac><mo>=</mo><mn>4.1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x=\frac{4.3-0.5\times4.5}{0.5}=4.1.</annotation></semantics></math></p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>x &lt;- (4.3 - 0.5*4.5)/0.5
+<details class="answer"><summary><span>答案 3</span></summary><div class="solution"><p>设新顾客平均得分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。由两类顾客各占一半，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mi>x</mi><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>4.5</mn><mo>=</mo><mn>4.3</mn></mrow><annotation encoding="application/x-tex">0.5x+0.5\times4.5=4.3</annotation></semantics></math>。移项后有</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mn>4.3</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mn>4.5</mn></mrow><mn>0.5</mn></mfrac><mo>=</mo><mn>4.1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x=\frac{4.3-0.5\times4.5}{0.5}=4.1.</annotation></semantics></math></p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>x &lt;- (4.3 - 0.5*4.5)/0.5
 c(new = x, original = 0.4*4 + 0.6*4.5,
   regrouped = 0.5*x + 0.5*4.5)</code></pre></details><pre tabindex="0" class="output"><code>      new  original regrouped
       4.1       4.3       4.3 </code></pre><p>两种情形下总平均数都是 4.3 分。与教材表中第二季度相比，新顾客所占比重由 40% 提高到 50%，新顾客平均得分也提高了 0.1 分。报告总平均数时，还应列出各组人数或比重及组平均数。</p>
-<a class="readpdf" href="ch01.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch01.pdf?v=12#page=2" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q04" class="problem">
-<h2><a href="#q04">第 4 题</a>覆盖偏差</h2>
+<h2><a href="#q04">习题 4</a>覆盖偏差</h2>
 <div class="prompt"><p>某平台依据 50 万名活跃用户的评价估计全体购买者的满意度。哪些购买者可能未被包括在内？再增加 10 万名活跃用户的评价，能否解决这一问题？试提出一种改进调查的方法。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>总体是调查期内的全体购买者。活跃且愿意评价的用户才有机会进入现有样本。很少登录、停止使用平台以及购买后未评价的用户可能被遗漏，他们的满意程度可能与活跃用户不同。</p><p>把样本量由 50 万增加到 60 万可以减小部分随机波动，却不能使未覆盖者有机会入样。可按购买者编号合并订单，以全部购买者为抽样框，按购买频次分层随机抽样。对未答者适当追访，按各层购买者人数计算加权满意率。</p>
-<a class="readpdf" href="ch01.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 4</span></summary><div class="solution"><p>总体是调查期内的全体购买者。活跃且愿意评价的用户才有机会进入现有样本。很少登录、停止使用平台以及购买后未评价的用户可能被遗漏，他们的满意程度可能与活跃用户不同。</p><p>把样本量由 50 万增加到 60 万可以减小部分随机波动，却不能使未覆盖者有机会入样。可按购买者编号合并订单，以全部购买者为抽样框，按购买频次分层随机抽样。对未答者适当追访，按各层购买者人数计算加权满意率。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=3" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q05" class="problem">
-<h2><a href="#q05">第 5 题</a>量表可比性</h2>
+<h2><a href="#q05">习题 5</a>量表可比性</h2>
 <div class="prompt"><p>某门店从第二季度起将满意度量表由 5 级改为 10 级。把第二季度的得分除以 2，能否直接与第一季度比较？请从等级含义、评分起点和调查对象等方面说明理由。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>若两种量表都从 1 开始，10 级量表除以 2 后的范围为 0.5 至 5，最低等级与原量表不对应。即使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">y=1+4(x-1)/9</annotation></semantics></math> 将两个端点对齐，也不能保证“满意”等等级含义相同，更不能保证相邻等级的间距相等。</p><p>可在量表更替时抽取一批顾客，同时保留两种量表，随机安排作答顺序，比较相同顾客的评分对应关系。还应按相同标准抽取调查对象，核对新老顾客构成和调查时段。</p>
-<a class="readpdf" href="ch01.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 5</span></summary><div class="solution"><p>若两种量表都从 1 开始，10 级量表除以 2 后的范围为 0.5 至 5，最低等级与原量表不对应。即使用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">y=1+4(x-1)/9</annotation></semantics></math> 将两个端点对齐，也不能保证“满意”等等级含义相同，更不能保证相邻等级的间距相等。</p><p>可在量表更替时抽取一批顾客，同时保留两种量表，随机安排作答顺序，比较相同顾客的评分对应关系。还应按相同标准抽取调查对象，核对新老顾客构成和调查时段。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=3" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q06" class="problem">
-<h2><a href="#q06">第 6 题</a>培训效果</h2>
+<h2><a href="#q06">习题 6</a>培训效果</h2>
 <div class="prompt"><p>某企业发现参加售后培训的员工所服务的顾客平均评分较高。试举出两种可能的解释，并设计一种比较方案，考察培训对服务质量的影响。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>一种解释是培训改善了处理投诉的能力，另一种解释是经验丰富、原来评分就高的员工更容易获得培训机会。两者均可产生题述现象。</p><p>可在同一门店内按工龄分层，随机将员工分为先培训组和延后培训组。培训前后用同一量表调查两组顾客。用先培训组评分的前后差减去同期延后培训组的前后差，并报告估计的不确定性。同一员工服务的多名顾客的评分可能相关，比较时可先按员工汇总。</p>
-<a class="readpdf" href="ch01.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 6</span></summary><div class="solution"><p>一种解释是培训改善了处理投诉的能力，另一种解释是经验丰富、原来评分就高的员工更容易获得培训机会。两者均可产生题述现象。</p><p>可在同一门店内按工龄分层，随机将员工分为先培训组和延后培训组。培训前后用同一量表调查两组顾客。用先培训组评分的前后差减去同期延后培训组的前后差，并报告估计的不确定性。同一员工服务的多名顾客的评分可能相关，比较时可先按员工汇总。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=3" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q07" class="problem">
-<h2><a href="#q07">第 7 题</a>预测评价</h2>
+<h2><a href="#q07">习题 7</a>预测评价</h2>
 <div class="prompt"><p>某企业保存了连续 5 年的月销售额资料，拟据此预测未来一年的月销售额。如何利用现有资料初步评价预测方法？说明用于建立预测模型的资料和用于评价预测效果的资料应如何安排。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>按时间顺序将 60 个月分为前 48 个月和后 12 个月。用前者估计模型，在第 48 个月末一次预测后 12 个月，不得用验证期资料重新确定该次预测的模型参数。</p><p>若销售额有年内季节性，可用上年同月值作比较基准。下面的函数以实际值减去预测值为误差。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>evaluate &lt;- function(y, pred) {
+<details class="answer"><summary><span>答案 7</span></summary><div class="solution"><p>按时间顺序将 60 个月分为前 48 个月和后 12 个月。用前者估计模型，在第 48 个月末一次预测后 12 个月，不得用验证期资料重新确定该次预测的模型参数。</p><p>若销售额有年内季节性，可用上年同月值作比较基准。下面的函数以实际值减去预测值为误差。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>evaluate &lt;- function(y, pred) {
   stopifnot(length(y)==60, length(pred)==12)
   err &lt;- y[49:60] - cbind(model=pred, base=y[37:48])
   rbind(MAE=colMeans(abs(err)), RMSE=sqrt(colMeans(err^2)))
 }</code></pre></details><p>两项指标越小，说明该验证期内预测误差越小。只有一个验证年度，结论可能受该年特殊情况影响。选定方法后，再用全部 60 个月的资料估计模型并预测未来一年。</p>
-<a class="readpdf" href="ch01.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch01.pdf?v=12#page=4" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q08" class="problem">
-<h2><a href="#q08">第 8 题</a>统计史举例</h2>
+<h2><a href="#q08">习题 8</a>统计史举例</h2>
 <div class="prompt"><p>从表 1.3 或表 1.4 中选择一项工作，查阅有关文献，简述其研究背景、所要解决的问题及主要贡献，并注明资料来源。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>设试验地块的肥力不同。如果一种处理集中安排在较肥沃的地块上，即使处理本身没有效果，也可能观察到较高的产量。</p><p>费希尔在农业试验研究中发展了试验设计和方差分析方法。可先将条件接近的地块组成区组，在区组内随机安排处理，并在不同区组重复。分析时分离区组差异，以试验误差衡量处理间差异的大小。这使处理效应的判断有了可比较的误差依据。</p><p>可参阅 R. A. Fisher, The Design of Experiments, 1935。作答时应说明所选工作的研究背景和方法贡献。</p>
-<a class="readpdf" href="ch01.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 8</span></summary><div class="solution"><p>设试验地块的肥力不同。如果一种处理集中安排在较肥沃的地块上，即使处理本身没有效果，也可能观察到较高的产量。</p><p>费希尔在农业试验研究中发展了试验设计和方差分析方法。可先将条件接近的地块组成区组，在区组内随机安排处理，并在不同区组重复。分析时分离区组差异，以试验误差衡量处理间差异的大小。这使处理效应的判断有了可比较的误差依据。</p><p>可参阅 R. A. Fisher, The Design of Experiments, 1935。作答时应说明所选工作的研究背景和方法贡献。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=5" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q09" class="problem">
-<h2><a href="#q09">第 9 题</a>复现与效度</h2>
+<h2><a href="#q09">习题 9</a>复现与效度</h2>
 <div class="prompt"><p>两名分析人员根据相同的数据和程序得到了完全相同的结果。这一事实能够说明什么？能否据此判断调查对象的选择和统计方法的使用都恰当？举例说明。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>两人得到相同结果，说明在给定数据、程序和运行条件下可以复现该项计算。调查范围、测量方法和模型假定仍须分别检查。</p><p>例如，只把回头客的评价录入数据，两次计算的平均分虽相同，却未包括因不满意而不再购物的人。又如，同一顾客多次评分，若把各次评分视为相互独立，按同一程序得到的标准误也可能偏小。</p>
-<a class="readpdf" href="ch01.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 9</span></summary><div class="solution"><p>两人得到相同结果，说明在给定数据、程序和运行条件下可以复现该项计算。调查范围、测量方法和模型假定仍须分别检查。</p><p>例如，只把回头客的评价录入数据，两次计算的平均分虽相同，却未包括因不满意而不再购物的人。又如，同一顾客多次评分，若把各次评分视为相互独立，按同一程序得到的标准误也可能偏小。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=5" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q10" class="problem">
-<h2><a href="#q10">第 10 题</a>方案举例</h2>
+<h2><a href="#q10">习题 10</a>方案举例</h2>
 <div class="prompt"><p>选择一个学习或工作中的实际问题，参照图 1.2 拟订一份统计分析方案，说明需要收集哪些资料，如何整理、比较这些资料，以及可以据此作出哪些判断。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>以图书馆午间是否需要增开借还书窗口为例。以一次办理业务为观测单位，在正常教学周按星期分层抽取工作日，记录到达、开始办理和办结时刻，以及业务类型、开放窗口数。</p><p>将开始办理时刻减去到达时刻得到等候时间。核查负值和重复记录，按每半小时汇总到达人数，计算等候时间的中位数和超过 5 分钟的人次比例。比较时应同时考虑业务类型和客流量。</p><p>若较长等候集中在特定时段，可在相近工作日随机安排部分时段增开窗口，比较两种安排的等候时间和用工成本，再决定是否长期调整。</p>
-<a class="readpdf" href="ch01.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 10</span></summary><div class="solution"><p>以图书馆午间是否需要增开借还书窗口为例。以一次办理业务为观测单位，在正常教学周按星期分层抽取工作日，记录到达、开始办理和办结时刻，以及业务类型、开放窗口数。</p><p>将开始办理时刻减去到达时刻得到等候时间。核查负值和重复记录，按每半小时汇总到达人数，计算等候时间的中位数和超过 5 分钟的人次比例。比较时应同时考虑业务类型和客流量。</p><p>若较长等候集中在特定时段，可在相近工作日随机安排部分时段增开窗口，比较两种安排的等候时间和用工成本，再决定是否长期调整。</p>
+<a class="readpdf" href="ch01.pdf?v=12#page=5" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section></div></div>
 <div class="next"><a href="../index.html#exercises">全部习题</a><a href="#">回到顶部 ↑</a><a href="ch02.html">下一章习题 →</a></div></main>
 <footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

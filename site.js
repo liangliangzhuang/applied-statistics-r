@@ -29,9 +29,9 @@ function hero(){
 }
 function directory(){
   return '<section class="wrap block" id="chapters"><div class="title"><h1>按章学习</h1><span>13 章　/　65 节</span></div><div class="grid">'+
-    course.map((c,i)=>'<a class="chapter" href="#'+c.id+'"><div class="num">'+pad(i+1)+'</div><div><h3>'+c.title+'</h3><p>'+c.question+'</p></div><span>→</span></a>').join('')+
-    '<a class="chapter extra" href="#appa"><div class="num">A</div><div><h3>第一次使用 R</h3><p>从安装 RStudio 到绘制第一张统计图。</p></div><span>→</span></a>'+
-    '<a class="chapter extra" href="#appb"><div class="num">B</div><div><h3>术语与常用 R 函数</h3><p>按中英文术语、函数名或用途检索。</p></div><span>→</span></a></div></section>';
+    course.map((c,i)=>'<a class="chapter" href="#'+c.id+'"><div class="num">'+pad(i+1)+'</div><div><h3>'+c.title+'</h3></div><span>→</span></a>').join('')+
+    '<a class="chapter extra" href="#appa"><div class="num">A</div><div><h3>第一次使用 R</h3></div><span>→</span></a>'+
+    '<a class="chapter extra" href="#appb"><div class="num">B</div><div><h3>术语与常用 R 函数</h3></div><span>→</span></a></div></section>';
 }
 function cases(){
   return '<section class="wrap block" id="cases"><div class="title"><h1>综合案例</h1><a href="#ch13">第 13 章 →</a></div><div class="pair">'+
@@ -45,17 +45,18 @@ function wool(n){
 }
 const counts = [10, 13, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11];
 function resources(slides){
- const heading=slides?'教学课件':'课后习题与参考答案';
- const intro=slides?'PPT 课件将按章陆续发布。现在可以先进入对应章节，查看上机代码与实验资料。':'共 135 道题。选择章节后，先独立作答，再展开参考答案。开放题提供一种分析思路。';
- return '<section class="wrap inner resources"><div class="kicker">教材配套资源</div><h1>'+heading+'</h1><p>'+intro+'</p><div class="shelf">'+course.map((c,i)=>{
+ const heading=slides?'教学课件':'习题与答案';
+ const full=slides?'':'<a class="fill" href="exercises/all.pdf" download>'+download+'下载全书习题与答案 PDF</a>';
+ const intro=slides?'PPT 课件将按章陆续发布。现在可以先进入对应章节，查看上机代码与实验资料。':'全书 135 道题，每题后附参考答案。';
+ return '<section class="wrap inner resources"><div class="kicker">教材配套资源</div><div class="title"><h1>'+heading+'</h1>'+full+'</div><p>'+intro+'</p><div class="shelf">'+course.map((c,i)=>{
   const href=slides?'#'+c.id:'exercises/'+c.id+'.html';
   const label=slides?'课件待发布':counts[i]+' 道题';
-  const action=slides?'<a href="'+href+'">按章学习 →</a>':'<a href="exercises/'+c.id+'.pdf" download>答案 PDF ↓</a>';
+  const action=slides?'<a href="'+href+'">按章学习 →</a>':'<a href="exercises/'+c.id+'.pdf?v=12" download>习题与答案 PDF ↓</a>';
   return '<div class="shelf-row" id="row-'+c.id+'"><span class="num">'+pad(i+1)+'</span><a class="book-name" href="'+href+'">'+c.title+'</a><small>'+label+'</small>'+action+'</div>';
  }).join('')+'</div></section>';
 }
 function updates(){
-  return '<section class="wrap block" id="updates"><div class="title"><h1>版本与勘误</h1><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues">查看反馈 ↗</a></div><p>2026 年 12 月 24 日　·　资源 v1.1　新增 <a href="#exercises">135 道课后习题与分章参考答案</a>，课件单独列在教学课件页。</p><p>2026 年 12 月 24 日　·　资源 v1.0　上线分节代码、上机实验和两项综合案例。数据随实验包保存，宏观指标采用 WDI 2026 年 12 月 16 日快照。</p><p>反馈勘误时请注明章节、页码或脚本行号，以及所用的 R 版本。</p></section>';
+  return '<section class="wrap block" id="updates"><div class="title"><h1>版本与勘误</h1><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues">查看反馈 ↗</a></div><p>2026 年 12 月 24 日　·　资源 v1.2　<a href="exercises/all.pdf">全书习题与答案 PDF</a> 和各章 PDF 均按题号配对排版。</p><p>2026 年 12 月 24 日　·　资源 v1.1　新增 <a href="#exercises">135 道课后习题与分章参考答案</a>，课件单独列在教学课件页。</p><p>2026 年 12 月 24 日　·　资源 v1.0　上线分节代码、上机实验和两项综合案例。数据随实验包保存，宏观指标采用 WDI 2026 年 12 月 16 日快照。</p><p>反馈勘误时请注明章节、页码或脚本行号，以及所用的 R 版本。</p></section>';
 }
 function code(text,label,open=false){
  return '<details '+(open?'open':'')+'><summary>'+label+'</summary><button class="copy">复制代码</button><pre tabindex="0"><code>'+esc(text)+'</code></pre></details>';
@@ -124,7 +125,7 @@ function route(){
  }else if(key==='chapters'){main.innerHTML=directory();heading='按章学习'}
  else if(key==='cases'){main.innerHTML=cases();wool(1);heading='综合案例'}
  else if(key==='updates'){main.innerHTML=updates();heading='版本与勘误'}
- else if(key==='exercises'){main.innerHTML=resources(false);heading='课后习题与参考答案'}
+ else if(key==='exercises'){main.innerHTML=resources(false);heading='习题与答案'}
  else if(key==='slides'||/^slides-ch(0[1-9]|1[0-3])$/.test(key)){
   main.innerHTML=resources(true);heading='教学课件';nav='slides';
   if(key!=='slides'){target='#row-'+key.slice(7);$(target).classList.add('chosen')}

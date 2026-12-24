@@ -7,7 +7,7 @@
 <title>第 9 章　数据处理与可视化 · 习题与答案</title>
 <meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../site.css?v=11">
+<link rel="stylesheet" href="../site.css?v=12">
 <script defer src="practice.js"></script>
 </head>
 <body>
@@ -19,21 +19,21 @@
 
 <main class="wrap inner workbook">
 <a class="back" href="../index.html#exercises">← 全部习题与答案</a>
-<div class="title"><div><div class="kicker">第 9 章　/　课后习题</div><h1>数据处理与可视化</h1></div><a class="fill" href="ch09.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="title"><div><div class="kicker">第 9 章　/　课后习题</div><h1>数据处理与可视化</h1></div><a class="fill" href="ch09.pdf?v=12" download>下载本章习题与答案 ↓</a></div>
 <div class="related"><span>共 10 题</span><a href="../index.html#ch09">回到本章学习 →</a><a href="../downloads/ch09.zip" download>本章实验包 ↓</a></div>
 <div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>唯一标识</span></a><a href="#q02"><b>02</b><span>导入核查</span></a><a href="#q03"><b>03</b><span>分组填补</span></a><a href="#q04"><b>04</b><span>重复记录</span></a><a href="#q05"><b>05</b><span>异常核查</span></a><a href="#q06"><b>06</b><span>合格率</span></a><a href="#q07"><b>07</b><span>转换与连接</span></a><a href="#q08"><b>08</b><span>绘图参数</span></a><a href="#q09"><b>09</b><span>混凝土报告</span></a><a href="#q10"><b>10</b><span>复核清单</span></a></div></aside>
 <div class="items"><div class="notice"><p>涉及 R 操作的习题，应给出主要代码、必要的图表及对结果的解释。需要修改原始数据时，请在副本中进行。除另有说明外，例 9.1 中各生产线的平均抗压强度和合格率均按第 9.3 节的方法计算。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。先执行 <code>source("start.R", encoding="UTF-8")</code>。</p></div>
 <section id="q01" class="problem">
-<h2><a href="#q01">第 1 题</a>唯一标识</h2>
+<h2><a href="#q01">习题 1</a>唯一标识</h2>
 <div class="prompt"><p>某企业按批次抽取试件进行检测，每个批次可抽取多个试件，试件编号在每个批次内从 1 开始编排。若每个试件只有一条检测记录，哪些字段组合起来可以唯一识别一条记录？若对同一试件在不同时间多次测量某项指标，每次测量均单独记录，还需增加什么字段？与例 9.1 相比，为什么本题中不能仅按批次编号删除重复记录？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）批次内的试件编号才是唯一的。甲批次 1 号与乙批次 1 号是两个试件，应使用“批次编号、试件编号”作为联合标识。</p><p>（2）同一试件多次测量时，再加入测次或能区分测次的时间。若还存在同一时刻的平行测量，应增加平行测量序号。</p><p>（3）例 9.1 约定一批一行，本题一批有多件。仅按批次去重会丢失真实的批内差异。实际检查时应先明确一行代表什么，再检查标识组合的重复情况。</p>
-<a class="readpdf" href="ch09.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<details class="answer"><summary><span>答案 1</span></summary><div class="solution"><p>（1）批次内的试件编号才是唯一的。甲批次 1 号与乙批次 1 号是两个试件，应使用“批次编号、试件编号”作为联合标识。</p><p>（2）同一试件多次测量时，再加入测次或能区分测次的时间。若还存在同一时刻的平行测量，应增加平行测量序号。</p><p>（3）例 9.1 约定一批一行，本题一批有多件。仅按批次去重会丢失真实的批内差异。实际检查时应先明确一行代表什么，再检查标识组合的重复情况。</p>
+<a class="readpdf" href="ch09.pdf?v=12#page=1" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q02" class="problem">
-<h2><a href="#q02">第 2 题</a>导入核查</h2>
+<h2><a href="#q02">习题 2</a>导入核查</h2>
 <div class="prompt"><p>利用 R 导入第 9.1 节的配套文件 <code>工程质量数据.csv</code>，说明各列的含义和数据类型，并注明抗压强度的计量单位。</p>
 <p>（1）建立两个文件副本。在第一个副本中将列名“抗压强度”改为“强度”，在第二个副本中将一个抗压强度值改为“待核查”。分别用原有代码读取两个文件，记录出现警告或错误的位置，说明列名检查与数据解析检查各能发现什么问题。</p>
 <p>（2）将正确导入的数据按抗压强度从大到小排序，另存为 CSV 文件。重新读入该文件，按批次编号核对导出前后各批次的抗压强度和合格状态是否一致。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>批次是整数标识，抗压强度为双精度数，单位 MPa，合格状态为逻辑值。读取时明确列类型。下面对临时副本操作，保留教材原文件。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>read_q &lt;- function(path) readr::read_csv(path,
+<details class="answer"><summary><span>答案 2</span></summary><div class="solution"><p>批次是整数标识，抗压强度为双精度数，单位 MPa，合格状态为逻辑值。读取时明确列类型。下面对临时副本操作，保留教材原文件。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>read_q &lt;- function(path) readr::read_csv(path,
   col_types=quality_column_spec,show_col_types=FALSE)
 raw &lt;- read_q(&quot;data/工程质量数据.csv&quot;)
 vapply(raw,typeof,&quot;&quot;)
@@ -58,14 +58,14 @@ back &lt;- read_q(path)
 i &lt;- match(raw[[1]],back[[1]])
 stopifnot(!anyNA(i),!anyDuplicated(back[[1]]),nrow(raw)==nrow(back))
 sapply(2:3,function(j) identical(raw[[j]],back[[j]][i]))</code></pre></details><pre tabindex="0" class="output"><code>[1] TRUE TRUE</code></pre><p>两列均为 TRUE，表示相应批次的实测强度与状态没有改变。</p>
-<a class="readpdf" href="ch09.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=1" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q03" class="problem">
-<h2><a href="#q03">第 3 题</a>分组填补</h2>
+<h2><a href="#q03">习题 3</a>分组填补</h2>
 <div class="prompt"><p>根据例 9.1 去除重复记录后的数据，利用 R 完成下列操作。</p>
 <p>（1）按龄期分组，用同龄期抗压强度实测值的中位数填补缺失值。保留原始强度列，另列出 B002 和 B011 的填补值及填补标记。能否据此判定这两个批次是否合格？说明理由。</p>
 <p>（2）在数据副本中，将所有龄期为 56 天的批次的抗压强度设为缺失，重新进行分组填补。该组的原始缺失标记与实际填补标记有何不同？这些批次的异常值标记和合格状态应如何表示？</p>
 <p>（3）比较修改前后各生产线有强度实测值的批次数和可判定是否合格的批次数。若某条生产线所有批次的抗压强度均缺失，其平均实测强度和合格率应如何表示？为什么？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）在不同龄期内分别求实测中位数。只对原来缺失且组内有可用中位数的记录标记为成功填补。合格判定始终使用实测值。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>d &lt;- distinct(quality_raw)
+<details class="answer"><summary><span>答案 3</span></summary><div class="solution"><p>（1）在不同龄期内分别求实测中位数。只对原来缺失且组内有可用中位数的记录标记为成功填补。合格判定始终使用实测值。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>d &lt;- distinct(quality_raw)
 prepare &lt;- function(data) {
   raw &lt;- data$compressive_strength_mpa
   bounds &lt;- quantile(raw,c(.25,.75),na.rm=TRUE)+
@@ -98,20 +98,20 @@ as.data.frame(counts(b))</code></pre></details><pre tabindex="0" class="output">
 1               A        2     2
 2               B        3     2
 3               C        2     2</code></pre><p>B002 填 28.50，B011 填 49.85，均标记为已填补。56 天组全缺时没有可用的中位数，原始缺失为真、填补成功为假。A、B、C 线实测数从 3、4、2 变为 2、3、2，可判定数从 3、3、2 变为 2、2、2。无观测时均值和合格率记为缺失。</p><p>填补值供描述或敏感性分析使用，不能代替实测记录。没有有效分母时，零会被误读为实测结果。</p>
-<a class="readpdf" href="ch09.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=3" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q04" class="problem">
-<h2><a href="#q04">第 4 题</a>重复记录</h2>
+<h2><a href="#q04">习题 4</a>重复记录</h2>
 <div class="prompt"><p>分别检查例 9.1 的原始检测表和第 9.1 节导入的混凝土抗压强度数据表。前者有哪些批次编号出现了多次？后者有多少条记录的全部变量取值与此前某条记录完全相同？结合两份数据的来源，说明为什么可以删除一条 B005 记录，却不能据此对混凝土抗压强度数据表中的相同行作同样处理。若要进一步核实这些记录，还需查阅哪些资料？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>前一张表检查批次编号，后一张表检查所有变量的取值组合。duplicated 只将已经出现过的记录记为重复。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>quality_raw$batch_id[duplicated(quality_raw$batch_id)]
+<details class="answer"><summary><span>答案 4</span></summary><div class="solution"><p>前一张表检查批次编号，后一张表检查所有变量的取值组合。duplicated 只将已经出现过的记录记为重复。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>quality_raw$batch_id[duplicated(quality_raw$batch_id)]
 sum(duplicated(concrete_data))
 nrow(quality_raw)-nrow(d)</code></pre></details><pre tabindex="0" class="output"><code>[1] &quot;B005&quot;
 [1] 25
 [1] 1</code></pre><p>B005 经原始登记核实为重复录入，保留一条。混凝土数据有 25 行与较早记录全同，可能对应独立试件。须查试件号、配合比、试验批次和原表，不能单凭行值相等去重。</p>
-<a class="readpdf" href="ch09.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=5" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q05" class="problem">
-<h2><a href="#q05">第 5 题</a>异常核查</h2>
+<h2><a href="#q05">习题 5</a>异常核查</h2>
 <div class="prompt"><p>利用例 9.1 去除重复记录后的抗压强度实测值，按四分位距法计算异常值的判别下界和上界，说明 B007 被列为待核查记录的原因。分别在保留和暂时排除 B007 的情况下，计算抗压强度的均值、中位数以及水灰比与抗压强度的皮尔逊相关系数，将两组结果列入同一张表中。均值和中位数哪个受该记录的影响较大？相关系数有何变化？能否据此认定 B007 的记录有误？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>由实测值求上下四分位数，以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mi>I</mi><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">Q_1-1.5\,IQR</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mi>I</mi><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">Q_3+1.5\,IQR</annotation></semantics></math> 为界。两次都使用配对完整的记录。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>x &lt;- d$compressive_strength_mpa
+<details class="answer"><summary><span>答案 5</span></summary><div class="solution"><p>由实测值求上下四分位数，以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mi>I</mi><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">Q_1-1.5\,IQR</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mi>I</mi><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">Q_3+1.5\,IQR</annotation></semantics></math> 为界。两次都使用配对完整的记录。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>x &lt;- d$compressive_strength_mpa
 lim &lt;- quantile(x,c(.25,.75),na.rm=TRUE)+
        c(-1.5,1.5)*IQR(x,na.rm=TRUE)
 unname(lim)
@@ -124,13 +124,13 @@ rbind(all=calc(ok),without=calc(ok &amp; d$batch_id!=&quot;B007&quot;))</code></
            mean median         r
 all     37.0667  42.10 -0.332688
 without 41.3875  43.45 -0.990034</code></pre><p>界限 [16.2,64.2]，B007 实测 2.5 低于下界。保留时均值、中位数、相关系数为 37.067、42.10、－0.333，暂去后为 41.388、43.45、－0.990。均值变动更大。相关变强不能证明录入错误。</p><p>均值约变动 4.32 MPa，中位数只变动 1.35 MPa。应回查试验仪器、单位、原始记录和试件状态。</p>
-<a class="readpdf" href="ch09.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=5" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q06" class="problem">
-<h2><a href="#q06">第 6 题</a>合格率</h2>
+<h2><a href="#q06">习题 6</a>合格率</h2>
 <div class="prompt"><p>根据例 9.1 的数据，按生产线分别统计总批次数、可判定批次数和合格批次数，并计算各生产线的合格率。</p>
 <p>（1）生产线 B 共有 4 个批次，其中 3 个批次可以判定是否合格。分别以 3 和 4 为分母，计算合格批次数所占的比例，说明两个比例的含义。若新增 1 个合格状态未知的批次，两个比例将如何变化？</p>
 <p>（2）利用 <code>ggplot2</code> 分别绘制各生产线的批次数条形图和合格率条形图。前者使用批次明细表，后者使用分组汇总表。说明两幅图分别适合采用 <code>geom_bar()</code> 还是 <code>geom_col()</code>，并在合格率条形图中标明合格批次数和可判定批次数。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）分母为可判定批次数。另用全部批次作分母时，计算的是已确认合格批次占全部批次的比例。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>s &lt;- a |&gt; group_by(production_line) |&gt;
+<details class="answer"><summary><span>答案 6</span></summary><div class="solution"><p>（1）分母为可判定批次数。另用全部批次作分母时，计算的是已确认合格批次占全部批次的比例。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>s &lt;- a |&gt; group_by(production_line) |&gt;
   summarise(total=n(),known=sum(!is.na(pass)),
             passed=sum(pass,na.rm=TRUE),
             rate=if_else(known&gt;0,passed/known,NA_real_))
@@ -147,13 +147,13 @@ pair &lt;- function(p,i) print(p,newpage=FALSE,vp=grid::viewport(
   x=(i-.5)/2,width=.5))
 pair(p1,1)
 pair(p2,2)</code></pre></details><figure><img src="figures/ch09-q6b4.png" alt="各生产线批次数与按可判定批次计算的合格率" loading="lazy"><figcaption>各生产线批次数与按可判定批次计算的合格率</figcaption></figure>
-<a class="readpdf" href="ch09.pdf#page=5" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=6" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q07" class="problem">
-<h2><a href="#q07">第 7 题</a>转换与连接</h2>
+<h2><a href="#q07">习题 7</a>转换与连接</h2>
 <div class="prompt"><p>利用第 9.3 节的批次检测表和生产线信息表，完成下列操作。</p>
 <p>（1）将 11 个批次的抗压强度实测值、水灰比和表面缺陷数由宽格式转换为长格式，保留缺失值。核对转换后的记录数，检查批次编号与指标名称的组合能否唯一识别每条记录。再将长表转回宽表，核对各项指标的取值和缺失位置。</p>
 <p>（2）建立生产线信息表的两个副本，在第一个副本中重复录入生产线 C 的信息，在第二个副本中删除生产线 C 的信息。分别以批次检测表为左表，按生产线编号进行左连接。设置 <code>relationship = "many-to-one"</code> 后，哪种情况会导致连接失败？另一种情况下，能否仅凭连接前后的记录数判断所有批次均已匹配？利用 <code>anti_join()</code> 核实判断结果。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）一行拆为三个指标值，保留缺失位置。按原表的编号和列序重排，再逐项检查。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>w &lt;- select(d,batch_id,compressive_strength_mpa,
+<details class="answer"><summary><span>答案 7</span></summary><div class="solution"><p>（1）一行拆为三个指标值，保留缺失位置。按原表的编号和列序重排，再逐项检查。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>w &lt;- select(d,batch_id,compressive_strength_mpa,
             water_cement_ratio,surface_defects)
 l &lt;- pivot_longer(w,-batch_id,names_to=&quot;item&quot;,values_drop_na=FALSE)
 c(nrow(l),anyDuplicated(l[c(&quot;batch_id&quot;,&quot;item&quot;)]))
@@ -171,13 +171,13 @@ nrow(join(less))
 anti_join(d,less,by=&quot;production_line&quot;)$batch_id</code></pre></details><pre tabindex="0" class="output"><code>[1] &quot;multiple matches&quot;
 [1] 11
 [1] &quot;B005&quot; &quot;B008&quot; &quot;B011&quot;</code></pre><p>11×3=33 行，以批次和指标为键，转回宽表后按键核对。右表重复 C 会违反多对一约束。删去 C 后左表仍有 11 行，anti_join 找到 B005、B008、B011 未匹配。</p>
-<a class="readpdf" href="ch09.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=8" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q08" class="problem">
-<h2><a href="#q08">第 8 题</a>绘图参数</h2>
+<h2><a href="#q08">习题 8</a>绘图参数</h2>
 <div class="prompt"><p>利用第 9.1 节导入的混凝土抗压强度数据，考察绘图参数对图形的影响。</p>
 <p>（1）将 <code>geom_histogram()</code> 的参数 <code>bins</code> 分别设为 15、30 和 60，绘制抗压强度的频数分布直方图。保持横轴的取值范围一致，比较三幅图中分布的主要特征和局部形态。为什么不能直接根据最高矩形的高度判断哪幅图所示的数据更集中？</p>
 <p>（2）按第 9.4 节的方法划分龄期组，将 <code>geom_density()</code> 的参数 <code>adjust</code> 分别设为 0.5 和 2，绘制各组抗压强度的核密度曲线。比较带宽变化对曲线形态的影响。各组密度曲线下的总面积均为 1，能否据此认为各组的记录数相同？</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）使用同一批数据和相同横轴范围，只改变组数。三图采用各自的纵轴刻度。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>grid::grid.newpage()
+<details class="answer"><summary><span>答案 8</span></summary><div class="solution"><p>（1）使用同一批数据和相同横轴范围，只改变组数。三图采用各自的纵轴刻度。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>grid::grid.newpage()
 for(i in 1:3) {
   k &lt;- c(15,30,60)[i]
   p &lt;- ggplot(case_data,aes(compressive_strength_mpa))+
@@ -192,14 +192,14 @@ density_plot &lt;- function(k) ggplot(cc,aes(compressive_strength_mpa,
 grid::grid.newpage()
 pair(density_plot(.5),1)
 pair(density_plot(2),2)</code></pre></details><figure><img src="figures/ch09-q8b4.png" alt="带宽调整系数分别为 0.5 和 2 时的密度曲线" loading="lazy"><figcaption>带宽调整系数分别为 0.5 和 2 时的密度曲线</figcaption></figure><p>较小带宽保留局部起伏，也容易放大抽样波动。较大带宽使峰形平缓。各曲线分别标准化，面积均为 1，不反映样本量。</p>
-<a class="readpdf" href="ch09.pdf#page=8" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=9" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q09" class="problem">
-<h2><a href="#q09">第 9 题</a>混凝土报告</h2>
+<h2><a href="#q09">习题 9</a>混凝土报告</h2>
 <div class="prompt"><p>结合第 9.5 节的综合案例，利用 R 分析混凝土的龄期、水灰比与抗压强度之间的关系，撰写一份简短的分析报告。</p>
 <p>（1）按龄期分组，计算各组的记录数以及抗压强度的均值、标准差和中位数。绘制各组抗压强度的箱线图，结合计算结果说明组间差异和组内差异。</p>
 <p>（2）以水灰比为横坐标、抗压强度为纵坐标，绘制两幅散点图，均用颜色区分龄期组。第一幅图对全部观测拟合一条平滑曲线，第二幅图按龄期组分别拟合平滑曲线。说明两幅图中颜色映射的设置有何不同，并比较 8—28 天组与全部观测的变化趋势。</p>
 <p>（3）查阅原始记录，举例说明龄期和水灰比相同的混凝土，其抗压强度是否一定相近。若要据此提出调整材料配比的建议，还需补充哪些资料或试验结果？将第（2）问中的任一幅图调整至适合报告排版的尺寸，保存为 PDF 文件或分辨率为 300 dpi 的 PNG 文件。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）先报告各组的样本量、中心和组内差异。图中 1、2、3 分别表示不超过 7 天、8 至 28 天和超过 28 天。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>as.data.frame(cc |&gt; group_by(age_group) |&gt;
+<details class="answer"><summary><span>答案 9</span></summary><div class="solution"><p>（1）先报告各组的样本量、中心和组内差异。图中 1、2、3 分别表示不超过 7 天、8 至 28 天和超过 28 天。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>as.data.frame(cc |&gt; group_by(age_group) |&gt;
   summarise(n=n(),avg=mean(compressive_strength_mpa),
     s=sd(compressive_strength_mpa),med=median(compressive_strength_mpa)))</code></pre></details><pre tabindex="0" class="output"><code>   age_group   n     avg       s     med
 1 7 天及以下 262 22.3082 12.8534 18.5193
@@ -221,13 +221,13 @@ ggsave(&quot;strength.pdf&quot;,p2,width=140,height=95,units=&quot;mm&quot;)</co
 2        7           0.454771                  55.8958
 3        7           0.454771                  55.8958
 4        7           0.454771                  22.8975</code></pre><p>按 7 天及以下、8～28 天、超过 28 天分组，分别有 262、487、281 条。均值为 22.31、35.73、48.57，标准差为 12.85、14.33、13.47，中位数为 18.52、33.30、46.93 MPa。总体曲线会混入龄期构成差异。7 天、水灰比约 0.455 时强度从 22.90 到 55.90，需补查其他材料与养护条件并做对照试验。</p><p>8 至 28 天组与总体都大致呈下降趋势，但斜率和局部形态不同。箱体仍有重叠，不能仅凭龄期判断单个试件的强度。</p>
-<a class="readpdf" href="ch09.pdf#page=9" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=11" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section><section id="q10" class="problem">
-<h2><a href="#q10">第 10 题</a>复核清单</h2>
+<h2><a href="#q10">习题 10</a>复核清单</h2>
 <div class="prompt"><p>根据例 9.1 的原始检测记录，独立编写 R 代码，完成数据清洗和各生产线的质量指标汇总，并对另一份分析结果进行核查。</p>
 <p>（1）可请生成式人工智能工具根据相同资料编写 R 代码，说明每条记录所代表的观测单位、B005 重复录入的核查结果以及缺失值处理和合格判定的要求，保存工具名称、使用日期、提问内容和回答。也可与同学交换独立完成的代码及分析结果。</p>
 <p>（2）对照原始记录，逐项核查去重后的批次编号和记录数、实测值与填补值的区分、异常值标记以及各生产线合格率的分子和分母。将核查项目、双方结果及判断依据列入同一张表中。若结果不同，找出产生差异的处理步骤，并说明应如何处理。</p></div>
-<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>按一批一行核对 B005 后才去除重复。重新计算第 3、5、6 题的关键量，下面给出与另一份程序逐项对照的记录表。other 列留待按实际交流结果填写。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>flag &lt;- ifelse(is.na(x),NA,x&lt;lim[1] | x&gt;lim[2])
+<details class="answer"><summary><span>答案 10</span></summary><div class="solution"><p>按一批一行核对 B005 后才去除重复。重新计算第 3、5、6 题的关键量，下面给出与另一份程序逐项对照的记录表。other 列留待按实际交流结果填写。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>flag &lt;- ifelse(is.na(x),NA,x&lt;lim[1] | x&gt;lim[2])
 totals &lt;- c(rows=nrow(d),measured=sum(!is.na(x)),
             imputed=sum(a$imputed),flagged=sum(flag,na.rm=TRUE),
             known=sum(s$known),passed=sum(s$passed))
@@ -286,7 +286,7 @@ print(review,row.names=FALSE)</code></pre></details><pre tabindex="0" class="out
      passed / known
      passed / known
      passed / known</code></pre><p>先核实 B005，再从 12 行还原 11 个批次。保留 9 个强度实测值与 2 个填补标记，B007 单列待查。核对三线合计 8 个可判定、6 个合格。若另一份报告分母为 11，检查是否把未知状态强制记作不合格。</p><p>进一步检查是否先填补再识别异常，是否按批次而非全行去重。将差异定位到第一处不一致的中间表，保留原始资料、交流记录和修正依据。</p>
-<a class="readpdf" href="ch09.pdf#page=12" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+<a class="readpdf" href="ch09.pdf?v=12#page=14" target="_blank" rel="noopener">在 PDF 中查看习题与答案 ↗</a></div></details>
 </section></div></div>
 <div class="next"><a href="ch08.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch10.html">下一章习题 →</a></div></main>
 <footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>
