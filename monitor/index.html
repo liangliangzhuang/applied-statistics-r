@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>宏观经济监测 · 离线交互版</title>
+<style>
+:root{--ink:#122f49;--blue:#1b405e;--teal:#007971;--orange:#b65318;--muted:#51697c;--rule:#d8e3e9;--pale:#f3f8f9;--paper:#fff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{font-size:16px;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Segoe UI",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.55;font-variant-numeric:tabular-nums}
+body:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--teal) 19%,var(--ink) 19%)}
+h1,h2,p{margin:0}
+button,a,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,select{cursor:pointer}
+button,a{text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:16px;line-height:1.2;font-weight:600;padding:0 16px;border-radius:6px;border:1px solid transparent;background:transparent}
+button:hover,a:hover{background:#e6f2f1}
+button:active,a:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,select:focus-visible,.plot:focus-visible{outline:3px solid #298ad1;outline-offset:3px}
+.icon{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;inset:0 auto auto 0;width:0;height:0;overflow:hidden}
+.frame{max-width:1216px;margin:auto;padding:0 clamp(26px,5vw,64px)}
+.head,.identity,.actions,.titleline,.plot-head,.legend,.eyebrow,.table-heading,.foot,.metric-label,.brandline{display:flex;align-items:center}
+.head,.plot-head,.table-heading,.foot{justify-content:space-between;gap:20px}
+.head{padding:25px 0 23px}
+.identity{gap:15px}
+.mark{height:54px;width:54px;flex:none}
+.titleline{gap:14px;line-height:1.24}
+h1{font-weight:700;font-size:clamp(28px,2.3vw,34px);letter-spacing:.04em}
+.offline{display:inline-flex;align-items:center;gap:6px;color:#086b65;border:1px solid #b9dcd8;background:#eff9f6;border-radius:4px;padding:4px 9px;font-weight:500;font-size:14px;white-space:nowrap}
+.offline .icon{width:16px;height:16px}
+.eyebrow{font-size:15px;color:var(--muted);margin-top:5px;gap:10px;flex-wrap:wrap}
+.eyebrow i{display:block;height:12px;width:1px;background:#b8c8d1}
+.actions{gap:8px}
+.primary{background:var(--ink);color:white}
+.primary:hover{background:#245272}
+.textbtn{color:var(--blue);padding-left:10px;padding-right:10px}
+.filters{display:grid;grid-template-columns:1.04fr 1.65fr .94fr .94fr auto;gap:20px;padding:17px 21px 19px;background:var(--pale);border:1px solid var(--rule);border-radius:9px;align-items:end}
+.field{min-width:0;display:grid;align-content:end;gap:6px;font-size:15px;font-weight:500;color:var(--muted)}
+.choice{display:block;position:relative;min-width:0}
+.choice:after{content:"";position:absolute;pointer-events:none;right:15px;top:calc(50% - 6px);width:7px;height:7px;transform:rotate(45deg);border:solid var(--muted);border-width:0 2px 2px 0}
+select{width:100%;height:44px;padding:0 35px 0 13px;font-size:17px;font-weight:500;appearance:none;-webkit-appearance:none;background:var(--paper);border-radius:5px;border:1px solid #bfced7;color:var(--ink);line-height:normal}
+select:hover{border-color:var(--teal)}
+.reset{font-weight:500;padding:0 7px;color:var(--blue)}
+.plot-head{margin:28px 0 16px}
+.brandline{gap:10px;flex-wrap:wrap}
+h2{font-size:24px;line-height:1.4;letter-spacing:.01em;font-weight:650}
+#headline{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+#headline:before,.table-heading h2:before{content:"";display:inline-block;background:var(--teal);height:1.05em;width:4px;border-radius:1px;flex:none}
+#headline span+span:before{content:"·";font-family:Arial;color:#83a3af;margin-right:11px}
+.scope{color:var(--muted);font-size:15px;margin-left:7px}
+.legend{gap:19px;color:#395267;font-size:15px;white-space:nowrap}
+.legend span{display:flex;align-items:center;gap:8px}
+.key{width:30px;height:0;position:relative;border-top:3px solid var(--teal)}
+.key:after{content:"";position:absolute;left:10px;top:-6px;width:6px;height:6px;border-radius:50%;background:white;border:2px solid var(--teal)}
+.mean-key{display:inline-block;width:30px;height:0;border-top:2px dashed #ca6a30}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);padding:15px 0 14px}
+.metric{padding:0 clamp(14px,2.1vw,32px);min-width:0}
+.metric+.metric{border-left:1px solid var(--rule)}
+.metric:first-child{padding-left:15px}
+.metric-label{font-size:15px;color:var(--muted);column-gap:9px;line-height:1.3;min-height:22px;flex-wrap:wrap}
+.metric-label small{font-size:14px;color:var(--muted);white-space:nowrap}
+.metric-value{font:600 33px/1.2 "Segoe UI",Arial,sans-serif;margin-top:6px;letter-spacing:-.02em}
+.metric-value span{font-size:.64em;font-weight:500;margin-left:3px}
+.metric:first-child .metric-value{color:var(--orange)}
+.metric:last-child .metric-value{color:var(--teal)}
+.plot{position:relative;width:100%;height:clamp(305px,38vh,420px);margin-top:12px;touch-action:pan-y;outline-offset:4px}
+.plot svg{width:100%;height:100%;display:block;overflow:visible;user-select:none;-webkit-user-select:none}
+.plot svg text{font-size:14px;font-family:"Segoe UI",Arial,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;fill:var(--muted)}
+.plot svg .mean-text{fill:var(--orange);font-size:14px;font-weight:600}
+.plot .hover{cursor:crosshair}
+.tip{position:absolute;z-index:1;pointer-events:none;min-width:148px;padding:10px 15px;color:white;background:#12314b;border-radius:6px;box-shadow:0 3px 14px #15374c1f;line-height:1.4;font-size:15px;font-weight:500}
+.tip strong{display:block;font-size:22px;letter-spacing:.015em;margin:1px 0}
+.tip small{font-size:13px;color:#d7e9ef}
+.chart-note{display:flex;align-items:flex-start;gap:8px;border-top:1px solid var(--rule);padding:12px 0;color:var(--muted);font-size:15px}
+.chart-note .icon{margin-top:2px}
+.chart-note b{font-weight:600;color:var(--blue)}
+.chart-note .code{color:var(--muted);font-family:var(--mono);font-size:.9em;white-space:nowrap}
+.table-heading{margin:22px 0 12px}
+.table-heading h2{display:flex;align-items:center;gap:11px}
+.secondary{border-color:#adbfcb;color:var(--ink);padding:0 13px}
+.secondary:hover{border-color:var(--teal)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+th,td{padding:10px 20px}
+thead th{background:var(--pale);border-top:1.5px solid #7894a8;border-bottom:1px solid #c1d1d9;color:var(--blue);font-size:15px;font-weight:600}
+th:first-child{text-align:left}
+tbody tr{border-bottom:1px solid #e3ebef}
+tbody tr:hover{background:#edf7f6}
+tbody th{font-weight:500}
+tbody td:nth-child(2){font-weight:600;color:#155954}
+td.barcell{width:34%;padding-left:12px}
+.bars{display:block;background:linear-gradient(to right,transparent calc(50% - .5px),#9ab5c5 calc(50% - .5px),#9ab5c5 calc(50% + .5px),transparent calc(50% + .5px));height:22px;position:relative}
+.bars i{height:9px;display:block;position:absolute;top:6.5px;background:#278b82;border-radius:0 2px 2px 0}
+.bars i.neg{background:#7290a7;border-radius:2px 0 0 2px}
+.bar-caption{text-align:center}
+.source{padding:15px 0;color:var(--muted);font-size:14px}
+.foot{margin-top:12px;padding:18px 0 28px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.foot a{font-size:15px;color:var(--blue);font-weight:500}
+.sr{width:1px;height:1px;position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:990px){
+.frame{padding-inline:30px}.filters{gap:13px;padding:14px}.plot-head{gap:10px}.scope{margin-left:0}.brandline{gap:5px 12px}.metric{padding-inline:16px}.metric-value{font-size:30px}.metric-label{gap:6px}.metric-label small{font-size:13px}
+}
+@media(max-width:795px){
+.frame{padding-inline:22px}.mark{width:44px;height:44px}.identity{gap:11px}.head{padding-block:21px 19px}.actions .textbtn{display:none}.filters{grid-template-columns:1fr 1.5fr 1.15fr 1.15fr;gap:11px;position:relative}.field{font-size:14px}.reset{grid-column:4;grid-row:1;justify-self:end;align-self:start;font-size:14px;min-height:20px;gap:4px;padding:0 1px}.reset .icon{width:15px;height:15px}.filters .field:nth-child(4){grid-column:4;grid-row:1}.filters .field:nth-child(4) .choice{z-index:1}
+.titleline{gap:10px}.eyebrow{font-size:14px}.plot-head{margin-top:23px}.brandline{display:block}.scope{display:block;margin:4px 0 0 15px}.legend{gap:12px;font-size:14px}.legend span{gap:6px}.key,.mean-key{width:24px}.key:after{left:7px}.metric{padding:0 12px}.metric:first-child{padding-left:7px}.metric-label{font-size:14px}.metric-value{font-size:28px}select{font-size:16px;padding-left:10px;padding-right:27px}.choice:after{right:12px}
+}
+@media(max-width:680px){
+.frame{padding-inline:17px}.head{padding:18px 0 16px}.actions{display:none}.titleline{gap:9px}.identity{gap:12px}.mark{width:42px;height:42px}h1{font-size:25px}.eyebrow{font-size:13px;gap:8px}.offline{font-size:13px;padding:3px 7px}.offline .icon{display:none}
+.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:13px}.filters .field:nth-child(1){grid-column:span 2}.filters .field:nth-child(2){grid-column:span 4}.filters .field:nth-child(3),.filters .field:nth-child(4){grid-column:span 2;grid-row:auto}.reset{grid-column:span 2;grid-row:auto;align-self:end;min-height:44px;justify-self:stretch;gap:6px;font-size:15px;border-color:#c5d4db;background:white}.field{gap:4px}select{height:43px}
+.plot-head{display:block;margin:20px 0 11px}.brandline{display:flex;gap:4px 9px}.scope{font-size:14px;margin-left:0}.legend{display:none}h2{font-size:21px}#headline{gap:8px}#headline span+span:before{margin-right:8px}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.metric{padding:10px 12px}.metric:nth-child(odd){border-left:0;padding-left:3px}
+.metric:nth-child(n+3){border-top:1px solid #e3ebef}.metric-value{font-size:27px;margin-top:2px}.metric-label{font-size:14px}.metric-label small{font-size:13px}.plot{height:276px;margin-top:8px}.plot svg text,.plot svg .mean-text{font-size:13px}
+.chart-note{font-size:14px;gap:6px;padding-top:10px}.chart-note .icon{width:17px;height:17px}.table-heading{margin-top:14px;gap:8px}.table-heading .brandline{display:block}.table-heading .scope{font-size:13px;margin-top:3px}.table-heading .secondary{font-size:15px;padding:0 11px;gap:6px}
+.barcell,.bar-caption{display:none}th,td{padding:10px 8px}thead th{font-size:14px}table{font-size:15px}.source{font-size:13px}.foot{display:block;font-size:13px}.foot a{margin-top:4px;padding:0}
+}
+@media(max-width:360px){.frame{padding-inline:12px}.mark{display:none}.filters{padding:10px;gap:9px}.metric{padding-inline:7px}.metric-label{gap:4px}.metric-label small{font-size:12px}.titleline h1{font-size:24px}.table-heading h2,h2{font-size:19px}.chart-note .icon{display:none}.choice:after{right:9px}.field select{padding-left:8px;padding-right:21px;font-size:15px}}
+@media print{.head{padding:0 0 12px}.frame{max-width:none;padding:0}.actions,button,a,.filters,.tip,.foot,.chart-note .icon{display:none!important}.plot{height:255px}.metrics,.plot,.table-heading,tr{break-inside:avoid}th,td{padding:5px 11px}.table-heading{break-after:avoid}.metric-value{font-size:26px}.legend{display:flex}body:before{display:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.6 7"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18m-12 0v10M3 15h18"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.4"/></symbol>
+<symbol id="local" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3-11 2 2 4-4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></symbol>
+</defs></svg>
+<div class="frame">
+<header class="head" id="top">
+<div class="identity">
+<svg class="mark" viewBox="0 0 56 56" aria-hidden="true">
+<rect width="56" height="56" rx="10" fill="#12314b"/><path d="M10 41.5H46" stroke="#b6deda" stroke-width="1.7"/>
+<path d="M11 33L22 22L31 28L44 13" stroke="#5bd2c4" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="11" cy="33" r="2.7" fill="#fff"/><circle cx="22" cy="22" r="2.7" fill="#fff"/><circle cx="31" cy="28" r="2.7" fill="#fff"/><circle cx="44" cy="13" r="3.5" fill="#ffb679"/>
+</svg>
+<div><div class="titleline"><h1>宏观经济监测</h1><span class="offline"><svg class="icon" aria-hidden="true"><use href="#local"/></svg>离线交互版</span></div>
+<div class="eyebrow">世界银行 WDI<i></i>2000—2023 年<i></i>非实时数据</div></div>
+</div>
+<div class="actions"><a class="textbtn" href="#annual"><svg class="icon" aria-hidden="true"><use href="#data"/></svg>逐年数据</a>
+<button class="primary" type="button" data-export><svg class="icon" aria-hidden="true"><use href="#download"/></svg>导出 CSV</button></div>
+</header>
+<main>
+<noscript>请在支持 JavaScript 的浏览器中打开此文件。</noscript>
+<section class="filters" aria-label="筛选条件">
+<label class="field">经济体<span class="choice"><select id="country"></select></span></label>
+<label class="field">监测指标<span class="choice"><select id="indicator"></select></span></label>
+<label class="field">起始年份<span class="choice"><select id="first"></select></span></label>
+<label class="field">终止年份<span class="choice"><select id="last"></select></span></label>
+<button type="button" class="reset" id="restore"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>重置</button>
+</section>
+<section aria-labelledby="headline">
+<div class="plot-head">
+<div class="brandline"><h2 id="headline"><span id="place"></span><span id="indicatorName"></span></h2><span class="scope" id="scope"></span></div>
+<div class="legend" aria-hidden="true"><span><i class="key"></i>年度值</span><span><i class="mean-key"></i>期间均值</span></div>
+</div>
+<div class="metrics" aria-live="polite" aria-atomic="true">
+<div class="metric"><div class="metric-label">期间算术均值</div><p class="metric-value" id="average"></p></div>
+<div class="metric"><div class="metric-label">最小值<small id="lowYear"></small></div><p class="metric-value" id="minimum"></p></div>
+<div class="metric"><div class="metric-label">最大值<small id="highYear"></small></div><p class="metric-value" id="maximum"></p></div>
+<div class="metric"><div class="metric-label">末年值<small id="endYear"></small></div><p class="metric-value" id="latest"></p></div>
+</div>
+<div class="plot" id="plot" role="slider" aria-label="按年份查看数据" tabindex="0" aria-describedby="instructions">
+<svg id="chart" aria-hidden="true"></svg>
+<div class="tip" hidden id="tip" aria-hidden="true"></div>
+</div>
+<p class="sr" id="instructions">使用左右方向键逐年查看，按 Home 或 End 键跳至起始或终止年份，按 Esc 键关闭提示。完整数据见下方逐年数据表。</p>
+<div class="chart-note"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><p id="definition"></p></div>
+</section>
+<section id="annual" aria-labelledby="dataTitle">
+<div class="table-heading">
+<div class="brandline"><h2 id="dataTitle">逐年数据</h2><span class="scope" id="tableScope"></span></div>
+<button type="button" class="secondary" data-export><svg class="icon" aria-hidden="true"><use href="#download"/></svg>导出 CSV</button></div>
+<table>
+<caption id="caption" class="sr"></caption>
+<thead><tr><th scope="col">年份</th><th id="annualLabel" scope="col"></th><th id="deltaLabel" scope="col"></th><th scope="col" class="bar-caption">低于均值　　　高于均值</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="source">各项统计量均按未舍入的年度数据计算，页面保留两位小数。CSV 导出当前筛选范围内的逐年数据。</p>
+</section>
+</main>
+<footer class="foot"><p>数据来源　世界银行《世界发展指标》（WDI）年度数据。随书资料为固定版本，数据库后续修订可能使数值有所变化。</p>
+<a href="#top"><svg class="icon" aria-hidden="true"><use href="#up"/></svg>返回顶部</a></footer>
+<p id="status" class="sr" role="status"></p>
+</div>
+<script id="snapshot" type="application/json">{"CHN":{"name":"中国","values":{"2000":[8.57357328904813,0.347811226864586,3.26,100.0],"2001":[8.32404695349516,0.719125609120113,3.8,108.32404695349516],"2002":[9.23604870409953,-0.731970902350243,4.24,118.32890868837161],"2003":[10.1138119022109,1.12760348729637,4.58,130.2964719390524],"2004":[10.140429187248,3.82463743108159,4.49,143.50909340951446],"2005":[11.4535130032033,1.7764140766757,4.52,159.94592608395237],"2006":[12.6752842280695,1.64943099455859,4.43,180.21952682631127],"2007":[14.150771050689,4.81676767378834,4.35,205.72197945613763],"2008":[9.66877608168258,5.92525137041091,4.59,225.6127770005566],"2009":[9.40610014325082,-0.728165250932898,4.72,246.83414074119813],"2010":[10.5916903885952,3.17532475269199,4.53,272.97804870185513],"2011":[9.46205248312279,5.55389892257493,4.55,298.8073749374292],"2012":[7.85782014795997,2.6195243264554,4.58,322.2871210488528],"2013":[7.77842954759387,2.62105001748114,4.6,347.35599770060634],"2014":[7.46100735777804,1.9216416278852,4.63,373.2722542467319],"2015":[6.98162255571715,1.43702380935654,4.65,399.3327141434556],"2016":[6.77368868675883,2.00000182191943,4.56,426.3822690239178],"2017":[6.89123916631016,1.59313600071435,4.47,455.76529094509596],"2018":[6.75780614239527,2.07479039965576,4.31,486.56502577148933],"2019":[6.06737806330284,2.89923416358226,4.56,516.0867654088524],"2020":[2.33950385202921,2.41942189457782,5.0,528.1606351654056],"2021":[8.57038414986226,0.981015135544881,4.55,573.4260305274333],"2022":[3.13385438389491,1.9735755573905,4.98,591.3963673235119],"2023":[5.41600334493752,0.23483682889305,4.67,623.4264143595923]}},"USA":{"name":"美国","values":{"2000":[4.07758575997799,3.37685727149929,3.992,100.0],"2001":[0.955538337599847,2.82617111885407,4.731,100.95553833759985],"2002":[1.70044733078285,1.58603162650601,5.783,102.67223409453902],"2003":[2.79560596378604,2.27009497336114,5.989,105.54254519403831],"2004":[3.84777169267127,2.67723669309171,5.529,109.60358137173931],"2005":[3.48354993710312,3.3927468454955,5.084,113.4216768616773],"2006":[2.78453963674239,3.22594410070404,4.623,116.57994841054857],"2007":[2.0038583039496,2.85267248150138,4.622,118.9160453875135],"2008":[0.113587247501258,3.83910029665099,5.784,119.05111885030652],"2009":[-2.5765002366652,-0.355546266299747,9.254,115.9837664913758],"2010":[2.69519258673525,1.6400434423899,9.633,119.10975236766768],"2011":[1.56440685205419,3.156841568622,8.949,120.97311349517226],"2012":[2.28911339009767,2.06933726526066,8.069,123.7423252346083],"2013":[2.11783009443471,1.46483265562716,7.375,126.36297743798012],"2014":[2.52381981757846,1.62222297740817,6.168,129.55215130464205],"2015":[2.94555045227337,0.11862713555245,5.28,133.3681752833258],"2016":[1.81945147909089,1.26158320570535,4.869,135.7947445211548],"2017":[2.45762230126449,2.13011000365961,4.355,139.13206644645183],"2018":[2.96650506701943,2.44258329692816,3.896,143.25942624743467],"2019":[2.58382533052225,1.8122100752602,3.669,146.96099959117674],"2020":[-2.081375977796,1.23358439630629,8.055,143.90218864895712],"2021":[6.15202247867526,4.69785886363742,5.349,152.75508364194664],"2022":[2.52421385073222,8.00279982052121,3.65,156.61094862093427],"2023":[2.93436322440155,4.11633838374487,3.638,161.20648270265337]}},"DEU":{"name":"德国","values":{"2000":[2.87305407704905,1.44026838719741,7.917,100.0],"2001":[1.63631885994467,1.98385731334471,7.773,101.63631885994467],"2002":[-0.229996611894194,1.42080615551526,8.482,101.40255877011282],"2003":[-0.533850728676228,1.03422218628562,9.779,100.86122047122223],"2004":[1.17101724950395,1.66573696655991,10.727,102.04232276100045],"2005":[0.880154293150397,1.54691114751328,11.193,102.94045264561178],"2006":[3.86040393227567,1.57742642840563,10.277,106.91436992744535],"2007":[2.88837754460836,2.2983440070095,8.732,110.00246058038918],"2008":[0.894754500870306,2.62837981637219,7.508,110.9867125475003],"2009":[-5.5537081049482,0.312739007368446,7.88,104.82283449733423],"2010":[4.14319245451304,1.1038103778926,7.043,109.16584626683448],"2011":[3.77549886719268,2.07517283735874,5.967,113.28740155600012],"2012":[0.499565532054348,2.00848884782956,5.372,113.8533463663339],"2013":[0.464663897750043,1.50472330251876,5.316,114.38238176327856],"2014":[2.23728096630764,0.906794000434245,4.979,116.94143701927773],"2015":[1.77801147940981,0.514426137125456,4.612,119.02066919366729],"2016":[2.28447393523967,0.491747008445174,4.104,121.73966535894445],"2017":[2.90045450938446,1.50949485109628,3.781,125.2706689725575],"2018":[1.23747812950543,1.73216879766941,3.384,126.82086610377804],"2019":[1.08653461751138,1.44565976888253,3.163,128.19881871622334],"2020":[-4.03071017274472,0.144877925813981,3.881,123.03149588888996],"2021":[3.95999994249023,3.06666666666673,3.594,127.90354305533488],"2022":[1.86610240340801,6.87257438551096,3.137,130.2903541463345],"2023":[-1.01038718484881,5.94643667725823,3.071,128.9739171049458]}},"JPN":{"name":"日本","values":{"2000":[2.97832688768516,-0.676578683595175,4.748,100.0],"2001":[0.284608556379041,-0.740055504162737,5.02,100.28460855637904],"2002":[0.0849888050363319,-0.92349402694232,5.386,100.36983924682647],"2003":[1.38010935830795,-0.256541816316024,5.251,101.75505279119056],"2004":[2.11294823723127,-0.00857338820310271,4.734,103.90508438543577],"2005":[1.8482813374834,-0.28294606876439,4.446,105.82554266882816],"2006":[1.54630843078741,0.249355116079084,4.192,107.46193195704278],"2007":[1.72837912865577,0.0600394544986689,3.888,109.31928156023858],"2008":[-1.16662209355141,1.3800788616492,4.002,108.04393866904516],"2009":[-5.9359411383964,-1.35283672951718,5.068,101.63051406604554],"2010":[4.13645589222239,-0.728243207517778,5.102,105.83441545342637],"2011":[-0.20035785332982,-0.27245561610124,4.55,105.62236789053972],"2012":[1.64893452981225,-0.0440645104432601,4.358,107.36401158589216],"2013":[1.99727653399265,0.335037912184741,4.038,109.50836779525032],"2014":[0.905915486065865,2.75922671353253,3.589,110.50042105764547],"2015":[1.79997735783475,0.795279630579839,3.385,112.48940361699515],"2016":[0.704986495111257,-0.127258844489753,3.132,113.28243872092617],"2017":[1.62345062245441,0.484199796126385,2.822,115.12152317747258],"2018":[0.834143845965585,0.989094598021848,2.467,116.08180227843931],"2019":[-0.308496921143259,0.468776159383949,2.351,115.72369349240272],"2020":[-4.28327942675573,-0.024995834027731,2.809,110.76692433716077],"2021":[3.56419531474475,-0.233352779398263,2.808,114.71487386467271],"2022":[1.33164750653741,2.49770278172254,2.614,116.24247162211915],"2023":[0.720785304749811,3.26813365933163,2.6,117.08033027544937]}},"IND":{"name":"印度","values":{"2000":[3.84099115686554,4.0094359104519,7.589,100.0],"2001":[4.82396626397303,3.77929312235637,7.611,104.82396626397303],"2002":[3.80397532120038,4.29715203929561,7.681,108.81144407135798],"2003":[7.86038147545045,3.80585899528852,7.633,117.36443866431313],"2004":[7.92293661307978,3.76725173477517,7.598,126.66314874598356],"2005":[7.92343062131789,4.24634362031923,7.551,136.69921545964823],"2006":[8.06073257305057,5.79652337561633,7.553,147.71817364730867],"2007":[7.66081506510766,6.37288135593231,7.562,159.03458974798357],"2008":[3.08669805950082,8.34926704907574,7.629,163.94350734366967],"2009":[7.8618888330338,10.8823529411764,7.636,176.8325636400056],"2010":[8.49758470165625,11.9893899204244,7.631,191.85906051542526],"2011":[5.24131620024293,8.9117933648336,7.609,201.91500053585412],"2012":[5.45638755164772,9.47899691419792,7.645,212.9322654900019],"2013":[6.38610640091713,10.0178784746104,7.678,226.53034652607676],"2014":[7.41022760516977,6.66565671867899,7.656,243.31676079843882],"2015":[7.99625378567987,4.90697344127249,7.629,262.7729864949776],"2016":[8.25630550176662,4.94821634062134,7.611,284.46832703611886],"2017":[6.79538341902422,3.32817337461304,7.626,303.7990405639069],"2018":[6.45385134495295,3.93882646691642,7.652,323.40577902929476],"2019":[3.87143694070524,3.72950573539123,6.51,335.92622982701045],"2020":[-5.77772470687303,6.62343677628529,7.859,316.5173370494282],"2021":[9.68959249191741,5.13140747176363,6.38,347.1865771757865],"2022":[7.85399867475213,6.69903414079857,4.822,374.4546063460901],"2023":[7.32458491438675,5.64914318907925,4.172,401.88185195374206]}},"BRA":{"name":"巴西","values":{"2000":[4.38794944745618,7.04414105947265,10.889,100.0],"2001":[1.38989640095637,6.84035902487523,10.649,101.38989640095637],"2002":[3.05346185909312,8.45016437708331,10.641,104.48579821653361],"2003":[1.14082899824888,14.7149197228147,11.168,105.67780250163963],"2004":[5.75996463670954,6.59718509985963,10.072,111.76480655458582],"2005":[3.20213206130431,6.86953720898964,10.551,115.34366325852496],"2006":[3.96198871122617,4.18356812896909,9.692,119.91356617594245],"2007":[6.06987060678338,3.64127299102652,9.28,127.19216448280173],"2008":[5.09419544658736,5.67859390284168,8.268,133.67158193430052],"2009":[-0.125812002161169,4.88803479876798,9.419,133.50340704074847],"2010":[7.52822581815364,5.03872690108074,8.42,143.55384499770486],"2011":[3.97442307944702,6.6364496221309,7.578,149.25928214472725],"2012":[1.92117598576537,5.40349914036997,7.251,152.12681562981754],"2013":[3.00482266944432,6.204310666401,7.071,156.69795667216607],"2014":[0.503955740242247,6.32904015516138,6.755,157.48764501965775],"2015":[-3.54576339269425,9.02990102416136,8.538,151.90350575453445],"2016":[-3.27591690782192,8.73914352329393,11.58,146.9272731259474],"2017":[1.32286905404399,3.44637335032669,12.792,148.87092855408127],"2018":[1.783666761634,3.66485028376728,12.329,151.5262898244363],"2019":[1.22077782360842,3.73297621216893,11.936,153.37608916754962],"2020":[-3.2767587964736,3.21176803803376,13.697,148.35032467406475],"2021":[4.76260437908608,8.30165975585673,13.158,155.4156637333802],"2022":[3.01669435393015,9.28010608956872,9.231,160.10407928634814],"2023":[3.24165532906981,4.59356282283203,7.947,165.2941017045922]}}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const db = JSON.parse($('snapshot').textContent);
+const indicators = [
+  {id:'gdp_growth',name:'实际 GDP 增长率',series:'NY.GDP.MKTP.KD.ZG',note:'按不变价格计算的 GDP 比上年增长的百分比。期间均值为各年增长率的算术平均数，与年均复合增长率的计算方法不同。'},
+  {id:'inflation',name:'通货膨胀率',series:'FP.CPI.TOTL.ZG',note:'消费者价格指数（CPI）相对上年的变动率。负值表示该年消费者价格总水平低于上年。'},
+  {id:'unemployment',name:'失业率',series:'SL.UEM.TOTL.ZS',note:'失业人数占劳动力总数的百分比，采用国际劳工组织（ILO）模型估计值。'},
+  {id:'gdp_index',name:'实际 GDP 定基指数',series:'NY.GDP.MKTP.KD.ZG',note:'以 2000 年为 100，从 2001 年起逐年连乘实际 GDP 增长因子。改变起始年份时仍以 2000 年为基期。指数为 150 表示实际 GDP 比 2000 年增长了 50%。'}
+];
+const addOption = (el,name,value) => $(el).add(new Option(name,value));
+Object.entries(db).forEach(([id,x]) => addOption('country',x.name,id));
+indicators.forEach(m => addOption('indicator',m.name,m.id));
+for(let y=2000;y<=2023;++y){addOption('first',y,y);addOption('last',y,y)}
+const num = n => Number(n.toFixed(2))===0 ? '0.00' : n.toFixed(2);
+const pretty = n => num(n).replace('-','−');
+function set(id,value){$(id).textContent=value}
+let state,geom,pointerIndex=-1;
+function reset(){
+  $('country').value='CHN';$('indicator').value='gdp_growth';
+  $('first').value='2000';$('last').value='2023';render()
+}
+function render(event){
+  let first=Number($('first').value),last=Number($('last').value);
+  if(first>last){
+    if(event.target.id==='first'){$('last').value=last=first}
+    else {$('first').value=first=last}
+    set('status','已将起止年份调整为同一年。')
+  }
+  const country=$('country').value,series=db[country],i=$('indicator').selectedIndex,indicator=indicators[i];
+  const unit=i===3?'':'%',differenceUnit=i===3?'指数点':'百分点';
+  const rows=[];
+  for(let year=first;year<=last;++year)rows.push({year,value:series.values[year][i]});
+  const values=rows.map(r=>r.value),mean=values.reduce((a,b)=>a+b,0)/values.length;
+  const min=Math.min(...values),max=Math.max(...values),end=values[values.length-1];
+  const period=first===last?first+' 年':first+'—'+last+' 年';
+  state={country,series,indicator,first,last,period,rows,mean,min,max,unit,differenceUnit};
+  set('place',series.name);set('indicatorName',indicator.name);
+  set('scope',period+'　共 '+rows.length+' 年');
+  for(const [id,val] of Object.entries({average:mean,minimum:min,maximum:max,latest:end})){
+    $(id).innerHTML=pretty(val)+(unit?'<span>%</span>':'')
+  }
+  for(const [id,val] of [['lowYear',min],['highYear',max],['endYear',end]]){
+    const yrs=id==='endYear'?[last]:rows.filter(r=>r.value===val).map(r=>r.year);
+    const years=yrs.join('、')+' 年';
+    set(id,yrs.length>1?'共 '+yrs.length+' 年':years);$(id).title=years
+  }
+  $('definition').innerHTML='<b>'+(i===3?'定基指数（2000 年＝100）':'指标口径')+'</b>　'+indicator.note+' <span class="code">'+(i===3?'原指标 ':'')+indicator.series+'</span>';
+  set('tableScope',series.name+' · '+indicator.name+'　'+period);
+  set('caption',series.name+period+indicator.name+'及与所选时期算术均值的差额');
+  set('annualLabel',unit?'年度值（%）':'指数（2000 年＝100）');
+  set('deltaLabel','与均值之差（'+differenceUnit+'）');
+  const span=Math.max(max-mean,mean-min)||1;
+  $('rows').innerHTML=rows.map(({year,value})=>{
+    const diff=value-mean,len=Math.abs(diff)/span*49;
+    const amount=(diff>=.005?'+':'')+pretty(diff);
+    const side=diff<0?'right:50%':'left:50%';
+    return '<tr><th scope="row">'+year+'</th><td>'+pretty(value)+'</td><td>'+amount+'</td><td class="barcell"><span class="bars" aria-hidden="true"><i class="'+(diff<0?'neg':'')+'" style="'+side+';width:'+len+'%"></i></span></td></tr>'
+  }).join('');
+  const plot=$('plot');
+  plot.setAttribute('aria-valuemin',first);plot.setAttribute('aria-valuemax',last);
+  plot.setAttribute('aria-label',series.name+indicator.name+'，按年份查看');
+  pointerIndex=rows.length-1;
+  updateReadout(pointerIndex);draw()
+}
+$('restore').addEventListener('click',()=>{reset();set('status','已恢复中国 2000—2023 年实际 GDP 增长率。')});
+for(const id of ['country','indicator','first','last']) $(id).addEventListener('change',render);
+function csvExport(){
+  const {country,series,indicator,first,last,rows,mean,unit,differenceUnit}=state;
+  const title=indicator.name+(unit?'（%）':'（2000年=100）');
+  const cells=[['经济体','经济体代码','年份',title,'期间算术均值'+(unit?'（%）':''),'与期间均值之差（'+differenceUnit+'）'],
+    ...rows.map(({year,value})=>[series.name,country,year,value,mean,value-mean])];
+  const text=cells.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+  const blob=new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8;'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download='WDI_'+country+'_'+indicator.id+'_'+first+'-'+last+'.csv';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000);set('status','已导出 '+rows.length+' 年的数据。')
+}
+document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',csvExport));
+function axis(min,max,height){
+  if(min===max){const d=Math.max(1,Math.abs(min)*.08);min-=d;max+=d}
+  const pad=(max-min)*.055,raw=(max-min+2*pad)/Math.max(4,Math.min(7,Math.floor(height/44)));
+  const power=Math.pow(10,Math.floor(Math.log10(raw)));
+  const step=([1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*power>=raw)||10)*power;
+  let a=Math.floor((min-pad)/step),b=Math.ceil((max+pad)/step);
+  if(min>=0&&a<0)a=0;
+  const decimals=Math.max(0,-Math.floor(Math.log10(step))+(Number.isInteger(step/power)?0:1));
+  const ticks=[];for(let j=a;j<=b;j++)ticks.push(j*step);
+  return {lo:a*step,hi:b*step,ticks,decimals}
+}
+function draw(){
+  if(!state)return;
+  hide();
+  const {rows,mean,min,max,unit}=state;
+  const w=$('plot').clientWidth,h=$('plot').clientHeight,small=w<620;
+  if(!w||!h)return;
+  const axisY=axis(min,max,h-55),tickText=v=>Number(v.toFixed(axisY.decimals)).toString().replace('-','−')+unit;
+  const labelSize=Math.max(...axisY.ticks.map(v=>tickText(v).length));
+  const left=Math.max(small?35:48,Math.ceil((small?7.5:8.6)*labelSize)+10),right=w-(small?42:84);
+  const top=14,bottom=h-37,n=rows.length;
+  const x=i=>n===1?(left+right)/2:left+i*(right-left)/(n-1);
+  const y=v=>bottom-(bottom-top)*(v-axisY.lo)/(axisY.hi-axisY.lo);
+  const avgY=y(mean);
+  geom={left,right,top,bottom,w,h,x,y,n};
+  let svg='';
+  const line=(x1,y1,x2,y2,stroke,width,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+  const label=(tx,ty,anchor,text,cl='')=>'<text x="'+tx+'" y="'+ty+'" text-anchor="'+anchor+'" class="'+cl+'">'+text+'</text>';
+  axisY.ticks.forEach(v=>{
+    svg+=line(left,y(v),right,y(v),v===0?'#9db4c2':'#dce6eb',v===0?1.4:1);
+    svg+=label(left-10,y(v)+5,'end',tickText(v));
+  });
+  const maxTicks=Math.max(2,Math.floor((right-left)/(small?52:64))+1);
+  const step=Math.max(1,Math.ceil((n-1)/(maxTicks-1)));
+  const ticks=[];
+  for(let i=0;i<n-1;i+=step) if(i===0||x(n-1)-x(i)>=(small?39:47))ticks.push(i);
+  ticks.push(n-1);
+  ticks.forEach(i=>{
+    svg+=line(x(i),bottom,x(i),bottom+5,'#adbfca',1);
+    svg+=label(x(i),bottom+24,'middle',rows[i].year);
+  });
+  svg+=line(left,avgY,right,avgY,'#c5652b',1.9,'stroke-dasharray="7 5"');
+  svg+=label(right+9,avgY+5,'start',small?'均值':pretty(mean)+unit,'mean-text');
+  if(n>1){
+    const points=rows.map((row,i)=>x(i)+','+y(row.value)).join(' ');
+    svg+='<polyline points="'+points+'" fill="none" stroke="#007971" stroke-width="'+(small?2.5:3)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  const radius=n===1?5:small&&n>15?2.4:3.8;
+  rows.forEach((row,i)=>{
+    svg+='<circle cx="'+x(i)+'" cy="'+y(row.value)+'" r="'+radius+'" fill="white" stroke="#007971" stroke-width="'+(radius<3?1.7:2.15)+'"/>';
+  });
+  svg+='<g id="guide" visibility="hidden"><line y1="'+top+'" y2="'+bottom+'" stroke="#6e8e9f" stroke-dasharray="3 3"/><circle r="6" stroke="white" stroke-width="2" fill="#007971"/></g>';
+  svg+='<rect class="hover" x="'+(left-9)+'" y="0" width="'+(right-left+18)+'" height="'+(bottom+9)+'" fill="transparent"/>';
+  $('chart').setAttribute('viewBox','0 0 '+w+' '+h);
+  $('chart').innerHTML=svg;
+}
+function updateReadout(idx){
+  const row=state.rows[idx];$('plot').setAttribute('aria-valuenow',row.year);
+  $('plot').setAttribute('aria-valuetext',row.year+' 年，'+pretty(row.value)+state.unit)
+}
+function hide(){
+  $('tip').hidden=true;if($('guide'))$('guide').setAttribute('visibility','hidden')
+}
+function inspect(idx){
+  if(!geom)return;
+  const {rows,mean,unit,differenceUnit}=state;
+  const {w,h,x,y}=geom,tip=$('tip'),guide=$('guide');
+  idx=Math.max(0,Math.min(rows.length-1,idx));pointerIndex=idx;
+  const {year,value}=rows[idx],tx=x(idx),ty=y(value),d=value-mean;
+  guide.setAttribute('visibility','visible');guide.setAttribute('transform','translate('+tx+',0)');
+  guide.querySelector('circle').setAttribute('cy',ty);
+  const gap=Math.abs(d)<.005?'与均值相同（两位小数）':(d>0?'高于':'低于')+'均值 '+num(Math.abs(d))+' '+differenceUnit;
+  tip.innerHTML=year+' 年<strong>'+pretty(value)+unit+'</strong><small>'+gap+'</small>';
+  tip.hidden=false;
+  const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let px=tx+16+tw<w?tx+16:tx-16-tw,py=ty-th/2;
+  if(px<0){px=tx-tw/2;py=ty>h/2?ty-th-18:ty+18}
+  tip.style.left=Math.max(0,Math.min(w-tw,px))+'px';
+  tip.style.top=Math.max(0,Math.min(h-th,py))+'px';
+  updateReadout(idx)
+}
+function pointer(event){
+  if(!geom)return;
+  const {left,right,n,bottom}=geom,bounds=$('plot').getBoundingClientRect();
+  const dx=event.clientX-bounds.left,dy=event.clientY-bounds.top;
+  if(dx<left-12||dx>right+12||dy>bottom+12){hide();return}
+  inspect(Math.round((dx-left)/(right-left)*(n-1)))
+}
+$('plot').addEventListener('pointermove',pointer);
+$('plot').addEventListener('pointerdown',pointer);
+$('plot').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
+$('plot').addEventListener('pointercancel',hide);
+$('plot').addEventListener('blur',hide);
+$('plot').addEventListener('focus',()=>{if($('plot').matches(':focus-visible'))inspect(pointerIndex)});
+document.addEventListener('pointerdown',e=>{if(!$('plot').contains(e.target))hide()});
+$('plot').addEventListener('keydown',e=>{
+  const actions={ArrowLeft:pointerIndex-1,ArrowDown:pointerIndex-1,ArrowRight:pointerIndex+1,ArrowUp:pointerIndex+1,Home:0,End:state.rows.length-1};
+  if(e.key==='Escape')hide();
+  else if(Object.hasOwn(actions,e.key)){e.preventDefault();inspect(actions[e.key])}
+});
+reset();
+if(window.ResizeObserver)new ResizeObserver(draw).observe($('plot'));
+else window.addEventListener('resize',draw);
+window.addEventListener('beforeprint',draw);
+window.addEventListener('afterprint',draw);
+</script>
+</body>
+</html>
