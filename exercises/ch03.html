@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06134B">
+<title>第 3 章　数据的描述性分析 · 习题与答案</title>
+<meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+<script defer src="practice.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html#home"><img src="../mark.svg" alt="" width="34" height="34">应用统计分析与 R 语言实战</a>
+<nav aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#chapters">按章学习</a><a aria-current="page" href="../index.html#exercises">习题与答案</a><a href="../index.html#slides">教学课件</a><a href="../index.html#cases">综合案例</a><a href="../index.html#appb">术语与函数</a></nav>
+<a class="git" href="https://github.com/liangliangzhuang/applied-statistics-r" aria-label="项目 GitHub 仓库" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.09-.72.09-.72 1.19.09 1.82 1.23 1.82 1.23 1.06 1.82 2.78 1.3 3.46.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.85 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.4 11.4 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.54-2.78 5.54-5.43 5.84.43.37.8 1.09.8 2.2v3.24c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+
+<main class="wrap inner workbook">
+<a class="back" href="../index.html#exercises">← 全部习题与答案</a>
+<div class="title"><div><div class="kicker">第 3 章　/　课后习题</div><h1>数据的描述性分析</h1></div><a class="fill" href="ch03.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="related"><span>共 10 题</span><a href="../index.html#ch03">回到本章学习 →</a><a href="../downloads/ch03.zip" download>本章实验包 ↓</a></div>
+<div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>资料辨识</span></a><a href="#q02"><b>02</b><span>位置与离散</span></a><a href="#q03"><b>03</b><span>中心矩</span></a><a href="#q04"><b>04</b><span>标准化</span></a><a href="#q05"><b>05</b><span>缺失机制</span></a><a href="#q06"><b>06</b><span>异常值</span></a><a href="#q07"><b>07</b><span>相关分析</span></a><a href="#q08"><b>08</b><span>赛季报告</span></a><a href="#q09"><b>09</b><span>临床分组</span></a><a href="#q10"><b>10</b><span>报告复核</span></a></div></aside>
+<div class="items"><div class="notice"><p>本章习题主要考察数据的整理与描述、描述性统计量的计算、缺失值与异常值的处理以及变量间的相关分析等内容。对于需要使用 R 完成的习题，应给出相应的程序代码、计算结果及必要的统计图表，并结合实际问题对分析结果作出解释。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。</p></div>
+<section id="q01" class="problem">
+<h2><a href="#q01">第 1 题</a>资料辨识</h2>
+<div class="prompt"><p>结合本章介绍的 AFL 比赛数据、临床试验教学数据及睡眠时长与情绪数据，回答下列问题。</p>
+<p>（1）上述各组数据的观测单位分别是什么？每组数据包含哪些主要变量？这些变量分别属于哪种类型？</p>
+<p>（2）哪些数据来自实际观测记录，哪些数据是为教学需要而构造的？在解释统计分析结果时，为什么需要了解数据的来源及收集方式？</p>
+<p>（3）利用 AFL 决赛参赛球队数据 <code>afl_finalists</code>，统计各支球队参加决赛的频数和频率，编制频数分布表，并指出参加决赛次数最多的球队。</p>
+<p>（4）从上述数据中任选一组，分别提出一个可以利用现有数据回答的问题和一个需要补充其他数据才能回答的问题，并说明需要补充哪些信息。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）胜分差资料中一场比赛为一个观测单位，胜分差是离散型数量变量。决赛资料每次参赛记一条，球队为名义变量。临床资料以受试者为单位，药物和心理治疗方式为分类变量，情绪改善量为数量变量。睡眠资料以日为单位，两种睡眠时长和烦躁评分按数量变量处理，日期用于标识记录。</p><p>（2）按本章数据来源说明，AFL 资料来自实际比赛记录，临床试验和睡眠资料为教学需要而构造。带缺失的睡眠资料还人为设置了缺失值。教学数据可用于说明方法，不能据此推断药物的实际疗效。同一家庭的逐日记录也不能当作从不同家庭抽取的随机样本。</p><p>（3）设各队参赛次数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub><annotation encoding="application/x-tex">n_i</annotation></semantics></math>，先计数再除以参赛总次数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>load(&quot;data/aflsmall.Rdata&quot;)
+f &lt;- sort(table(afl.finalists), decreasing=TRUE)
+cbind(count=f, proportion=round(f/sum(f),4))</code></pre></details><pre tabindex="0" class="output"><code>                 count proportion
+Geelong             39     0.0975
+West Coast          38     0.0950
+Essendon            32     0.0800
+Collingwood         28     0.0700
+Melbourne           28     0.0700
+North Melbourne     28     0.0700
+Hawthorn            27     0.0675
+Adelaide            26     0.0650
+Carlton             26     0.0650
+Sydney              26     0.0650
+Brisbane            25     0.0625
+St Kilda            24     0.0600
+Western Bulldogs    24     0.0600
+Port Adelaide       17     0.0425
+Fremantle            6     0.0150
+Richmond             6     0.0150
+Fitzroy              0     0.0000</code></pre><p>Geelong 的记录数最多，频率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>9.75</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">39/400=9.75\%</annotation></semantics></math>。</p><p>（4）可以比较参赛频率。若要比较夺冠率，还需各次决赛的胜负资料，并说明以参赛次数还是赛季数作分母。</p>
+<a class="readpdf" href="ch03.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q02" class="problem">
+<h2><a href="#q02">第 2 题</a>位置与离散</h2>
+<div class="prompt"><p>利用 AFL 2010 赛季主客场比赛的胜分差数据 <code>afl_margins</code>，完成下列各题。</p>
+<p>（1）计算胜分差的均值、中位数、众数和 10% 截尾均值，并比较各项指标的计算结果。计算 10% 截尾均值时，应从有序数据的两端各去掉多少个观测值？</p>
+<p>（2）计算胜分差的极差、第一四分位数、第三四分位数、四分位间距、样本方差、样本标准差和变异系数，并将计算结果整理成统计表。</p>
+<p>（3）分别计算平均绝对偏差、未经缩放的中位数绝对偏差以及采用 <code>mad()</code> 函数默认参数得到的中位数绝对偏差，说明三者在计算方法上的区别。</p>
+<p>（4）结合图 3.2，分析少数比分悬殊的比赛对上述统计量的影响。若要描述该赛季比赛胜分差的集中趋势和离散程度，你认为应选择哪些统计量？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）将 176 个数由小到大排列。中间两项的平均数为中位数。众数由频数最大的一项确定。两端各去掉 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>176</mn><mo>×</mo><mn>0.1</mn><mo stretchy="false" form="postfix">⌋</mo><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">\lfloor176\times0.1\rfloor=17</annotation></semantics></math> 项，对余下 142 项求均值。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>x &lt;- read.csv(&quot;data/afl-margins.csv&quot;)$margin
+n &lt;- length(x)
+f &lt;- table(x)
+names(f)[f==max(f)]
+c(mean=mean(x), median=median(x), trimmed=mean(x,trim=.1))
+mean(sort(x)[18:159])</code></pre></details><pre tabindex="0" class="output"><code>[1] &quot;3&quot;
+   mean  median trimmed
+35.3011 30.5000 32.8239
+[1] 32.8239</code></pre><p>（2）四分位间距为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Q_3-Q_1</annotation></semantics></math>，变异系数按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>/</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">s/\bar x</annotation></semantics></math> 计算。样本标准差和胜分差的单位相同。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(range=diff(range(x)),quantile(x,c(.25,.75)),IQR=IQR(x),
+  variance=var(x),sd=sd(x),CV=sd(x)/mean(x))</code></pre></details><pre tabindex="0" class="output"><code>     range        25%        75%        IQR   variance         sd
+116.000000  12.750000  50.500000  37.750000 679.834513  26.073636
+        CV
+  0.738606 </code></pre><p>（3）先取绝对离差，再按所选中心求平均数或中位数。默认的 mad 还乘以正态分布下的校正常数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(mean(abs(x-mean(x))),median(abs(x-median(x))),
+  mad(x,constant=1),mad(x))</code></pre></details><pre tabindex="0" class="output"><code>[1] 21.1012 19.5000 19.5000 28.9107</code></pre><p>（4）均值 35.30 分高于中位数 30.5 分，截尾均值约 32.82 分，众数为 3 分。少数大值使均值升高，对平方离差的影响尤为明显。描述典型差距宜同时报告中位数和四分位间距 37.75 分。分布形态见第 8 题。</p>
+<a class="readpdf" href="ch03.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q03" class="problem">
+<h2><a href="#q03">第 3 题</a>中心矩</h2>
+<div class="prompt"><p>设一组样本观测值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_1,x_2,\ldots,x_n</annotation></semantics></math>，样本均值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar{x}</annotation></semantics></math>。结合 AFL 比赛胜分差数据，完成下列各题。</p>
+<p>（1）根据样本均值的定义，证明各观测值与样本均值的离差之和为零，即 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{i=1}^{n}(x_i-\bar{x})=0.
+</annotation></semantics></math></p>
+<p>（2）分别根据计算公式求出样本的二阶中心矩 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>2</mn></msub><annotation encoding="application/x-tex">m_2</annotation></semantics></math> 和样本方差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mn>2</mn></msup><annotation encoding="application/x-tex">s^2</annotation></semantics></math>，并验证二者之间的关系 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><msub><mi>m</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s^2=\frac{n}{n-1}m_2.
+</annotation></semantics></math></p>
+<p>（3）利用 R 中的 <code>var()</code> 函数计算样本方差，并与第（2）问的计算结果进行比较，说明产生差异或结果一致的原因。</p>
+<p>（4）分别计算样本的二阶、三阶和四阶中心矩，并根据本章介绍的计算公式求出修正样本偏度和修正样本超额峰度。利用 <code>e1071</code> 包中的 <code>skewness()</code> 和 <code>kurtosis()</code> 函数，设置参数 <code>type = 2</code>，验证计算结果。</p>
+<p>（5）若一组数据的偏度为 0，能否说明其分布一定对称？若偏度和超额峰度均为 0，能否说明其总体一定服从正态分布？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\bar x=\sum x_i/n</annotation></semantics></math> 得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>n</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum(x_i-\bar x)=\sum x_i-n\bar x=0</annotation></semantics></math>。</p><p>（2）（3）记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>k</mi></msub><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">m_k=n^{-1}\sum(x_i-\bar x)^k</annotation></semantics></math>。方差与二阶中心矩共用离差平方和，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><msub><mi>m</mi><mn>2</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s^2=nm_2/(n-1)</annotation></semantics></math>。var 以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> 为分母。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>u &lt;- x-mean(x)
+m &lt;- sapply(2:4,function(k) mean(u^k))
+m
+c(sum(u),sum(u^2)/(n-1),n*m[1]/(n-1),var(x))</code></pre></details><pre tabindex="0" class="output"><code>[1]     675.972   13598.413 1400217.443
+[1] -1.06581e-12  6.79835e+02  6.79835e+02  6.79835e+02</code></pre><p>（4）先计算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>3</mn></msub><mi>/</mi><msubsup><mi>m</mi><mn>2</mn><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">g_1=m_3/m_2^{3/2}</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>2</mn></msub><mo>=</mo><msub><mi>m</mi><mn>4</mn></msub><mi>/</mi><msubsup><mi>m</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">g_2=m_4/m_2^2-3</annotation></semantics></math>，再按样本量修正。</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>=</mo><mfrac><msqrt><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac><msub><mi>g</mi><mn>1</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>G</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>g</mi><mn>2</mn></msub><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">G_1=\frac{\sqrt{n(n-1)}}{n-2}g_1,\quad G_2=\frac{n-1}{(n-2)(n-3)}[(n+1)g_2+6].</annotation></semantics></math></p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>g1 &lt;- m[2]/m[1]^1.5
+g2 &lt;- m[3]/m[1]^2-3
+c(sqrt(n*(n-1))*g1/(n-2), e1071::skewness(x,type=2))
+c((n-1)*((n+1)*g2+6)/((n-2)*(n-3)),
+  e1071::kurtosis(x,type=2))</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.780408 0.780408
+[1] 0.101097 0.101097</code></pre><p>偏度约 0.780，右尾较长。超额峰度约 0.101。两种算法的结果一致。</p><p>（5）取值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-3,-1,2</annotation></semantics></math> 的概率分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>4</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10,5/10,4/10</annotation></semantics></math>，均值和三阶矩都为零，分布却不对称。又如以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn><mo>,</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6,2/3,1/6</annotation></semantics></math> 的概率取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msqrt><mn>3</mn></msqrt><mo>,</mo><mn>0</mn><mo>,</mo><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">-\sqrt3,0,\sqrt3</annotation></semantics></math>，方差为 1、四阶矩为 3，偏度与超额峰度均为零，却是离散分布。</p>
+<a class="readpdf" href="ch03.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q04" class="problem">
+<h2><a href="#q04">第 4 题</a>标准化</h2>
+<div class="prompt"><p>数据标准化是统计分析中常用的数据处理方法。结合本章介绍的标准化方法，完成下列各题。</p>
+<p>（1）某名学生的高等数学和大学英语成绩分别为 86 分和 82 分。已知全班高等数学成绩的平均分为 76 分，标准差为 8 分，大学英语成绩的平均分为 70 分，标准差为 6 分。分别计算该生两门课程成绩的标准分，并比较其在班级中的相对表现。</p>
+<p>（2）利用 R 中的 <code>scale()</code> 函数对 AFL 比赛胜分差数据进行标准化处理，分别计算标准化后数据的样本均值、样本标准差和均方根。</p>
+<p>（3）根据样本标准化值的计算公式，证明标准化后数据的样本均值为 0，样本标准差为 1，均方根为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{(n-1)/n}</annotation></semantics></math>，并与第（2）问的计算结果进行比较。</p>
+<p>（4）分别绘制标准化前后胜分差的直方图，比较二者的分布形态。标准化是否改变了数据的偏度和峰度？经过标准化处理后，数据是否一定服从标准正态分布？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）数学标准分为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>86</mn><mo>−</mo><mn>76</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8</mn><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">(86-76)/8=1.25</annotation></semantics></math>，英语为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>82</mn><mo>−</mo><mn>70</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>6</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(82-70)/6=2</annotation></semantics></math>。英语原始成绩较低，但超过班级均值的标准差数较多。</p><p>（2）（3）令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">z_i=(x_i-\bar x)/s</annotation></semantics></math>。由离差之和为零，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>z</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar z=0</annotation></semantics></math>。因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum z_i^2=\sum(x_i-\bar x)^2/s^2=n-1</annotation></semantics></math>，样本方差为 1，均方根为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{(n-1)/n}</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>z &lt;- as.numeric(scale(x))
+c(mean(z),sd(z),sqrt(mean(z^2)),sqrt((n-1)/n))</code></pre></details><pre tabindex="0" class="output"><code>[1] -1.48871e-16  1.00000e+00  9.97155e-01  9.97155e-01</code></pre><p>（4）要比较分布形态，分组界限也要进行相同变换。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,2))
+br &lt;- seq(0,120,10)
+hist(x,breaks=br,main=&quot;&quot;,xlab=&quot;Margin&quot;)
+hist(z,breaks=(br-mean(x))/sd(x),main=&quot;&quot;,xlab=&quot;Standard score&quot;)</code></pre></details><figure><img src="figures/ch03-q4b4.png" alt="胜分差与标准分的频数分布" loading="lazy"><figcaption>胜分差与标准分的频数分布</figcaption></figure><p>各组频数不变。平移及正比例缩放不改变偏度与峰度，标准化后的数据仍然右偏。均值为零、标准差为 1 并不能保证服从标准正态分布。</p>
+<a class="readpdf" href="ch03.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q05" class="problem">
+<h2><a href="#q05">第 5 题</a>缺失机制</h2>
+<div class="prompt"><p>利用第 3.4 节中含有缺失值的睡眠时长与情绪数据 <code>parenthood_missing</code>，分析缺失值对描述性统计和相关分析结果的影响。</p>
+<p>（1）分别统计成人睡眠时长、婴儿睡眠时长和成人烦躁评分的缺失值个数、缺失比例及有效观测值个数，并计算三个变量均无缺失的观测记录数。</p>
+<p>（2）分别采用以下两种方法计算成人睡眠时长的均值和标准差，并比较计算结果及相应的有效样本量。</p>
+<p>① 仅排除成人睡眠时长缺失的观测记录。</p>
+<p>② 删除上述三个变量中任一变量存在缺失值的观测记录。</p>
+<p>（3）采用完整案例法和逐对删除法，分别计算三个变量两两之间的皮尔逊相关系数，并将相关系数及其相应的有效样本量整理成统计表。</p>
+<p>（4）比较两种缺失值处理方法的计算结果，分析其差异产生的原因。为什么采用逐对删除法得到的相关矩阵有时不适合直接用于后续的多元统计分析？</p>
+<p>（5）假设成人睡眠时间越短，越容易忘记记录当天的睡眠时长。在这种情况下，睡眠时长数据可能属于哪种缺失机制？若直接忽略缺失值，计算得到的平均睡眠时长可能产生怎样的偏差？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）每列分别计数，再按行判定三个变量是否全部有记录。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>d &lt;- read.csv(&quot;data/parenthood-missing.csv&quot;)[1:3]
+names(d) &lt;- c(&quot;adult&quot;,&quot;infant&quot;,&quot;score&quot;)
+ok &lt;- complete.cases(d)
+cbind(lost=colSums(is.na(d)),rate=colMeans(is.na(d)),
+      valid=colSums(!is.na(d)))
+sum(ok)</code></pre></details><pre tabindex="0" class="output"><code>       lost rate valid
+adult     9 0.09    91
+infant   11 0.11    89
+score     8 0.08    92
+[1] 73</code></pre><p>（2）只要求成人睡眠时长有效时有 91 天，要求三个变量均有记录时只剩 73 天。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>desc &lt;- function(v) c(n=length(v),mean=mean(v),sd=sd(v))
+rbind(available=desc(na.omit(d$adult)),full=desc(d$adult[ok]))</code></pre></details><pre tabindex="0" class="output"><code>           n    mean      sd
+available 91 6.97692 1.02041
+full      73 7.04384 1.02047</code></pre><p>（3）对每一对变量单独计算相关系数，同时列出相应记录数。两列非缺失指示变量的内积就是两列均有效的天数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>pairs &lt;- combn(1:3,2)
+t(apply(pairs,2,function(k) {
+  a &lt;- d[,k]
+  c(i=k[1],j=k[2],n1=sum(ok),r1=cor(a[ok,])[1,2],
+    n2=sum(complete.cases(a)),r2=cor(na.omit(a))[1,2])
+}))</code></pre></details><pre tabindex="0" class="output"><code>     i j n1        r1 n2        r2
+[1,] 1 2 73  0.639498 80  0.614723
+[2,] 1 3 73 -0.899515 83 -0.903442
+[3,] 2 3 73 -0.586561 82 -0.567803</code></pre><p>（4）成人睡眠均值由约 6.98 小时变为 7.04 小时。按成人、婴儿、评分编号，逐对删除的样本量分别为 80、83、82。所用日期不同，逐对计算的相关矩阵甚至可能不满足半正定性。</p><p>（5）若是否记录直接取决于未观察到的睡眠时长，则可能是非随机缺失。睡得短的日子较易遗漏，留下的记录会使平均时长偏高。</p>
+<a class="readpdf" href="ch03.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q06" class="problem">
+<h2><a href="#q06">第 6 题</a>异常值</h2>
+<div class="prompt"><p>利用 AFL 比赛胜分差数据，比较不同异常值识别方法的计算结果。</p>
+<p>（1）计算胜分差的样本均值和样本标准差，利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">3\sigma</annotation></semantics></math> 原则确定潜在异常值的判断上界和下界，并列出相应的潜在异常值。</p>
+<p>（2）计算胜分差的第一四分位数、第三四分位数和四分位间距，分别采用 1.5 倍和 3 倍四分位间距确定判断界限，即 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mi>k</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mi>k</mi><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+L=Q_1-k\mathrm{IQR},\qquad
+U=Q_3+k\mathrm{IQR},
+</annotation></semantics></math> 其中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 分别取 1.5 和 3。列出两种情况下识别出的潜在异常值。</p>
+<p>（3）绘制胜分差的箱线图，将上述三种情况下的判断界限、潜在异常值个数及具体取值整理成统计表，并比较不同方法的识别结果。</p>
+<p>（4）结合胜分差的分布特征，说明不同方法识别出的潜在异常值可能存在差异的原因。若某一观测值被识别为异常值，是否应当将其直接删除？在作出处理决定之前，还需要核查哪些信息？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）至（3）分别取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>±</mo><mn>3</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">\bar x\pm3s</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mi>k</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>,</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mi>k</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[Q_1-k\,\mathrm{IQR},Q_3+k\,\mathrm{IQR}]</annotation></semantics></math> 为界限。只标记严格落在界限以外的观测。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>q &lt;- quantile(x,c(.25,.75),names=FALSE)
+lim &lt;- rbind(sd3=mean(x)+c(-3,3)*sd(x),
+             iqr15=q+c(-1.5,1.5)*IQR(x),
+             iqr3=q+c(-3,3)*IQR(x))
+out &lt;- apply(lim,1,function(b) list(x[x&lt;b[1] | x&gt;b[2]]))
+data.frame(lim, count=sapply(out,function(a) length(a[[1]])),
+  values=sapply(out,function(a) paste(a[[1]],collapse=&quot;,&quot;)))
+boxplot.stats(x)$stats
+boxplot.stats(x)$out</code></pre></details><pre tabindex="0" class="output"><code>             X1      X2 count  values
+sd3    -42.9198 113.522     1     116
+iqr15  -43.8750 107.125     2 108,116
+iqr3  -100.5000 163.750     0
+[1]   0.0  12.5  30.5  51.0 108.0
+[1] 116</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>boxplot(x,horizontal=TRUE,xlab=&quot;Margin&quot;,col=&quot;grey90&quot;)</code></pre></details><figure><img src="figures/ch03-q6b2.png" alt="按默认铰链绘制的胜分差箱线图" loading="lazy"><figcaption>按默认铰链绘制的胜分差箱线图</figcaption></figure><p>（4）三倍标准差法检出 116，1.5 倍四分位间距法检出 108 和 116，3 倍法没有检出。右尾使均值和标准差增大。箱线图用上下铰链，和默认样本分位数的插值规则不同，图中只标出 116。应回查比分、单位和录入记录，真实的悬殊比分应保留。</p>
+<a class="readpdf" href="ch03.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q07" class="problem">
+<h2><a href="#q07">第 7 题</a>相关分析</h2>
+<div class="prompt"><p>利用安斯科姆四重奏及其他实际数据，分析不同变量之间的相关关系。</p>
+<p>（1）利用 R 中的内置数据集 <code>anscombe</code>，分别计算四组数据中两个变量的均值、样本标准差、样本协方差和皮尔逊相关系数，并将计算结果整理成统计表。</p>
+<p>（2）分别绘制四组数据的散点图，在图中添加相应的线性拟合直线，比较四组数据的分布形态及变量之间的关系。</p>
+<p>（3）对于第三组和第四组数据，分别找出对相关系数影响较大的观测点，尝试在暂时排除相应观测点后重新计算皮尔逊相关系数。比较计算结果，并解释其中可能出现的相关系数无定义的情况。</p>
+<p>（4）利用本章介绍的学生学习时间与考试成绩数据 <code>effort_data</code>，分别计算两个变量的皮尔逊相关系数和斯皮尔曼秩相关系数。根据两个变量的秩次，验证斯皮尔曼秩相关系数的计算结果，并结合散点图解释两种相关系数存在差异的原因。</p>
+<p>（5）自行选取一组具有明确来源的实际数据，如居民收入与消费支出、企业广告投入与销售额等，绘制散点图，并分别计算皮尔逊相关系数和斯皮尔曼秩相关系数。结合数据来源和散点图的分布特征，用不超过 100 字的文字说明两个变量之间的关系。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）分别对四组数据计算相同的统计量。协方差除以两变量样本标准差之积即得相关系数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>A &lt;- anscombe
+t(sapply(1:4,function(i) {
+  a &lt;- A[[i]]
+  b &lt;- A[[i+4]]
+  c(mx=mean(a),my=mean(b),sx=sd(a),sy=sd(b),
+    cov=cov(a,b),r=cor(a,b))
+}))</code></pre></details><pre tabindex="0" class="output"><code>     mx      my      sx      sy   cov        r
+[1,]  9 7.50091 3.31662 2.03157 5.501 0.816421
+[2,]  9 7.50091 3.31662 2.03166 5.500 0.816237
+[3,]  9 7.50000 3.31662 2.03042 5.497 0.816287
+[4,]  9 7.50091 3.31662 2.03058 5.499 0.816521</code></pre><p>（2）在相同坐标范围内观察点的分布和回归直线的位置。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(2,2),mar=c(2.1,2.5,1.1,.4),mgp=c(1,.4,0))
+for(i in 1:4) {
+  a &lt;- A[[i]]
+  b &lt;- A[[i+4]]
+  plot(a,b,xlim=c(3,20),ylim=c(2,14),main=as.character(as.roman(i)),
+       xlab=&quot;&quot;,ylab=&quot;&quot;,pch=16)
+  abline(lm(b~a))
+}</code></pre></details><figure><img src="figures/ch03-q7b3.png" alt="安斯科姆四重奏及最小二乘直线" loading="lazy"><figcaption>安斯科姆四重奏及最小二乘直线</figcaption></figure><p>（3）第一组近似线性，第二组明显弯曲。第三组的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>13</mn><mo>,</mo><mn>12.74</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(13,12.74)</annotation></semantics></math> 偏离直线，第四组的横坐标 19 具有较大杠杆作用。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>with(subset(A,x3!=13),cor(x3,y3))
+with(subset(A,x4!=19),sd(x4))</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.999997
+[1] 0</code></pre><p>第三组去掉该点后相关系数接近 1。第四组余下横坐标全为 8，计算相关系数的分母为零。</p><p>（4）（5）斯皮尔曼秩相关系数等于两列秩的皮尔逊相关系数。有并列时取平均秩。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>eff &lt;- read.csv(&quot;data/effort.csv&quot;)
+assoc &lt;- function(a,b) c(cor(a,b),cor(a,b,method=&quot;spearman&quot;),
+                        cor(rank(a),rank(b)))
+assoc(eff[[1]],eff[[2]])
+with(mtcars,assoc(wt,mpg))</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.909402 1.000000 1.000000
+[1] -0.867659 -0.886422 -0.886422</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,2))
+plot(eff[[1]],eff[[2]],xlab=&quot;Hours&quot;,ylab=&quot;Grade&quot;,pch=16)
+plot(mpg~wt,mtcars,pch=16)</code></pre></details><figure><img src="figures/ch03-q7b9.png" alt="学习时间与成绩、汽车重量与燃油效率的散点图" loading="lazy"><figcaption>学习时间与成绩、汽车重量与燃油效率的散点图</figcaption></figure><p>学习时间与成绩次序完全一致，秩相关为 1，但点不在一条直线上，线性相关约为 0.909。R 内置 mtcars 的 32 款汽车中，车重与燃油效率的两种相关系数约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.868</mn></mrow><annotation encoding="application/x-tex">-0.868</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.886</mn></mrow><annotation encoding="application/x-tex">-0.886</annotation></semantics></math>，较重车型的每加仑行驶里程通常较短。</p>
+<a class="readpdf" href="ch03.pdf#page=7" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q08" class="problem">
+<h2><a href="#q08">第 8 题</a>赛季报告</h2>
+<div class="prompt"><p>利用 AFL 2010 赛季主客场比赛的胜分差数据，综合运用本章介绍的统计分析方法，完成一份比赛胜分差的描述性分析报告。报告应包括以下内容。</p>
+<p>（1）说明研究目的、数据来源、观测单位、变量含义及观测值个数，并检查数据中是否存在缺失值。</p>
+<p>（2）分别采用 5 分和 10 分的组距对胜分差进行分组，计算各组的频数、频率、累计频数和累计频率，编制频数分布表，并绘制相应的直方图。比较不同组距对直方图形态的影响。</p>
+<p>（3）根据频数分布表或原始数据，分别计算胜分差不超过 15 分、超过 30 分以及超过 60 分的比赛场数及其所占比例，并说明在什么情况下仅利用分组频数分布表无法准确获得所需结果。</p>
+<p>（4）选择适当的描述性统计量，从集中趋势、离散程度和分布形态三个方面分析胜分差的分布特征，并说明选择这些统计量的理由。</p>
+<p>（5）绘制胜分差的箱线图，识别潜在异常值。分别计算保留全部比赛记录和暂时排除潜在异常值时的主要统计量，分析这些观测值对统计结果的影响，并说明最终采用的数据处理方法及其依据。</p>
+<p>（6）综合上述分析结果，说明仅利用平均胜分差描述该赛季比赛双方的比分差距是否充分。结合统计表、统计图和描述性统计量，对该赛季比赛胜分差的主要特征作出总结。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）研究 AFL 2010 赛季各场比分的接近程度。每场主客场比赛记录一次双方得分之差的绝对值，单位为分。</p><p>（2）以 0 为下界，第一组包括左端点，其余组左开右闭。下表依次列上界、频数、频率、累计频数及累计频率。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(length(x),sum(is.na(x)))
+freq &lt;- function(w) {
+  h &lt;- hist(x,breaks=seq(0,120,w),plot=FALSE)
+  f &lt;- h$counts
+  cbind(upper=h$breaks[-1],n=f,p=f/sum(f),
+        N=cumsum(f),P=cumsum(f)/sum(f))
+}
+round(freq(5),4)
+round(freq(10),4)</code></pre></details><pre tabindex="0" class="output"><code>[1] 176   0
+      upper  n      p   N      P
+ [1,]     5 19 0.1080  19 0.1080
+ [2,]    10 19 0.1080  38 0.2159
+ [3,]    15 10 0.0568  48 0.2727
+ [4,]    20 13 0.0739  61 0.3466
+ [5,]    25 12 0.0682  73 0.4148
+ [6,]    30 15 0.0852  88 0.5000
+ [7,]    35  8 0.0455  96 0.5455
+ [8,]    40 15 0.0852 111 0.6307
+ [9,]    45  9 0.0511 120 0.6818
+[10,]    50 12 0.0682 132 0.7500
+[11,]    55  9 0.0511 141 0.8011
+[12,]    60  5 0.0284 146 0.8295
+[13,]    65  6 0.0341 152 0.8636
+[14,]    70  4 0.0227 156 0.8864
+[15,]    75  6 0.0341 162 0.9205
+[16,]    80  1 0.0057 163 0.9261
+[17,]    85  5 0.0284 168 0.9545
+[18,]    90  1 0.0057 169 0.9602
+[19,]    95  2 0.0114 171 0.9716
+[20,]   100  1 0.0057 172 0.9773
+[21,]   105  2 0.0114 174 0.9886
+[22,]   110  1 0.0057 175 0.9943
+[23,]   115  0 0.0000 175 0.9943
+[24,]   120  1 0.0057 176 1.0000
+      upper  n      p   N      P
+ [1,]    10 38 0.2159  38 0.2159
+ [2,]    20 23 0.1307  61 0.3466
+ [3,]    30 27 0.1534  88 0.5000
+ [4,]    40 23 0.1307 111 0.6307
+ [5,]    50 21 0.1193 132 0.7500
+ [6,]    60 14 0.0795 146 0.8295
+ [7,]    70 10 0.0568 156 0.8864
+ [8,]    80  7 0.0398 163 0.9261
+ [9,]    90  6 0.0341 169 0.9602
+[10,]   100  3 0.0170 172 0.9773
+[11,]   110  3 0.0170 175 0.9943
+[12,]   120  1 0.0057 176 1.0000</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,2))
+for(w in c(5,10)) hist(x,breaks=seq(0,120,w),
+  main=paste(&quot;Width =&quot;,w),xlab=&quot;Margin&quot;)</code></pre></details><figure><img src="figures/ch03-q8b3.png" alt="组距分别为 5 分和 10 分的直方图" loading="lazy"><figcaption>组距分别为 5 分和 10 分的直方图</figcaption></figure><p>（3）15 分落在 10 分组距的一组内部，单用该表不能确定不超过 15 分的场数。直接按原始记录计数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>k &lt;- c(sum(x&lt;=15),sum(x&gt;30),sum(x&gt;60))
+cbind(k,proportion=k/length(x))</code></pre></details><pre tabindex="0" class="output"><code>      k proportion
+[1,] 48   0.272727
+[2,] 88   0.500000
+[3,] 30   0.170455</code></pre><p>（4）偏度反映左右不对称程度，均值、标准差与中位数、四分位间距配合使用。正偏度和较长的右尾一致。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(skew=e1071::skewness(x,type=2),excess=e1071::kurtosis(x,type=2))</code></pre></details><pre tabindex="0" class="output"><code>    skew   excess
+0.780408 0.101097 </code></pre><p>（5）按箱线图铰链确定标记，再用第 7 型四分位数作敏感性比较。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>boxplot(x,horizontal=TRUE,xlab=&quot;Margin (points)&quot;)</code></pre></details><figure><img src="figures/ch03-q8b9.png" alt="比赛胜分差与箱线图标记" loading="lazy"><figcaption>比赛胜分差与箱线图标记</figcaption></figure><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>q &lt;- quantile(x,c(.25,.75),type=7)
+keep &lt;- x&gt;=q[1]-1.5*diff(q) &amp; x&lt;=q[2]+1.5*diff(q)
+print(x[!keep])</code></pre></details><pre tabindex="0" class="output"><code>[1] 108 116</code></pre><p>保留全样本，对照两种临时剔除结果。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>stat &lt;- function(v) c(n=length(v),mean=mean(v),sd=sd(v),
+                       median=median(v),IQR=IQR(v))
+rbind(all=stat(x),hinge=stat(x[!x%in%boxplot.stats(x)$out]),
+      type7=stat(x[keep]))</code></pre></details><pre tabindex="0" class="output"><code>        n    mean      sd median   IQR
+all   176 35.3011 26.0736   30.5 37.75
+hinge 175 34.8400 25.4185   30.0 37.50
+type7 174 34.4195 24.8741   29.5 37.75</code></pre><p>176 场无缺失。按右闭区间，胜分差不超过 15、超过 30、超过 60 的分别为 48、88、30 场，占 27.27%、50%、17.05%。组距 5 比 10 保留更多细节，分界在组内时需查原始值。按 R 默认箱线图暂去 116 后，均值 34.84、中位数 30、标准差 25.42。核实后保留真实比赛，说明右尾抬高均值。</p><p>（6）约四分之一的比赛胜分差不超过 15 分，同时又有约六分之一超过 60 分。平均数不足以反映这种差别，中位数和四分位间距受少数大值影响较小。</p>
+<a class="readpdf" href="ch03.pdf#page=9" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q09" class="problem">
+<h2><a href="#q09">第 9 题</a>临床分组</h2>
+<div class="prompt"><p>利用第 3.3 节介绍的临床试验教学数据 <code>clinical_trial</code>，考察不同药物组别和心理治疗方式下受试者情绪改善量的差异。</p>
+<p>（1）计算全部 18 名受试者情绪改善量的均值、样本标准差和中位数。</p>
+<p>（2）分别以药物组别和心理治疗方式为分组变量进行简单分组，计算各组的样本量、均值、样本标准差和中位数。</p>
+<p>（3）以药物组别和心理治疗方式为分组变量进行复合分组，计算各组情绪改善量的主要描述性统计量，并绘制各组原始观测值及样本均值的分布图。</p>
+<p>（4）根据第（2）问或第（3）问得到的各组样本量及组均值，计算全部受试者情绪改善量的总均值，并与第（1）问的结果进行比较。若各组样本量不同，能否直接采用各组均值的简单算术平均数计算总均值？说明理由。</p>
+<p>（5）比较不同药物组在相同心理治疗方式下的平均情绪改善量，以及同一药物组在不同心理治疗方式下的平均情绪改善量。与仅考察全部受试者的总均值相比，分组描述统计能够提供哪些进一步的信息？</p>
+<p>（6）根据上述分析结果，能否判断不同药物的实际治疗效果存在显著差异？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）至（3）对全体、各单因素组及各因素组合使用同一统计函数。为便于作图，以数字表示组别，先核对顺序。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>a &lt;- read.csv(&quot;data/clinical-trial.csv&quot;)
+g &lt;- interaction(a$drug,a$therapy)
+tab &lt;- function(k) t(sapply(split(a$mood_gain,k),
+  function(v) c(desc(v),median=median(v))))
+tab(rep(1,nrow(a)))
+tab(a$drug)
+tab(a$therapy)
+joint &lt;- tab(g)
+joint</code></pre></details><pre tabindex="0" class="output"><code>   n     mean       sd median
+1 18 0.883333 0.533854   0.85
+         n     mean       sd median
+Anxifree 6 0.716667 0.392003    0.7
+Joyzepam 6 1.483333 0.213698    1.4
+安慰剂   6 0.450000 0.281069    0.4
+             n     mean       sd median
+无心理治疗   9 0.722222 0.586894    0.5
+认知行为治疗 9 1.044444 0.450309    1.1
+                      n    mean       sd median
+Anxifree.无心理治疗   3 0.40000 0.200000    0.4
+Joyzepam.无心理治疗   3 1.46667 0.208167    1.4
+安慰剂.无心理治疗     3 0.30000 0.200000    0.3
+Anxifree.认知行为治疗 3 1.03333 0.208167    1.1
+Joyzepam.认知行为治疗 3 1.50000 0.264575    1.4
+安慰剂.认知行为治疗   3 0.60000 0.300000    0.6</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>stripchart(a$mood_gain~as.integer(g),vertical=TRUE,
+  method=&quot;stack&quot;,xlab=&quot;Group&quot;,ylab=&quot;Gain&quot;)
+points(1:6,joint[,&quot;mean&quot;],pch=18,cex=1.3)</code></pre></details><figure><img src="figures/ch03-q9b2.png" alt="按上表行序列出的六组观测值与组均值（实心菱形）" loading="lazy"><figcaption>按上表行序列出的六组观测值与组均值（实心菱形）</figcaption></figure><p>（4）各组总和为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>j</mi></msub><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">n_j\bar x_j</annotation></semantics></math>，故总均值是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>n</mi><mi>j</mi></msub><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mi>/</mi><mo>∑</mo><msub><mi>n</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum n_j\bar x_j/\sum n_j</annotation></semantics></math>。只有在各组人数相等时，才能普遍用简单平均代替加权平均。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>weighted.mean(joint[,&quot;mean&quot;],joint[,&quot;n&quot;])</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.883333</code></pre><p>（5）（6）无心理治疗时，安慰剂、Anxifree 和 Joyzepam 组的均值分别为 0.300、0.400 和 1.467，接受认知行为治疗时分别为 0.600、1.033 和 1.500。两种心理治疗分组的均值差在三个药物组内并不相同。每个组合只有 3 人，不能由教学数据的描述性差异判定真实疗效。</p>
+<a class="readpdf" href="ch03.pdf#page=12" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q10" class="problem">
+<h2><a href="#q10">第 10 题</a>报告复核</h2>
+<div class="prompt"><p>利用人工智能工具辅助完成数据的描述性分析，并对分析结果进行复核。使用本章<a href="../downloads/ch03.zip">配套实践材料（本章实验包）</a>中的 AFL 比赛胜分差数据，在同一人工智能模型的两个独立对话中，分别完成以下任务。</p>
+<p>（1）仅向人工智能工具提供数据、研究背景和分析目的，要求其自行选择统计分析方法，完成一份比赛胜分差的描述性分析报告。</p>
+<p>（2）根据本章所学知识，进一步明确数据整理、统计量选择、统计图形绘制、异常值识别及分析结果解释等方面的要求，在不直接提供计算结果的情况下，要求人工智能工具重新完成一份分析报告。</p>
+<p>（3）利用 R 独立完成相应的统计计算和图形绘制，分别核对两份报告中的样本量、均值、中位数、标准差、四分位间距及异常值识别结果。</p>
+<p>（4）从统计方法的选择、计算结果的准确性、统计图表的规范性、异常值的处理及分析结论的合理性等方面比较两份报告。对于两份报告中存在差异的内容，结合实际计算结果分析其产生的原因。</p>
+<p>（5）根据复核结果，对人工智能工具生成的分析报告进行必要的修改和完善，并结合本次实践，说明掌握统计学基本知识对于利用人工智能工具开展数据分析的重要性。</p>
+<p>完成本题时，应记录所使用的人工智能工具及其模型名称、使用日期、输入的提示词和生成的主要结果，并保留用于复核的 R 代码。两份报告均可能得到合理的分析结果，应根据实际计算和复核情况进行评价，避免仅凭一次分析结果判断不同提示方式或人工智能工具的优劣。若暂时无法使用人工智能工具，可利用本章提供的 AFL 比赛数据独立完成描述性分析报告，并列出对分析结果进行复核时应重点检查的内容。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）（2）两个独立对话均使用同一份胜分差资料。第一次可要求“概括本赛季各场比赛的比分差距并写成报告”。第二次补充“核查缺失和单位，列出分组界限，结合直方图和箱线图比较不同位置和离散指标，说明异常值的判断规则及处理依据”。</p><p>（3）按第 2、6、8 题复算，并将下列数值作为核对依据。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(stat(x),missing=sum(is.na(x)))
+q + c(-1.5,1.5)*IQR(x)
+boxplot.stats(x)$out</code></pre></details><pre tabindex="0" class="output"><code>       n     mean       sd   median      IQR  missing
+176.0000  35.3011  26.0736  30.5000  37.7500   0.0000
+    25%     75%
+-43.875 107.125
+[1] 116</code></pre><p>（4）（5）若一份报告列出 108 和 116，另一份只列出 116，先核对分位数算法。若使用同一规则仍不同，再查数据版本和筛选步骤。图须标出组距、坐标含义和单位。可采用第 8 题保留真实观测的报告，并补充敏感性比较。</p><p>记录模型、日期、原提示和原结果。这里给出独立复核方案，两次实际回答须分别留存，不能据一次比较给模型或提示方式排名。</p>
+<a class="readpdf" href="ch03.pdf#page=14" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section></div></div>
+<div class="next"><a href="ch02.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch04.html">下一章习题 →</a></div></main>
+<footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

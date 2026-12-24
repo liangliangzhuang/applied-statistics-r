@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06134B">
+<title>第 13 章　综合统计分析实践 · 习题与答案</title>
+<meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+<script defer src="practice.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html#home"><img src="../mark.svg" alt="" width="34" height="34">应用统计分析与 R 语言实战</a>
+<nav aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#chapters">按章学习</a><a aria-current="page" href="../index.html#exercises">习题与答案</a><a href="../index.html#slides">教学课件</a><a href="../index.html#cases">综合案例</a><a href="../index.html#appb">术语与函数</a></nav>
+<a class="git" href="https://github.com/liangliangzhuang/applied-statistics-r" aria-label="项目 GitHub 仓库" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.09-.72.09-.72 1.19.09 1.82 1.23 1.82 1.23 1.06 1.82 2.78 1.3 3.46.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.85 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.4 11.4 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.54-2.78 5.54-5.43 5.84.43.37.8 1.09.8 2.2v3.24c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+
+<main class="wrap inner workbook">
+<a class="back" href="../index.html#exercises">← 全部习题与答案</a>
+<div class="title"><div><div class="kicker">第 13 章　/　课后习题</div><h1>综合统计分析实践</h1></div><a class="fill" href="ch13.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="related"><span>共 11 题</span><a href="../index.html#ch13">回到本章学习 →</a><a href="../downloads/ch13.zip" download>本章实验包 ↓</a></div>
+<div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>研究设计</span></a><a href="#q02"><b>02</b><span>滞后变量</span></a><a href="#q03"><b>03</b><span>定基指数</span></a><a href="#q04"><b>04</b><span>时期敏感性</span></a><a href="#q05"><b>05</b><span>三年预测</span></a><a href="#q06"><b>06</b><span>交互查询</span></a><a href="#q07"><b>07</b><span>交互系数</span></a><a href="#q08"><b>08</b><span>独立工艺情境</span></a><a href="#q09"><b>09</b><span>确认试验</span></a><a href="#q10"><b>10</b><span>生产建议</span></a><a href="#q11"><b>11</b><span>报告示例</span></a></div></aside>
+<div class="items"><div class="notice"><p>以下习题除特别说明外，均使用本章所给资料。需要利用 R 进行计算的题目，应给出主要代码、必要的图表及结果解释。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。先执行 <code>source("start.R", encoding="UTF-8")</code>。</p></div>
+<section id="q01" class="problem">
+<h2><a href="#q01">第 1 题</a>研究设计</h2>
+<div class="prompt"><p>分别指出宏观经济监测和纺织断纱试验的研究目的、观测单位及主要比较指标。为什么前者可以利用已有的年度资料评价历史预测效果，后者还需要另行安排确认试验？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>宏观监测以某经济体某年为一条记录。研究实际 GDP 的增长、通货膨胀率与有关指标的关系，以及利用过去资料预测的误差。可固定历史预测起点，暂时不用其后已知的实际值，预测完成后再作核对。</p><p>纺织试验比较不同羊毛类型、张力及其组合对断纱次数的影响。以独立接受处理的织机为试验单位，在等长纱线条件下比较平均断纱次数。确认试验以一对匹配织机的差值为分析单位。原试验已用于筛选候选方案，还需用独立试验检验相对于现行工艺的实际改进是否达到规定幅度。</p>
+<a class="readpdf" href="ch13.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q02" class="problem">
+<h2><a href="#q02">第 2 题</a>滞后变量</h2>
+<div class="prompt"><p>利用六个经济体的年度数据，检查有无重复记录和缺失值，计算各经济体的上年通货膨胀率。若某一经济体缺少 2015 年的资料，构造 2016 年的上年通货膨胀率时应如何处理？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>先检验“经济体代码、年份”的唯一性。对每条记录，以相同代码和当前年份减 1 构造待查键，不能简单取上一行。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>d &lt;- read.csv(&quot;data/wdi_macro_20261216.csv&quot;)
+d &lt;- d[order(d$country_code,d$year),]
+key &lt;- with(d,paste(country_code,year))
+c(nrow(d),anyDuplicated(key),sum(duplicated(d)))
+colSums(is.na(d))
+table(d$country_code,is.na(d$export_growth))
+prev &lt;- with(d,paste(country_code,year-1))
+d$lag_inflation &lt;- d$inflation[match(prev,key)]
+table(d$country_code,is.na(d$lag_inflation))</code></pre></details><pre tabindex="0" class="output"><code>[1] 144   0   0
+           country       country_code               year
+                 0                  0                  0
+        gdp_growth          inflation       unemployment
+                 0                  0                  0
+consumption_growth      export_growth
+                 0                 24
+
+      FALSE TRUE
+  BRA    24    0
+  CHN     0   24
+  DEU    24    0
+  IND    24    0
+  JPN    24    0
+  USA    24    0
+
+      FALSE TRUE
+  BRA    23    1
+  CHN    23    1
+  DEU    23    1
+  IND    23    1
+  JPN    23    1
+  USA    23    1</code></pre><p>6 个经济体共 144 行，经济体与年份联合键无重复。中国出口增长率缺 24 项。按经济体和年份减一匹配，首年记缺失。若缺 2015 年，2016 年的滞后通胀率也记缺失，不能取 2014 年替代。</p>
+<a class="readpdf" href="ch13.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q03" class="problem">
+<h2><a href="#q03">第 3 题</a>定基指数</h2>
+<div class="prompt"><p>任选两个经济体，以 2000 年为基期，计算实际 GDP 定基指数，分别绘制实际 GDP 增长率和定基指数的折线图。若某一经济体 2023 年的定基指数较高，能否说明该经济体当年的实际 GDP 总量较大？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mn>2000</mn></msub><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">I_{2000}=100</annotation></semantics></math>。当年增长率以百分数表示，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>t</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mi>t</mi></msub><mi>/</mi><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_t=I_{t-1}(1+g_t/100)</annotation></semantics></math>。2000 年增长率以 1999 年为比较基期，不再乘入。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>d$index &lt;- ave(d$gdp_growth,d$country_code,
+               FUN=function(v) 100*cumprod(c(1,1+v[-1]/100)))
+us &lt;- subset(d,country_code==&quot;USA&quot;)
+cn &lt;- subset(d,country_code==&quot;CHN&quot;)
+c(China=tail(cn$index,1),USA=tail(us$index,1))</code></pre></details><pre tabindex="0" class="output"><code>  China     USA
+623.426 161.206 </code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,2))
+for(v in c(&quot;gdp_growth&quot;,&quot;index&quot;)) {
+  limits &lt;- range(cn[[v]],us[[v]])
+  limits[2] &lt;- limits[2]+.30*diff(limits)
+  matplot(cn$year,cbind(cn[[v]],us[[v]]),type=&quot;l&quot;,ylim=limits,
+          xlab=&quot;Year&quot;,ylab=v,lty=1:2,col=1)
+  legend(&quot;topleft&quot;,c(&quot;China&quot;,&quot;USA&quot;),lty=1:2,bty=&quot;n&quot;)
+}</code></pre></details><figure><img src="figures/ch13-q3b2.png" alt="中美实际 GDP 增长率与定基指数（2000 年为 100）" loading="lazy"><figcaption>中美实际 GDP 增长率与定基指数（2000 年为 100）</figcaption></figure><p>2023 年两指数约为 623.43 和 161.21。分别相当于各自 2000 年实际 GDP 的约 6.23 倍与 1.61 倍，不能说明当年的总量大小。比较总量还需要各自的基期规模及可比的价格、货币口径。</p>
+<a class="readpdf" href="ch13.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q04" class="problem">
+<h2><a href="#q04">第 4 题</a>时期敏感性</h2>
+<div class="prompt"><p>选择中国以外的一个经济体，分别利用 2000—2023 年和 2010—2023 年的资料估计式 13.1。比较实际建模年份、样本量、实际 GDP 增长率的回归系数及其置信区间，结合残差图说明研究时期的选择对分析结果有何影响。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>以上题的美国资料为例。在完整序列上构造滞后变量，再按起始年份筛选，避免丢掉可供 2010 年使用的 2009 年通货膨胀率。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>period &lt;- function(first) {
+  a &lt;- subset(us,year&gt;=first &amp; !is.na(lag_inflation))
+  rownames(a) &lt;- a$year
+  lm(inflation~gdp_growth+unemployment+lag_inflation,data=a)
+}
+fits &lt;- lapply(c(2000,2010),period)
+t(sapply(fits,function(g) c(start=as.numeric(names(resid(g))[1]),
+  n=nobs(g),coef(g)[2],confint(g)[2,])))
+sapply(fits,function(g) names(which.max(abs(resid(g)))))</code></pre></details><pre tabindex="0" class="output"><code>     start  n gdp_growth      2.5 %  97.5 %
+[1,]  2001 23   0.368827 -0.0528369 0.79049
+[2,]  2010 14   0.357457 -0.3527171 1.06763
+[1] &quot;2022&quot; &quot;2022&quot;</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,2))
+for(g in fits) {
+  plot(as.numeric(names(resid(g))),resid(g),type=&quot;b&quot;,
+       xlab=&quot;Year&quot;,ylab=&quot;Residual&quot;)
+  abline(h=0,lty=2)
+}</code></pre></details><figure><img src="figures/ch13-q4b2.png" alt="美国两个时期回归模型的残差与年份" loading="lazy"><figcaption>美国两个时期回归模型的残差与年份</figcaption></figure><p>第一个模型使用 2001—2023 年的 23 个观测值，实际 GDP 增长率的回归系数估计值为 0.369，95% 置信区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>0.053</mn><mo>,</mo><mn>0.790</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.053,0.790]</annotation></semantics></math>。第二个模型使用 2010—2023 年的 14 个观测值，相应的估计值为 0.357，95% 置信区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>0.353</mn><mo>,</mo><mn>1.068</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.353,1.068]</annotation></semantics></math>。两个估计值相近，区间均包含 0，缩短样本期后区间变宽。两图中绝对残差最大的年份均为 2022 年，当年实际通货膨胀率高于模型拟合值。</p><p>两个样本相互重叠，不能由两个估计值大小不同断定结构发生改变。可先核查图中较大残差年份的资料，再考虑时期与增长率的交互项。</p>
+<a class="readpdf" href="ch13.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q05" class="problem">
+<h2><a href="#q05">第 5 题</a>三年预测</h2>
+<div class="prompt"><p>分别以 2015 年末和 2018 年末为预测起点，采用朴素预测法和 AR(1) 模型预测中国随后三年的通货膨胀率。比较两个预测起点下各方法的平均绝对误差和均方根误差。预测起点的选择是否影响两种方法的排序？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>分别在两个起点截取训练序列。朴素法三个步长都用训练期末值，AR(1) 模型逐步递推，均不在预测期内更新。以实际值减预测值得到误差。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>compare &lt;- function(year) {
+  x &lt;- cn$inflation[cn$year&lt;=year]
+  y &lt;- cn$inflation[cn$year%in%(year+1:3)]
+  model &lt;- arima(x,order=c(1,0,0))
+  pr &lt;- cbind(naive=rep(tail(x,1),3),
+              AR1=as.numeric(predict(model,n.ahead=3)$pred))
+  e &lt;- y-pr
+  list(detail=cbind(year=year+1:3,y,pr),
+       score=rbind(MAE=colMeans(abs(e)),RMSE=sqrt(colMeans(e^2))))
+}
+compare(2015)
+compare(2018)</code></pre></details><pre tabindex="0" class="output"><code>$detail
+     year       y   naive     AR1
+[1,] 2016 2.00000 1.43702 2.13321
+[2,] 2017 1.59314 1.43702 2.21832
+[3,] 2018 2.07479 1.43702 2.22872
+
+$score
+        naive      AR1
+MAE  0.452286 0.304110
+RMSE 0.499353 0.379603
+
+$detail
+     year        y   naive     AR1
+[1,] 2019 2.899234 2.07479 2.16713
+[2,] 2020 2.419422 2.07479 2.17906
+[3,] 2021 0.981015 2.07479 2.18060
+
+$score
+        naive      AR1
+MAE  0.754284 0.724017
+RMSE 0.815439 0.823154</code></pre><p>依次列 MAE 与 RMSE，单位为百分点。2015 年末朴素法为 0.452、0.499，AR(1) 为 0.304、0.380。2018 年末朴素法为 0.754、0.815，AR(1) 为 0.724、0.823。后一起点按 RMSE 选朴素法，按 MAE 仍选 AR(1)。</p><p>均方根误差对较大误差更敏感。因此需要同时说明评价指标、起点和步长。</p>
+<a class="readpdf" href="ch13.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q06" class="problem">
+<h2><a href="#q06">第 6 题</a>交互查询</h2>
+<div class="prompt"><p>利用本章配套的宏观经济监测应用，选择中国以外的一个经济体，比较 2000—2023 年和 2010—2023 年实际 GDP 增长率的算术均值。导出逐年数据，用 R 复核结果。为什么只改变起始年份不会改变 2023 年以 2000 年为基期的定基指数？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>在配套网页选择美国和实际 GDP 增长率，终止年份固定为 2023，依次导出两个时间范围的 CSV。先以原始年度资料复算。离线网页与 Shiny 的列序和文件名不同。把导出表按原名放在本章目录，可再逐年比对。未提供导出表时只给出本地基准。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>for(first in c(2000,2010)) {
+  a &lt;- subset(us,year&gt;=first)
+  print(c(n=nrow(a),average=mean(a$gdp_growth),end=tail(a$index,1)))
+  files &lt;- c(sprintf(&quot;WDI_USA_gdp_growth_%d-2023.csv&quot;,first),
+             sprintf(&quot;USA-gdp_growth-%d-2023.csv&quot;,first))
+  for(file in files[file.exists(files)]) {
+    x &lt;- read.csv(file,check.names=FALSE,fileEncoding=&quot;UTF-8-BOM&quot;)
+    year &lt;- x[[&quot;年份&quot;]]
+    value &lt;- if(&quot;数值&quot; %in% names(x)) x[[&quot;数值&quot;]] else x[[4]]
+    stopifnot(nrow(x)==nrow(a),all(x[[&quot;经济体&quot;]]==&quot;美国&quot;),
+              length(year)==nrow(a),all(year==a$year),
+              isTRUE(all.equal(value,a$gdp_growth)))
+    print(mean(value))
+  }
+}</code></pre></details><pre tabindex="0" class="output"><code>        n   average       end
+ 24.00000   2.19494 161.20648
+        n   average       end
+ 14.00000   2.39232 161.20648 </code></pre><p>美国两个时期的增长率算术平均数约为 2.195% 与 2.392%。年度表导出后核对 24 行与 14 行。定基指数在筛选前按完整历史序列计算，窗口变化不改变 2023 年的基期和连乘路径。</p>
+<a class="readpdf" href="ch13.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q07" class="problem">
+<h2><a href="#q07">第 7 题</a>交互系数</h2>
+<div class="prompt"><p>根据断纱试验资料，分别计算低、中、高三个张力水平下 B 型与 A 型羊毛平均断纱次数之差。利用所得结果计算表 13.12 中两个交互项的系数估计值，并与回归分析结果比较。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>记各张力下羊毛类型的均值差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>=</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>B</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mrow><mi>A</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">d_j=\bar y_{Bj}-\bar y_{Aj}</annotation></semantics></math>。以 A 型羊毛、低张力为参照，羊毛的主效应系数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>L</mi></msub><annotation encoding="application/x-tex">d_L</annotation></semantics></math>，交互项是差值之差。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>m &lt;- with(quality_data,tapply(breaks,list(wool,tension),mean))
+m
+delta &lt;- m[2,]-m[1,]
+delta
+delta[2:3]-delta[1]
+g &lt;- lm(breaks~wool*tension,data=quality_data,
+        contrasts=list(wool=&quot;contr.treatment&quot;,
+                       tension=&quot;contr.treatment&quot;))
+coef(g)</code></pre></details><pre tabindex="0" class="output"><code>        L       M       H
+A 44.5556 24.0000 24.5556
+B 28.2222 28.7778 18.7778
+        L         M         H
+-16.33333   4.77778  -5.77778
+      M       H
+21.1111 10.5556
+   (Intercept)          woolB       tensionM       tensionH
+       44.5556       -16.3333       -20.5556       -20.0000
+woolB:tensionM woolB:tensionH
+       21.1111        10.5556 </code></pre><p>按低、中、高张力，B 减 A 的平均断纱次数差为－16.333、4.778、－5.778。以低张力为参照，中张力交互系数为 21.111，高张力为 10.556，均为相应差值减去低张力差值。</p><p>正的交互系数表示相对于低张力，B 减 A 的差值增大，并不意味着在各张力下 B 均比 A 断纱更多。</p>
+<a class="readpdf" href="ch13.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q08" class="problem">
+<h2><a href="#q08">第 8 题</a>独立工艺情境</h2>
+<div class="prompt"><p>假定某产品只能使用 B 型羊毛，现行工艺采用中张力。若改用高张力，平均断纱次数估计可减少多少次？从第 13.3.5 节得到的 <code>quality_all_pairs</code> 中提取相应的比较结果，给出减少量的同时置信区间，并说明能否据此认定平均断纱次数至少减少 5 次。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>题设以 B 型中张力为现行工艺，减少量应取中张力减高张力。图基比较表的相应一行采用相反方向。若原区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>l</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[l,u]</annotation></semantics></math>，反向区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>u</mi><mo>,</mo><mi>−</mi><mi>l</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-u,-l]</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>r &lt;- quality_all_pairs[&quot;B:H-B:M&quot;,]
+r
+c(reduction=m[&quot;B&quot;,&quot;M&quot;]-m[&quot;B&quot;,&quot;H&quot;],
+  lower=-r[&quot;upr&quot;],upper=-r[&quot;lwr&quot;])</code></pre></details><pre tabindex="0" class="output"><code>      diff        lwr        upr      p adj
+-10.000000 -25.306322   5.306322   0.391877
+reduction lower.upr upper.lwr
+ 10.00000  -5.30632  25.30632 </code></pre><p>仅看 B 型，B–M 均值 28.778，B–H 为 18.778，平均减少 10 次。把 B:H－B:M 的区间反号并交换端点，得 [－5.306,25.306]。下限低于 5，证据不足。</p><p>点估计超过 5 次，区间却包含零。即使其他组合在探索性比较中表现较好，也不能改变本题指定的对照。</p>
+<a class="readpdf" href="ch13.pdf#page=7" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q09" class="problem">
+<h2><a href="#q09">第 9 题</a>确认试验</h2>
+<div class="prompt"><p>在第 13.3.6 节的确认试验设计中，若其他条件保持不变，配对差值的标准差由 6 次增至 8 次，需要多少对织机？若标准差仍为 6 次，预期平均减少量由 8 次改为 7 次，又需要多少对织机？说明两种情况下样本量变化的原因。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>把一对织机的断纱次数差记为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>，考察 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>μ</mi><mi>D</mi></msub><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">H_0:\mu_D\le5</annotation></semantics></math> 对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>1</mn></msub><mo>:</mo><msub><mi>μ</mi><mi>D</mi></msub><mo>&gt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">H_1:\mu_D&gt;5</annotation></semantics></math>。计算功效时，输入的差值为预期减少量减 5。以每对的差值为一个观测，按单样本单侧检验确定对数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>size &lt;- function(mu,s) {
+  a &lt;- power.t.test(delta=mu-5,sd=s,sig.level=.025,power=.8,
+                    type=&quot;one.sample&quot;,alternative=&quot;one.sided&quot;)
+  c(raw=a$n,pairs=ceiling(a$n))
+}
+rbind(original=size(8,6),higher_sd=size(8,8),
+      smaller_effect=size(7,6))</code></pre></details><pre tabindex="0" class="output"><code>                   raw pairs
+original       33.3672    34
+higher_sd      57.7644    58
+smaller_effect 72.5841    73</code></pre><p>单侧显著性水平 0.025，功效 0.80。原设计需 34 对，这只是计划数。空白记录表没有观测值，原有各组独立织机也不能事后拼成配对。标准差增至 8 时需 58 对。标准差为 6、预期减少 7 时，超出门槛的差异只有 2，需 73 对。变异增大或待检差异缩小，均需增加独立配对数。</p><p>样本量须向上取整，所得单位为对。每对两台织机，分别需 116 和 146 台。</p>
+<a class="readpdf" href="ch13.pdf#page=8" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q10" class="problem">
+<h2><a href="#q10">第 10 题</a>生产建议</h2>
+<div class="prompt"><p>某企业在确认试验中得到平均断纱次数减少量的 95% 置信区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>3.2</mn><mo>,</mo><mspace width="0.167em"></mspace><mn>8.4</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3.2,\,8.4]</annotation></semantics></math> 次。企业规定平均至少减少 5 次才考虑更换工艺。请分别从统计显著性和实际意义两个方面解释结果，并为生产部门撰写一段简短的决策建议。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>区间 [3.2，8.4] 的中心为 5.8 次。若按同一方法进行双侧检验，零不在区间内，说明平均断纱次数的减少在 5% 水平下显著。但 5 位于区间内，下限仅为 3.2，证据尚不足以认定平均减少量达到 5 次。</p><p>给生产部门的建议可写为“本次试验支持新工艺能减少断纱，尚不能确认平均减少至少 5 次。建议暂保留现行工艺，进一步核实原料和批次间的稳定性，结合更换成本和补充试验结果再作决定。”</p>
+<a class="readpdf" href="ch13.pdf#page=9" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q11" class="problem">
+<h2><a href="#q11">第 11 题</a>报告示例</h2>
+<div class="prompt"><p>从本书提供的数据中任选一组，自拟研究问题，运用两种或两种以上相互联系的统计方法开展分析，使用 Quarto 撰写统计分析报告。报告应说明数据来源、方法选择的依据、主要结果和结论的适用范围。若使用生成式人工智能辅助分析，应说明其承担的任务以及核实关键结果的方法。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>可使用本章练习包的 report.qmd。研究问题是中国通货膨胀率的三年预测是否因采用自回归模型而改善。先对世界银行 WDI 中 2000 至 2023 年的年度资料作图，考察波动和相邻年份之间的联系，再按第 5 题作历史预测比较。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,2))
+plot(inflation~year,cn,type=&quot;b&quot;,ylab=&quot;Inflation (%)&quot;)
+plot(inflation~lag_inflation,cn,pch=16)</code></pre></details><figure><img src="figures/ch13-q11b1.png" alt="中国年度通货膨胀率与一阶滞后散点图" loading="lazy"><figcaption>中国年度通货膨胀率与一阶滞后散点图</figcaption></figure><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>cbind(compare(2015)$score,compare(2018)$score)</code></pre></details><pre tabindex="0" class="output"><code>        naive      AR1    naive      AR1
+MAE  0.452286 0.304110 0.754284 0.724017
+RMSE 0.499353 0.379603 0.815439 0.823154</code></pre><p>2015 年末两项误差指标都支持 AR(1)。2018 年末结论随指标而变，不能仅凭两个起点认定某一方法长期占优。应增加滚动起点，必要时比较宏观环境变化前后的结果。若借助助手，应注明其参与的代码或文字环节，逐项核实训练截止日、预测步长与实际值的对应关系。</p>
+<a class="readpdf" href="ch13.pdf#page=9" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section></div></div>
+<div class="next"><a href="ch12.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="../index.html#exercises">全部习题</a></div></main>
+<footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

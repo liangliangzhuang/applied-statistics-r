@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06134B">
+<title>第 8 章　统计指数 · 习题与答案</title>
+<meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+<script defer src="practice.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html#home"><img src="../mark.svg" alt="" width="34" height="34">应用统计分析与 R 语言实战</a>
+<nav aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#chapters">按章学习</a><a aria-current="page" href="../index.html#exercises">习题与答案</a><a href="../index.html#slides">教学课件</a><a href="../index.html#cases">综合案例</a><a href="../index.html#appb">术语与函数</a></nav>
+<a class="git" href="https://github.com/liangliangzhuang/applied-statistics-r" aria-label="项目 GitHub 仓库" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.09-.72.09-.72 1.19.09 1.82 1.23 1.82 1.23 1.06 1.82 2.78 1.3 3.46.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.85 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.4 11.4 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.54-2.78 5.54-5.43 5.84.43.37.8 1.09.8 2.2v3.24c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+
+<main class="wrap inner workbook">
+<a class="back" href="../index.html#exercises">← 全部习题与答案</a>
+<div class="title"><div><div class="kicker">第 8 章　/　课后习题</div><h1>统计指数</h1></div><a class="fill" href="ch08.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="related"><span>共 10 题</span><a href="../index.html#ch08">回到本章学习 →</a><a href="../downloads/ch08.zip" download>本章实验包 ↓</a></div>
+<div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>乘法关系</span></a><a href="#q02"><b>02</b><span>可比口径</span></a><a href="#q03"><b>03</b><span>三种指数</span></a><a href="#q04"><b>04</b><span>平均指数</span></a><a href="#q05"><b>05</b><span>替换顺序</span></a><a href="#q06"><b>06</b><span>平均工资</span></a><a href="#q07"><b>07</b><span>标准化</span></a><a href="#q08"><b>08</b><span>主成分方向</span></a><a href="#q09"><b>09</b><span>权重与排序</span></a><a href="#q10"><b>10</b><span>报告示例</span></a></div></aside>
+<div class="items"><div class="notice"><p>除特别说明外，各题中的指数均以基期为 1，用比值表示。计算过程中保留原有精度，列示最终结果时再作四舍五入。涉及 R 计算的习题，应给出主要代码、必要的图表及对结果的解释。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。先执行 <code>source("start.R", encoding="UTF-8")</code>。</p></div>
+<section id="q01" class="problem">
+<h2><a href="#q01">第 1 题</a>乘法关系</h2>
+<div class="prompt"><p>某商店一种商品的价格指数为 1.08，销售额指数为 1.12。两期商品的规格、质量和计量单位均相同。计算该商品的销售量指数及销售量增长率。有人认为，销售额增长了 12%，价格上涨了 8%，因而销售量增长了 4%。这一说法是否正确？说明理由。若上述两个指数分别为多种商品的价格总指数和销售额指数，为确定销售额指数除以价格总指数所得结果的含义，还需要了解哪些信息？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>销售额为价格与销量的乘积，故 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>q</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mi>/</mi><msub><mi>I</mi><mi>p</mi></msub><mo>=</mo><mn>1.12</mn><mi>/</mi><mn>1.08</mn></mrow><annotation encoding="application/x-tex">I_q=I_{pq}/I_p=1.12/1.08</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>iq &lt;- 1.12/1.08
+c(index=iq,growth=iq-1,check=1.08*iq)</code></pre></details><pre tabindex="0" class="output"><code>   index   growth    check
+1.037037 0.037037 1.120000 </code></pre><p>销售量增长约 3.70%。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msub><mi>g</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mi>q</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1+g_{pq}=(1+g_p)(1+g_q)</annotation></semantics></math> 可知，直接相减漏掉了乘积项。多种商品时还要核对商品范围、基期、权数和编制方法。例如，销售额指数除以拉氏价格指数得到帕氏销售量指数。</p>
+<a class="readpdf" href="ch08.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q02" class="problem">
+<h2><a href="#q02">第 2 题</a>可比口径</h2>
+<div class="prompt"><p>某商品由每包 500 克改为每包 400 克，零售价格由每包 10 元降为 9 元。分别以包和千克为计量单位计算价格指数，并解释两种计算结果。若要考察消费者购买相同重量商品所需支出的变化，应采用哪一种结果？若更换包装的同时还提高了产品质量，直接比较两期每千克的价格有何局限？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>价格比较要求计量单位相同。换算成每千克的价格，分母应为一包商品的千克数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>p &lt;- c(10,9)
+per_kg &lt;- p/c(.5,.4)
+c(pack=p[2]/p[1],per_kg,kg=per_kg[2]/per_kg[1])</code></pre></details><pre tabindex="0" class="output"><code>  pack                   kg
+ 0.900 20.000 22.500  1.125 </code></pre><p>按包为 0.90，按千克为 22.5/20=1.125。购买同重商品支出增加 12.5%。若质量也改变，应先匹配同质品或调整质量差异。</p>
+<a class="readpdf" href="ch08.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q03" class="problem">
+<h2><a href="#q03">第 3 题</a>三种指数</h2>
+<div class="prompt"><p>根据例 8.1 中三种商品的价格和销售量资料，利用 R 完成下列计算。</p>
+<p>（1）分别计算两期的实际销售额、按基期价格计算的报告期销售额和按报告期价格计算的基期销售额。</p>
+<p>（2）计算拉氏、帕氏和费雪价格指数及相应的销售量指数，验证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>q</mi></msub><msub><mi>P</mi><mi>p</mi></msub><mo>=</mo><msub><mi>L</mi><mi>p</mi></msub><msub><mi>P</mi><mi>q</mi></msub><mo>=</mo><msub><mi>F</mi><mi>p</mi></msub><msub><mi>F</mi><mi>q</mi></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mi>q</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_qP_p=L_pP_q=F_pF_q=I_{pq}</annotation></semantics></math>。为什么拉氏价格指数与拉氏销售量指数的乘积一般不等于销售额指数？</p>
+<p>（3）改以 2024 年为基期、2023 年为报告期，重新计算费雪价格指数，验证其时间反转性。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">V_{ij}=\sum p_iq_j</annotation></semantics></math>。第一个下标表示价格所属时期，第二个表示销售量所属时期。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>with(goods_data,{
+  v00 &lt;- sum(p0*q0)
+  v01 &lt;- sum(p0*q1)
+  v10 &lt;- sum(p1*q0)
+  v11 &lt;- sum(p1*q1)
+  c(v00,v11,v01,v10)
+})</code></pre></details><pre tabindex="0" class="output"><code>[1] 8000 9510 9100 8400</code></pre><p>（2）拉氏价格指数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>10</mn></msub><mi>/</mi><msub><mi>V</mi><mn>00</mn></msub></mrow><annotation encoding="application/x-tex">V_{10}/V_{00}</annotation></semantics></math>，帕氏价格指数为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>11</mn></msub><mi>/</mi><msub><mi>V</mi><mn>01</mn></msub></mrow><annotation encoding="application/x-tex">V_{11}/V_{01}</annotation></semantics></math>，费雪价格指数为两者的几何平均数。销售量指数交换价格和销售量的角色。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>indices &lt;- function(p0,p1,q0,q1) {
+  L &lt;- sum(p1*q0)/sum(p0*q0)
+  P &lt;- sum(p1*q1)/sum(p0*q1)
+  c(L=L,P=P,F=sqrt(L*P))
+}
+ip &lt;- with(goods_data,indices(p0,p1,q0,q1))
+iq &lt;- with(goods_data,indices(q0,q1,p0,p1))
+rbind(price=ip,quantity=iq)
+c(ip[2]*iq[1],ip[1]*iq[2],ip[3]*iq[3],
+  with(goods_data,sum(p1*q1)/sum(p0*q0)))</code></pre></details><pre tabindex="0" class="output"><code>              L       P       F
+price    1.0500 1.04505 1.04752
+quantity 1.1375 1.13214 1.13482
+      P       L       F
+1.18875 1.18875 1.18875 1.18875 </code></pre><p>三种配对的乘积均为 1.18875，因中间假定销售额可约去。两个拉氏指数相乘得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>10</mn></msub><msub><mi>V</mi><mn>01</mn></msub><mi>/</mi><msubsup><mi>V</mi><mn>00</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">V_{10}V_{01}/V_{00}^2</annotation></semantics></math>，一般不满足此关系。</p><p>（3）互换时期，反向拉氏、帕氏分别为正向帕氏、拉氏的倒数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>revp &lt;- with(goods_data,indices(p1,p0,q1,q0))
+c(reverse=unname(revp[3]),product=unname(revp[3]*ip[3]))</code></pre></details><pre tabindex="0" class="output"><code> reverse  product
+0.954632 1.000000 </code></pre><p>反向费雪指数约为 0.9546，正反乘积为 1。</p>
+<a class="readpdf" href="ch08.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q04" class="problem">
+<h2><a href="#q04">第 4 题</a>平均指数</h2>
+<div class="prompt"><p>根据例 8.2 中四类家电的个体价格指数和两期销售额资料，分别计算个体价格指数的简单算术平均数、以基期销售额为权数的加权算术平均数和以报告期销售额为权数的加权算术平均数。哪一种结果与拉氏价格指数相同？再以报告期销售额为权数计算个体价格指数的加权调和平均数，说明这一结果与帕氏价格指数的关系。若要考察按基期销售量购买这四类家电所需支出的变动程度，应选择哪个价格指数？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>p</mi></msub><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mi>/</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">i_p=p_1/p_0</annotation></semantics></math>，基期销售额为权数时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>p</mi></msub><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">i_p p_0q_0=p_1q_0</annotation></semantics></math>。以报告期销售额加权作调和平均时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>q</mi><mn>1</mn></msub><mi>/</mi><msub><mi>i</mi><mi>p</mi></msub><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">p_1q_1/i_p=p_0q_1</annotation></semantics></math>。因此分别得到拉氏和帕氏价格指数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>p &lt;- appliance_data$I_p
+a &lt;- appliance_data$p0q0
+b &lt;- appliance_data$p1q1
+c(simple=mean(p),base=weighted.mean(p,a),
+  current=weighted.mean(p,b),harmonic=1/weighted.mean(1/p,b))</code></pre></details><pre tabindex="0" class="output"><code>  simple     base  current harmonic
+ 1.03750  1.04391  1.04709  1.04494 </code></pre><p>简单、基期销售额加权、报告期销售额加权的算术平均数为 1.0375、1.04391、1.0471。固定基期购买量用第二个，即拉氏指数。报告期销售额加权调和平均为 1.04494，即帕氏指数。</p>
+<a class="readpdf" href="ch08.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q05" class="problem">
+<h2><a href="#q05">第 5 题</a>替换顺序</h2>
+<div class="prompt"><p>例 8.2 按先销售量、后价格的顺序分析了家电卖场销售额的变动。现改按先价格、后销售量的顺序进行分析。</p>
+<p>（1）利用各类家电的基期销售额和个体价格指数，计算按报告期价格计价的基期销售额 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><msub><mi>q</mi><mrow><mn>0</mn><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_i p_{1i}q_{0i}</annotation></semantics></math>。</p>
+<p>（2）以这一假定销售额为中间值，分别从相对数和绝对数两个方面分析价格变动和销售量变动对销售额的影响。</p>
+<p>（3）将两种分解顺序下各因素的影响额列入同一张表中。为什么各因素的影响额会随分解顺序而改变，而销售额的总变动额保持不变？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）先变价格时，中间值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>i</mi><mi>p</mi></msub><msub><mi>p</mi><mn>0</mn></msub><msub><mi>q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\sum i_p p_0q_0</annotation></semantics></math>。先变数量时，中间值为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>q</mi><mn>1</mn></msub><mi>/</mi><msub><mi>i</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\sum p_1q_1/i_p</annotation></semantics></math>。</p><p>（2）（3）相邻两项相除得到指数，相减得到影响额。下表按原表的销售额单位列示。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>v0 &lt;- sum(a)
+v1 &lt;- sum(b)
+P &lt;- sum(p*a)
+Q &lt;- sum(b/p)
+c(v0,P,Q,v1)
+rbind(price_first=c(Ip=P/v0,Iq=v1/P,dp=P-v0,dq=v1-P),
+      quantity_first=c(Ip=v1/Q,Iq=Q/v0,dp=v1-Q,dq=Q-v0))</code></pre></details><pre tabindex="0" class="output"><code>[1] 2300.00 2401.00 2363.77 2470.00
+                    Ip      Iq      dp      dq
+price_first    1.04391 1.02874 101.000 69.0000
+quantity_first 1.04494 1.02773 106.225 63.7746</code></pre><p>总额 2300 增至 2470。先价后量经 2401，价格贡献 101，数量贡献 69，指数 1.04391、1.02874。先量后价经 2363.775，数量贡献 63.775，价格贡献 106.225。交互变动归入后替换的因素，总增量均为 170。</p><p>两种顺序的价格影响额之差来自 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum(p_1-p_0)(q_1-q_0)</annotation></semantics></math>。总变动始终由同一组起点和终点决定。</p>
+<a class="readpdf" href="ch08.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q06" class="problem">
+<h2><a href="#q06">第 6 题</a>平均工资</h2>
+<div class="prompt"><p>根据例 8.3 的资料，计算基期和报告期全体职工的月平均工资，以及平均工资的可变构成指数、固定构成指数和结构影响指数，验证三个指数之间的数量关系。现假定基期资料不变，报告期技术岗和行政岗职工各为 100 人，两个岗位的月平均工资仍分别为 8500 元和 5200 元。重新计算报告期全体职工的月平均工资，分别测算各岗位平均工资变动和职工人数构成变动的影响额。两个岗位的平均工资均有提高，全体职工的平均工资是否也一定提高？结合计算结果说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>f</mi><mi>j</mi></msub><mi>/</mi><mo>∑</mo><msub><mi>f</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\bar x_{ij}=\sum x_i f_j/\sum f_j</annotation></semantics></math>。用报告期人数和基期工资形成中间平均数，便有</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>11</mn></msub><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>00</mn></msub></mfrac><mo>=</mo><mfrac><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>11</mn></msub><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>01</mn></msub></mfrac><mo>⋅</mo><mfrac><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>01</mn></msub><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>00</mn></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\bar x_{11}}{\bar x_{00}}=\frac{\bar x_{11}}{\bar x_{01}}\cdot\frac{\bar x_{01}}{\bar x_{00}}.</annotation></semantics></math></p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>wage &lt;- function(k) {
+  a &lt;- with(salary_data,weighted.mean(x0,f0))
+  b &lt;- weighted.mean(salary_data$x0,k)
+  c1 &lt;- weighted.mean(salary_data$x1,k)
+  c(base=a,mid=b,end=c1,total=c1/a,fixed=c1/b,mix=b/a,
+    rate_effect=c1-b,mix_effect=b-a)
+}
+rbind(actual=wage(salary_data$f1),equal=wage(c(100,100)))</code></pre></details><pre tabindex="0" class="output"><code>       base  mid  end    total   fixed      mix rate_effect
+actual 7000 6800 7180 1.025714 1.05588 0.971429         380
+equal  7000 6500 6850 0.978571 1.05385 0.928571         350
+       mix_effect
+actual       -200
+equal        -500</code></pre><p>原资料下，岗位工资提高使总平均数增加 380 元，结构变化使其减少 200 元，合计增加 180 元。人数各半时，工资影响为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6850</mn><mo>−</mo><mn>6500</mn><mo>=</mo><mn>350</mn></mrow><annotation encoding="application/x-tex">6850-6500=350</annotation></semantics></math> 元，结构影响为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6500</mn><mo>−</mo><mn>7000</mn><mo>=</mo><mi>−</mi><mn>500</mn></mrow><annotation encoding="application/x-tex">6500-7000=-500</annotation></semantics></math> 元，合计反而减少 150 元。高工资岗位比重的下降抵消了岗位工资上涨的影响。</p>
+<a class="readpdf" href="ch08.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q07" class="problem">
+<h2><a href="#q07">第 7 题</a>标准化</h2>
+<div class="prompt"><p>利用 R 对例 8.4 中九个地区的六项指标分别进行极差标准化和标准分标准化。列出极差标准化后各项指标的最小值和最大值，以及标准分标准化后各项指标的样本均值和样本标准差。两种方法所得的标准化值为 0 时，含义有何不同？若某项指标在九个地区的取值完全相同，为什么不能直接使用这两种方法进行标准化？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>六项指标均为正向指标。极差法从每列减去最小值再除以极差，标准分法减去均值再除以样本标准差。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>X &lt;- as.matrix(numeric_data)
+range01 &lt;- function(v) (v-min(v))/diff(range(v))
+Z &lt;- apply(X,2,range01)
+z &lt;- scale(X)
+round(cbind(min=apply(Z,2,min),max=apply(Z,2,max),
+            mean=colMeans(z),sd=apply(z,2,sd)),6)</code></pre></details><pre tabindex="0" class="output"><code>               min max mean sd
+人均GDP          0   1    0  1
+人均收入         0   1    0  1
+城镇就业率       0   1    0  1
+养老保险覆盖率   0   1    0  1
+高中入学率       0   1    0  1
+每万人床位数     0   1    0  1</code></pre><p>每个指标极差标准化后最小 0、最大 1，零表示同向化后的最小值。标准分均值 0、样本标准差 1，零对应原均值。常数列两种分母都为零，应标记并排除。</p>
+<a class="readpdf" href="ch08.pdf#page=5" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q08" class="problem">
+<h2><a href="#q08">第 8 题</a>主成分方向</h2>
+<div class="prompt"><p>根据例 8.4 的资料，利用 <code>prcomp()</code> 函数进行主成分分析，计算前两个主成分各自的方差贡献率及其累计方差贡献率，并列出相应的载荷及各地区的主成分得分。</p>
+<p>（1）结合六项指标的载荷，说明例 8.4 选用第一主成分得分进行综合评价的依据。按例 8.4 的符号约定，地区 I 的第二主成分得分最高，能否据此认为该地区的总体发展水平最高？</p>
+<p>（2）将第二主成分的载荷和得分同时乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>，其方差贡献率是否改变？若将前两个主成分的方差贡献率归一化后作为权重，分别计算改变符号前后各地区的加权得分，比较得分和名次的变化。由此说明在合成主成分得分时，为什么要先判断各主成分的评价方向。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>先将六项指标标准化。第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> 个成分的贡献率为特征值除以全部特征值之和。为与教材一致，将第一成分定向为各项载荷均为正，第二成分按例题方向核对。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>pc &lt;- prcomp(X,center=TRUE,scale.=TRUE)
+v &lt;- pc$sdev^2/sum(pc$sdev^2)
+c(v[1:2],sum(v[1:2]))
+A &lt;- pc$rotation[,1:2]
+sg &lt;- sign(colSums(A*oriented_loadings[,1:2]))
+A &lt;- sweep(A,2,sg,&quot;*&quot;)
+Fscore &lt;- scale(X)%*%A
+rownames(Fscore) &lt;- LETTERS[1:9]
+round(A,4)
+round(Fscore,4)</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.9594804 0.0389906 0.9984709
+                  PC1     PC2
+人均GDP        0.4131  0.2614
+人均收入       0.3981  0.6078
+城镇就业率     0.4141 -0.2281
+养老保险覆盖率 0.4109 -0.3443
+高中入学率     0.4009 -0.5638
+每万人床位数   0.4121  0.2717
+      PC1     PC2
+A  3.7558  0.4564
+B  3.3427  0.4240
+C  1.4104 -0.5890
+D -0.0377 -0.5435
+E -0.4127 -0.4358
+F -0.9960 -0.3613
+G -1.7251  0.0964
+H -2.2200  0.3070
+I -3.1173  0.6458</code></pre><p>（1）第一成分约占 95.95%，各载荷同向且接近，反映共同发展水平。第二成分反映不同指标的相对差别。地区 I 在该方向上最高，却在第一成分上最低。</p><p>（2）载荷和得分同时变号不改变方差。按前两项贡献率归一化后比较。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>w &lt;- v[1:2]/sum(v[1:2])
+s &lt;- Fscore%*%cbind(before=w,after=w*c(1,-1))
+cbind(s,apply(-s,2,rank))</code></pre></details><pre tabindex="0" class="output"><code>      before      after before after
+A  3.6269870  3.5913387      1     1
+B  3.2287429  3.1956297      2     2
+C  1.3322741  1.3782772      3     3
+D -0.0574939 -0.0150475      4     4
+E -0.4136273 -0.3795902      5     5
+F -0.9711873 -0.9429660      6     6
+G -1.6539738 -1.6615064      7     7
+H -2.1213601 -2.1453342      8     8
+I -2.9703617 -3.0208013      9     9</code></pre><p>第二项约占 3.90%，变号使本例得分改变，名次仍为 A 至 I。其他资料中若地区间得分接近，名次也可能改变，不能未经方向判断就相加。</p>
+<a class="readpdf" href="ch08.pdf#page=5" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q09" class="problem">
+<h2><a href="#q09">第 9 题</a>权重与排序</h2>
+<div class="prompt"><p>利用 R 比较等权法和熵权法的评价结果。</p>
+<p>（1）根据例 8.4 的资料，分别采用等权法和熵权法计算各地区的综合得分及名次。再从六项指标中每次剔除一项，用其余五项指标重新计算熵权和地区名次。结合原始资料说明各地区名次是否发生变化及其原因。</p>
+<p>（2）在表 8.11 的基础上，增加丁企业和货物完好率指标。甲、乙、丙、丁四家物流企业的订单准时交付率依次为 90%、96%、100% 和 93%，单位配送成本依次为 5、6、10 和 8 元/件，货物完好率依次为 95%、97%、96% 和 100%。判断各项指标的评价方向，以四家企业为评价对象进行极差标准化。分别采用等权法和熵权法计算综合得分，列出各项指标的权重及各企业的名次。</p>
+<p>（3）两种方法评出的第一名是否相同？比较乙、丁两家企业在三项指标上的表现，说明权重的变化如何影响两家企业的相对名次。若委托方规定订单准时交付率不得低于 95%，应如何将这一要求纳入评价过程？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）将标准化值按列除以列和。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>ln</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0\ln0=0</annotation></semantics></math>，以差异系数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>ln</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><mo>ln</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d_j=1+\sum_i p_{ij}\ln p_{ij}/\ln n</annotation></semantics></math> 在各项中所占比重为熵权。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>score &lt;- function(z) {
+  p &lt;- prop.table(z,2)
+  d &lt;- 1+colSums(ifelse(p==0,0,p*log(p)))/log(nrow(z))
+  w &lt;- d/sum(d)
+  a &lt;- rowMeans(z)
+  b &lt;- drop(z%*%w)
+  list(weights=w,table=cbind(equal=a,r1=rank(-a),
+                             entropy=b,r2=rank(-b)))
+}
+score(Z)
+sapply(1:6,function(j) score(Z[,-j])$table[,4])</code></pre></details><pre tabindex="0" class="output"><code>$weights
+       人均GDP       人均收入     城镇就业率 养老保险覆盖率
+      0.174411       0.291796       0.126570       0.118858
+    高中入学率   每万人床位数
+      0.110005       0.178360
+
+$table
+         equal r1  entropy r2
+地区A 1.000000  1 1.000000  1
+地区B 0.940567  2 0.941309  2
+地区C 0.654075  3 0.599016  3
+地区D 0.442463  4 0.384188  4
+地区E 0.388668  5 0.336664  5
+地区F 0.304054  6 0.255308  6
+地区G 0.199685  7 0.171763  7
+地区H 0.129000  8 0.112403  8
+地区I 0.000000  9 0.000000  9
+
+      [,1] [,2] [,3] [,4] [,5] [,6]
+地区A    1    1    1    1    1    1
+地区B    2    2    2    2    2    2
+地区C    3    3    3    3    3    3
+地区D    4    4    4    4    4    4
+地区E    5    5    5    5    5    5
+地区F    6    6    6    6    6    6
+地区G    7    7    7    7    7    7
+地区H    8    8    8    8    8    8
+地区I    9    9    9    9    9    9</code></pre><p>各列指标的地区间大小次序总体接近，两法和逐项剔除后均按 A 至 I 排列。每次都需重算剩余五项的权重。</p><p>（2）准时率与完好率越高越好，配送成本越低越好。对成本列先取负再作正向标准化。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>L &lt;- cbind(time=c(90,96,100,93),cost=-c(5,6,10,8),
+           intact=c(95,97,96,100))
+ZL &lt;- apply(L,2,range01)
+ZL
+score(ZL)</code></pre></details><pre tabindex="0" class="output"><code>     time cost intact
+[1,]  0.0  1.0    0.0
+[2,]  0.6  0.8    0.4
+[3,]  1.0  0.0    0.2
+[4,]  0.3  0.4    1.0
+$weights
+    time     cost   intact
+0.319752 0.284825 0.395423
+
+$table
+        equal r1  entropy r2
+[1,] 0.333333  4 0.284825  4
+[2,] 0.600000  1 0.577880  2
+[3,] 0.400000  3 0.398836  3
+[4,] 0.566667  2 0.605279  1</code></pre><p>（3）甲至丁的等权得分约为 0.333、0.600、0.400、0.567，乙第一。熵权约为 0.320、0.285、0.395，丁凭完好率优势超过乙。准时率和成本上乙均优于丁，但完好率低 3 个百分点。若准时率至少 95% 为硬条件，先排除甲和丁，再对乙、丙按预定统一口径评价。若重新标准化及赋权，应说明评价对象已改变。</p>
+<a class="readpdf" href="ch08.pdf#page=7" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q10" class="problem">
+<h2><a href="#q10">第 10 题</a>报告示例</h2>
+<div class="prompt"><p>从例 8.2 的家电销售额分析和例 8.3 的职工平均工资分析中任选一例，利用 R 完成计算，撰写一份简短的分析报告。</p>
+<p>（1）说明研究问题、资料来源、比较时期和计量单位，列出所采用的指数体系，并说明各因素的替换顺序。</p>
+<p>（2）用表格或图形展示各因素的影响程度和影响额，利用指数之间的乘积关系及变动额之间的加总关系核对计算结果。</p>
+<p>（3）若选择家电案例，能否根据分解结果断定降价会使销售额增加？若选择工资案例，能否根据平均工资的变化断定企业劳动生产率有所提高？结合所选案例，说明作出上述判断还需补充哪些资料。</p>
+<p>（4）选做。请生成式人工智能工具根据同一份资料提出分析方案，保存提问内容和回答。利用原始资料和 R 计算结果，核查其同度量因素的选择、计量单位、计算结果及结论，说明核查依据。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>以例 8.3 为例，研究企业基期与报告期职工月平均工资的变化，工资以元计，人数以人计。先替换人数构成，再替换各岗位平均工资。按第 6 题分解得</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>r &lt;- wage(salary_data$f1)
+rbind(structure=c(index=unname(r[&quot;mix&quot;]),amount=unname(r[&quot;mix_effect&quot;])),
+      wage=c(index=unname(r[&quot;fixed&quot;]),amount=unname(r[&quot;rate_effect&quot;])),
+      total=c(index=unname(r[&quot;total&quot;]),amount=unname(r[&quot;end&quot;]-r[&quot;base&quot;])))
+c(product=r[&quot;mix&quot;]*r[&quot;fixed&quot;],sum=r[&quot;mix_effect&quot;]+r[&quot;rate_effect&quot;])</code></pre></details><pre tabindex="0" class="output"><code>             index amount
+structure 0.971429   -200
+wage      1.055882    380
+total     1.025714    180
+   product.mix sum.mix_effect
+       1.02571      180.00000 </code></pre><p>月平均工资提高约 2.57%，岗位工资上涨的影响大于构成变化的反向影响。不能据此判定劳动生产率上升，尚需可比口径的实际产出、工时及人员资料。核查辅助方案时首先检查中间值是否采用报告期人数、基期工资，继而检验指数乘积及影响额之和，保留实际提问和回答。</p>
+<a class="readpdf" href="ch08.pdf#page=8" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section></div></div>
+<div class="next"><a href="ch07.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch09.html">下一章习题 →</a></div></main>
+<footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

@@ -166,3 +166,101 @@ input,select{padding:10px;font-size:15px}
 summary{font-size:14px}
 }
 @media(max-width:370px){.art{transform:scale(.39);right:-58px;top:-10px}.brand{font-size:14px}nav{gap:8px}.intro p{font-size:13px}}
+
+/* Navigation and resource shelves */
+body{min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;min-height:0}
+header,footer{flex:none}
+.homepage main,.homepage .hero{display:flex}
+.homepage .hero{flex:1}
+.homepage .split{margin:auto;align-self:stretch;min-height:max(466px,100svh - 145px)}
+.homepage .art{align-self:center;height:435px}
+header .bar{gap:23px}
+nav{gap:clamp(18px,2.1vw,36px)}
+.block{padding-bottom:54px}
+.shelf{margin:30px 0;border-top:1px solid var(--line)}
+.shelf-row{display:grid;grid-template-columns:46px 1fr 108px 106px;align-items:center;gap:12px;padding:17px 12px;border-bottom:1px solid var(--line)}
+.shelf-row:hover,.shelf-row.chosen{background:var(--pale)}
+.shelf-row small,.related small{color:var(--muted);font-size:14px}
+.book-name{font-size:18px;color:var(--navy);font-weight:600}
+.shelf-row>a:last-child{font-size:14px;justify-self:end}
+.related{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:15px}
+@media(max-width:1030px){
+ header .bar{gap:13px}
+ nav{gap:15px}
+ nav a{font-size:14px}
+ .git{padding-left:12px}
+ .brand{font-size:16px;gap:7px}
+}
+@media(max-width:900px){
+ :root{scroll-padding-top:117px}
+ header .bar{flex-wrap:wrap;gap:0;min-height:0;padding-top:12px}
+ nav{order:3;width:100%;justify-content:space-between}
+ nav a{padding:12px 0 10px}
+ .homepage .split{min-height:410px}
+ .homepage .art{height:370px}
+}
+@media(max-width:680px){
+ nav{gap:4px}
+ nav a{font-size:13px;white-space:nowrap}
+ .shelf-row{grid-template-columns:32px 1fr auto;gap:7px 10px;padding:14px 4px}
+ .book-name{font-size:16px;grid-column:2/-1}
+ .shelf-row small{grid-column:2}
+ .shelf-row .num{font-size:17px}
+ .resources h1{font-size:26px}
+}
+@media(max-width:580px){
+ .homepage .split{min-height:0}
+ .homepage .art{height:280px}
+ header .wrap{width:92%}
+ nav a{font-size:clamp(11px,3.27vw,14px)}
+ .homepage .intro{padding-bottom:34px}
+ .homepage .intro .link{margin-top:6px}
+}
+@media(max-width:360px){nav{gap:2px}nav a{font-size:10.6px}}
+.workbook .lesson{grid-template-columns:23% minmax(0,1fr);gap:4%}
+.workbook aside>div{position:sticky;top:94px;max-height:calc(100svh - 116px);overflow:auto}
+.workbook aside a{font-size:14px;padding:8px 10px}
+.workbook .items,.workbook aside{min-width:0}
+.notice{font-size:15px;color:var(--muted);background:var(--pale);padding:14px 20px;border-radius:8px}
+.notice p{margin:6px 0}
+.problem{padding:30px 0 16px;border-bottom:1px solid var(--line)}
+.problem:last-child{border-bottom:0}
+.problem h2{font-size:21px;display:flex;gap:14px;align-items:baseline}
+.problem h2 a{font-size:16px;font-weight:600;white-space:nowrap}
+.problem:target h2 a{text-decoration:underline;text-underline-offset:6px}
+.prompt,.solution{line-height:1.95}
+.prompt p,.solution p{margin:10px 0}
+.answer{border:1px solid #cee4eb;margin:18px 0 12px}
+.answer>summary{background:#f1f9fa;color:var(--teal);font-size:15px;padding:11px 17px}
+.answer>summary span{margin-left:6px}
+.answer>summary:after{content:"展开";float:right;font-size:14px;font-weight:400}
+.answer[open]>summary:after{content:"收起"}
+.solution{padding:8px 20px 20px}
+.readpdf{font-size:14px;display:inline-block;margin-top:12px}
+.solution pre{font-size:14px;line-height:1.6;background:#f4f7fa}
+.solution .output,.solution .example{border-left:3px solid #abd4da;background:#f7fafa;margin:12px 0}
+.solution figure{margin:18px auto 14px;text-align:center}
+.solution img{display:block;max-width:100%;height:auto}
+.solution figcaption{font-size:14px;color:var(--muted)}
+.problem math{font-size:1.07em}
+.problem p:has(math[display="block"]),.problem .math.display{display:block;overflow-x:auto;padding:6px 0}
+.problem math[display=block]{min-width:max-content}
+@media(max-width:900px){.workbook aside>div{top:116px;max-height:calc(100svh - 136px)}}
+@media(max-width:800px){
+ .workbook .lesson{grid-template-columns:minmax(0,1fr);gap:20px}
+ .workbook aside>div{display:grid;grid-template-columns:repeat(3,1fr);position:static;max-height:none;gap:4px}
+ .workbook aside h3{grid-column:1/-1;margin:0 0 8px}
+ .workbook aside a{background:var(--pale);padding:6px 9px;gap:7px}
+ .workbook aside a[aria-current]{background:#e6f4ff}
+}
+@media(max-width:580px){
+ .workbook aside>div{grid-template-columns:repeat(2,1fr)}
+ .solution{padding:6px 11px 14px}
+ .problem h2{font-size:19px}
+ .problem pre{padding:12px;font-size:13px}
+ .notice{padding:10px 13px}
+ .problem .prompt,.problem .solution{font-size:15px}
+ .workbook h1{font-size:25px}
+}
+.problem p:has(math[display="inline"]){max-width:100%;overflow-x:auto}

@@ -17,3 +17,9 @@
 章链接采用 [#ch05](https://liangliangzhuang.github.io/applied-statistics-r/#ch05)，节链接采用 [#ch05-s04](https://liangliangzhuang.github.io/applied-statistics-r/#ch05-s04)。本仓库使用 GitHub Pages 从 main 分支根目录发布静态文件，完整下载后也可以直接打开 index.html。
 
 资源 v1.0 于 2026 年 12 月 24 日发布。各数据集的来源与使用条件以随附说明和原始来源为准。[提交勘误](https://github.com/liangliangzhuang/applied-statistics-r/issues/new)时请注明章节、页码或脚本行号。请勿上传个人信息。
+
+## 课后习题和课件
+
+资源 v1.1 收录[全书 135 道习题与参考答案](https://liangliangzhuang.github.io/applied-statistics-r/#exercises)。每章提供题目导航、可展开的答案和单章 PDF。引用单题时可用[第 5 章第 2 题](https://liangliangzhuang.github.io/applied-statistics-r/exercises/ch05.html#q02)这样的链接。PDF 页脚保留原册页码，页面链接按分章 PDF 的实际位置跳转。
+
+[教学课件](https://liangliangzhuang.github.io/applied-statistics-r/#slides)按章预留，待发布。

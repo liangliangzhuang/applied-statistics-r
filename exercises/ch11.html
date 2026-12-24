@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06134B">
+<title>第 11 章　Quarto 动态报告 · 习题与答案</title>
+<meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+<script defer src="practice.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html#home"><img src="../mark.svg" alt="" width="34" height="34">应用统计分析与 R 语言实战</a>
+<nav aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#chapters">按章学习</a><a aria-current="page" href="../index.html#exercises">习题与答案</a><a href="../index.html#slides">教学课件</a><a href="../index.html#cases">综合案例</a><a href="../index.html#appb">术语与函数</a></nav>
+<a class="git" href="https://github.com/liangliangzhuang/applied-statistics-r" aria-label="项目 GitHub 仓库" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.09-.72.09-.72 1.19.09 1.82 1.23 1.82 1.23 1.06 1.82 2.78 1.3 3.46.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.85 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.4 11.4 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.54-2.78 5.54-5.43 5.84.43.37.8 1.09.8 2.2v3.24c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+
+<main class="wrap inner workbook">
+<a class="back" href="../index.html#exercises">← 全部习题与答案</a>
+<div class="title"><div><div class="kicker">第 11 章　/　课后习题</div><h1>Quarto 动态报告</h1></div><a class="fill" href="ch11.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="related"><span>共 10 题</span><a href="../index.html#ch11">回到本章学习 →</a><a href="../downloads/ch11.zip" download>本章实验包 ↓</a></div>
+<div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>读者与文档</span></a><a href="#q02"><b>02</b><span>编号与引用</span></a><a href="#q03"><b>03</b><span>配置层级</span></a><a href="#q04"><b>04</b><span>动态结果</span></a><a href="#q05"><b>05</b><span>数据版本</span></a><a href="#q06"><b>06</b><span>更新核查</span></a><a href="#q07"><b>07</b><span>参数验证</span></a><a href="#q08"><b>08</b><span>双参数</span></a><a href="#q09"><b>09</b><span>双格式</span></a><a href="#q10"><b>10</b><span>报告实践</span></a></div></aside>
+<div class="items"><div class="notice"><p>涉及上机操作的习题，应保留源文档、必要的数据和生成的报告，并说明运行目录与软件环境。涉及报告更新时，还应比较修改前后的结果。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。先执行 <code>source("start.R", encoding="UTF-8")</code>。</p></div>
+<section id="q01" class="problem">
+<h2><a href="#q01">第 1 题</a>读者与文档</h2>
+<div class="prompt"><p>以汽车燃油效率分析为例，说明面向购车者和汽车工程技术人员编写报告时，各应着重回答哪些问题。结合例 11.1，说明 <code>cars.qmd</code> 和 <code>cars.html</code> 在报告编写、更新和阅读中各有什么作用。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>购车者要了解相近车重下的典型燃油效率、个体预测误差及适用车型。工程人员还需了解测量条件、模型假定、诊断结果和未控制因素。前者可以先给结论和预测区间，后者应能追溯数据和计算。</p><p>cars.qmd 保存正文、元数据与程序。cars.html 是面向读者的结果。应在源文件中更新数据和解释，然后重新生成网页。直接修改网页会使下次生成的结果丢失这些改动。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(n=nrow(mtcars),average=mean(mtcars$mpg))</code></pre></details><pre tabindex="0" class="output"><code>      n average
+32.0000 20.0906 </code></pre><p>上述两个量均应由同一个数据对象产生。单独把正文中的车型数改为 11 不会改变图表采用的记录。</p>
+<a class="readpdf" href="ch11.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q02" class="problem">
+<h2><a href="#q02">第 2 题</a>编号与引用</h2>
+<div class="prompt"><p>在例 11.1 的基础上增加各级标题、一个链接、一条脚注和一处文献引用，分别插入一个无编号公式和一个需要在正文中引用的公式。增加一幅图，检查调整图形顺序后图号和交叉引用能否同步更新。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>可打开练习包的 practice.qmd 和 practice.bib。下面列出标题、链接、脚注、文献和公式的写法。无编号公式不加标签。</p><pre tabindex="0" class="example"><code># 研究问题
+## 模型
+参阅 [R](https://www.r-project.org/) 和 [@HendersonVelleman1981]。[^u]
+[^u]: 车重的单位为千磅。
+$$\bar y=\sum_i y_i/n.$$
+模型见 @eq-model，散点图见 @fig-cars。
+$$y_i=\beta_0+\beta_1 x_i+\varepsilon_i.$$ {#eq-model}</code></pre><p>在源文件中将图形代码块的标签设为 fig-cars，图题与编号由系统处理。再加入下面的图，分别将它放在原图之前、之后，检查交叉引用文字及其链接目标。</p><pre tabindex="0" class="example"><code>```{r}
+#| label: fig-extra
+#| fig-cap: &quot;燃油效率分布&quot;
+hist(mtcars$mpg)
+```</code></pre><p>改变的是图在文档中的顺序，保留原标签。若正文写死“图 1”，移动后就可能与实际图号不一致。</p>
+<a class="readpdf" href="ch11.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q03" class="problem">
+<h2><a href="#q03">第 3 题</a>配置层级</h2>
+<div class="prompt"><p>在一个独立的练习项目中，分别在项目、目录和文档三个层次设置 <code>echo</code> 选项，改变其中一项后重新渲染，说明各层次设置的适用范围。再以文献库文件列表为例，考察多个配置值的合并方式。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>新建练习目录，在根目录的 _quarto.yml、子目录的 _metadata.yml 以及该子目录中的报告头部分别写入下列设置。每个层次只写对应的两项。</p><pre tabindex="0" class="example"><code># _quarto.yml
+execute: {echo: false}
+bibliography: [a.bib]
+# 子目录的 _metadata.yml
+execute: {echo: true}
+bibliography: [b.bib]
+# 文档头部
+execute: {echo: false}
+bibliography: [c.bib]</code></pre><p>同一标量选项优先采用更具体的设置。初始时隐藏程序，删除文档级设置应显示，再删除目录级设置则隐藏。echo 不控制是否执行。书目列表可合并，应在三个文件中分别放入不同的条目，以对应的引用键逐个引用，检查是否都能解析。先按各配置文件所在位置核对路径。</p>
+<a class="readpdf" href="ch11.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q04" class="problem">
+<h2><a href="#q04">第 4 题</a>动态结果</h2>
+<div class="prompt"><p>用全部汽车数据拟合燃油效率关于车重的一元线性回归模型，从同一个模型对象中提取斜率估计值和置信区间，分别写入表格和正文。增加马力变量后重新渲染，比较两次结果，并相应修改回归系数的解释。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>从同一个拟合对象提取系数和置信区间，把提取结果保存为表，再在正文使用表中同一行的数据。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>weight &lt;- function(m) {
+  a &lt;- cbind(b=coef(m),confint(m))
+  a[&quot;wt&quot;,]
+}
+m1 &lt;- lm(mpg~wt,mtcars)
+m2 &lt;- lm(mpg~wt+hp,mtcars)
+rbind(simple=weight(m1),multiple=weight(m2))</code></pre></details><pre tabindex="0" class="output"><code>                b    2.5 %   97.5 %
+simple   -5.34447 -6.48631 -4.20263
+multiple -3.87783 -5.17192 -2.58375</code></pre><p>例如，在代码块中写入下列前两行，最后一行放在正文中。</p><pre tabindex="0" class="example"><code>a &lt;- weight(m1)
+knitr::kable(t(as.matrix(a)), digits=3)
+车重的回归系数为 `r round(a[1],3)`。</code></pre><p>仅含车重时斜率－5.344，95% 区间 [－6.486,－4.203]。加入马力后为－3.878，区间 [－5.172,－2.584]。此时解释为同等马力下车重每增加千磅，条件平均燃油效率约降低 3.88 英里每加仑。</p><p>更新模型时还要同步修改公式和条件说明。行内数值更新不会自动补上“马力相同”这一条件。</p>
+<a class="readpdf" href="ch11.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q05" class="problem">
+<h2><a href="#q05">第 5 题</a>数据版本</h2>
+<div class="prompt"><p>将 <code>mtcars</code> 另存为 CSV 文件，记录数据来源、保存日期、观测数及文件校验值。保持文件名不变，将数据替换为 4 缸汽车的记录。若文档中的代码和文字均未修改，哪些情况下报告可能继续使用旧结果？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>在临时目录中始终使用同一路径，保存前后两次的文件信息。将校验值作为内容变化的识别依据，日期本身不足以区分同日修改。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>file &lt;- tempfile(fileext=&quot;.csv&quot;)
+record &lt;- function(d) {
+  write.csv(d,file,row.names=FALSE)
+  list(source=&quot;datasets::mtcars&quot;,date=as.character(Sys.Date()),
+       n=nrow(read.csv(file)),md5=unname(tools::md5sum(file)))
+}
+r1 &lt;- record(mtcars)
+r2 &lt;- record(subset(mtcars,cyl==4))
+c(r1$n,r2$n)
+c(r1$md5,r2$md5)</code></pre></details><pre tabindex="0" class="output"><code>[1] 32 11
+[1] &quot;5143f7b8ed70e91698d432d721c11a63&quot;
+[2] &quot;e8baf00cdcb09ddd09c04d0e63248a97&quot;</code></pre><p>两次文件名相同，记录数及校验值都变了。若没有重新生成报告，或缓存及冻结未把外部文件变化作为失效条件，仍可能读到先前结果。另须排查是否打开了其他目录中的同名网页。</p>
+<a class="readpdf" href="ch11.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q06" class="problem">
+<h2><a href="#q06">第 6 题</a>更新核查</h2>
+<div class="prompt"><p>分别采用普通执行、缓存和冻结的方式，比较单独渲染文档与渲染整个项目时计算结果的更新情况。说明怎样重新执行计算，并用观测数和均值核对结果。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>将读入 CSV 和计算统计量放在同一代码块中。先以 32 款车生成报告，保持源文件不变，换为 4 缸汽车资料。每次试验均从完整数据和独立的练习项目开始。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>check_data &lt;- function(d) c(n=nrow(d),mpg=mean(d$mpg))
+rbind(old=check_data(mtcars),new=check_data(subset(mtcars,cyl==4)))</code></pre></details><pre tabindex="0" class="output"><code>     n     mpg
+old 32 20.0906
+new 11 26.6636</code></pre><p>普通执行应重新读取文件。启用代码缓存时，无论单独指定文档还是生成整个项目，未变的代码都可能沿用旧结果。仅设置自动冻结时，整个项目可继续使用冻结结果，单独指定文档则重新执行。</p><p>本次用同名外部文件替换数据，在三个独立练习项目中依次核对，得到下表。各格列出车型数，缓存与冻结分别启用。</p><pre tabindex="0" class="example"><code>执行方式         全项目    单独文档    单独文档刷新缓存
+普通执行           11          11             11
+代码缓存           32          32             11
+自动冻结           32          11             11</code></pre><p>可在练习目录中运行下面的命令刷新代码缓存，再检查网页是否由 32 和 20.091 更新为 11 和 26.664。</p><pre tabindex="0" class="example"><code>quarto render check.qmd --cache-refresh</code></pre><p>长期使用时可将数据文件校验值纳入缓存条件，同时保存生成报告的日期与数据版本。</p>
+<a class="readpdf" href="ch11.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q07" class="problem">
+<h2><a href="#q07">第 7 题</a>参数验证</h2>
+<div class="prompt"><p>运行第 11.5 节的分组报告程序，核对三份报告的文件名、组别、样本量和斜率。再分别传入 4.5、空值和数据中不存在的气缸数，观察错误信息，解释为何应在转换为整数前检查参数。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>在练习包根目录运行分组报告脚本。报告以参数值区分，运行记录位于 outputs/ch11_reports。下面独立拟合三个模型，与三份网页中样本量及车重斜率逐项对照。</p><pre tabindex="0" class="example"><code>Rscript scripts/render_ch11_reports.R</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>cyls &lt;- c(4,6,8)
+data.frame(file=sprintf(&quot;report_cyl_%d.html&quot;,cyls),
+  cyl=cyls,n=sapply(cyls,function(k) sum(mtcars$cyl==k)),
+  slope=sapply(cyls,function(k)
+    unname(coef(lm(mpg~wt,mtcars[mtcars$cyl==k,]))[2])))</code></pre></details><pre tabindex="0" class="output"><code>               file cyl  n    slope
+1 report_cyl_4.html   4 11 -5.64703
+2 report_cyl_6.html   6  7 -2.78011
+3 report_cyl_8.html   8 14 -2.19244</code></pre><p>先检查单值、有限性和允许取值，再转为整数。练习模板对以下三次输入均应提示气缸数必须为数值 4、6 或 8。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>valid &lt;- function(k) {
+  if(!is.numeric(k) || length(k)!=1L || !is.finite(k) ||
+     !(k%in%c(4,6,8))) stop(&quot;Invalid cylinder count&quot;)
+  as.integer(k)
+}
+sapply(list(4.5,NULL,5),function(k)
+  tryCatch(valid(k),error=conditionMessage))
+as.integer(4.5)</code></pre></details><pre tabindex="0" class="output"><code>[1] &quot;Invalid cylinder count&quot; &quot;Invalid cylinder count&quot;
+[3] &quot;Invalid cylinder count&quot;
+[1] 4</code></pre><p>若颠倒检查和转换的次序，4.5 会被截断成 4，错误地生成一份 4 缸车报告。</p>
+<a class="readpdf" href="ch11.pdf#page=5" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q08" class="problem">
+<h2><a href="#q08">第 8 题</a>双参数</h2>
+<div class="prompt"><p>在气缸数参数之外增加变速箱类型参数。先统计原始数据中各组合的车型数，再用数据副本删去某一组合的全部观测，检查程序能否识别空组。说明如何防止不同组合的报告互相覆盖。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>变速箱变量 am 取 0 表示自动，取 1 表示手动。增加参数 am_value，与 cyl_value 一起传入模板。先按原数据统计，再删去 8 缸手动车作测试。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>with(mtcars,table(cyl,am))
+target &lt;- function(d,k,a) {
+  k &lt;- valid(k)
+  stopifnot(length(a)==1,is.numeric(a),a%in%0:1)
+  sub &lt;- d[d$cyl==k &amp; d$am==a,]
+  if(!nrow(sub)) stop(&quot;Empty group&quot;)
+  sprintf(&quot;cyl%d-am%d.html&quot;,k,a)
+}
+target(mtcars,8,1)
+d &lt;- subset(mtcars,!(cyl==8 &amp; am==1))
+tryCatch(target(d,8,1),error=conditionMessage)</code></pre></details><pre tabindex="0" class="output"><code>   am
+cyl  0  1
+  4  3  8
+  6  4  3
+  8 12  2
+[1] &quot;cyl8-am1.html&quot;
+[1] &quot;Empty group&quot;</code></pre><p>原表六个组合都有观测，8 缸手动仅有 2 款。删去后应在拟合前拒绝该任务。即使非空也要检查模型是否有足够的残差自由度。文件名写入两个参数并逐项记录，避免同缸数不同变速箱的报告相互覆盖。</p>
+<a class="readpdf" href="ch11.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q09" class="problem">
+<h2><a href="#q09">第 9 题</a>双格式</h2>
+<div class="prompt"><p>将同一份报告分别渲染为 HTML 和 PDF 文件，核对主要统计量，并比较目录、代码显示、图表、公式和参考文献的呈现效果。举例说明哪些格式设置需要分别调整。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>用相同的 practice.qmd 分别指定输出格式。图表和行内计算共用一个模型对象。</p><pre tabindex="0" class="example"><code>quarto render practice.qmd --to html
+quarto render practice.qmd --to pdf</code></pre><p>两种输出均应有 32 个观测，车重斜率为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5.344</mn></mrow><annotation encoding="application/x-tex">-5.344</annotation></semantics></math>，区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>6.486</mn><mo>,</mo><mi>−</mi><mn>4.203</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-6.486,-4.203]</annotation></semantics></math>。逐项查看图号、表号、公式及对应链接，确认引文能在书目中找到。源文档隐藏程序时，两者均应只显示结果。</p><p>HTML 可使用可点击目录和代码折叠。PDF 需检查中文字体、表格宽度、公式断行和图的分页。长表可按页面分割，不能把关键解释仅放在网页交互中。</p>
+<a class="readpdf" href="ch11.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q10" class="problem">
+<h2><a href="#q10">第 10 题</a>报告实践</h2>
+<div class="prompt"><p>从前面各章选择一个统计分析案例，编写一份可随数据更新的报告。请同学在新的 R 会话中重新生成报告，核对主要计算结果及文字解释。若使用了生成式人工智能辅助编写，还应说明使用环节、核查方法和修改情况。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>可将第 5 章车重模型整理为动态报告。报告开头注明车型来源、计量单位及适用范围。先拟合模型和绘制散点图，随后在正文引用模型系数、置信区间及留一预测误差。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>e &lt;- resid(m1)/(1-hatvalues(m1))
+c(n=nobs(m1),b=unname(coef(m1)[2]),RMSE=sqrt(mean(e^2)))
+R.version.string</code></pre></details><pre tabindex="0" class="output"><code>       n        b     RMSE
+32.00000 -5.34447  3.20167
+[1] &quot;R version 4.6.1 (2026-06-24)&quot;</code></pre><p>这批车型中，车重每增加 1 千磅，平均燃油效率估计下降 5.34 英里每美制加仑。留一预测的均方根误差约为 3.20，不能据此承诺某一新车型的节油幅度。</p><p>复现者在本章独立工程内打开源文档，核对软件版本、输入、表中数值和文字方向。若使用助手，另列出它参与的环节、独立复算结果及修改前后的差别。</p>
+<a class="readpdf" href="ch11.pdf#page=7" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section></div></div>
+<div class="next"><a href="ch10.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch12.html">下一章习题 →</a></div></main>
+<footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

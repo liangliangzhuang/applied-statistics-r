@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06134B">
+<title>第 5 章　一元线性回归 · 习题与答案</title>
+<meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+<script defer src="practice.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html#home"><img src="../mark.svg" alt="" width="34" height="34">应用统计分析与 R 语言实战</a>
+<nav aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#chapters">按章学习</a><a aria-current="page" href="../index.html#exercises">习题与答案</a><a href="../index.html#slides">教学课件</a><a href="../index.html#cases">综合案例</a><a href="../index.html#appb">术语与函数</a></nav>
+<a class="git" href="https://github.com/liangliangzhuang/applied-statistics-r" aria-label="项目 GitHub 仓库" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.09-.72.09-.72 1.19.09 1.82 1.23 1.82 1.23 1.06 1.82 2.78 1.3 3.46.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.85 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.4 11.4 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.54-2.78 5.54-5.43 5.84.43.37.8 1.09.8 2.2v3.24c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+
+<main class="wrap inner workbook">
+<a class="back" href="../index.html#exercises">← 全部习题与答案</a>
+<div class="title"><div><div class="kicker">第 5 章　/　课后习题</div><h1>一元线性回归</h1></div><a class="fill" href="ch05.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="related"><span>共 10 题</span><a href="../index.html#ch05">回到本章学习 →</a><a href="../downloads/ch05.zip" download>本章实验包 ↓</a></div>
+<div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>回归方向</span></a><a href="#q02"><b>02</b><span>最小二乘</span></a><a href="#q03"><b>03</b><span>车重模型</span></a><a href="#q04"><b>04</b><span>斜率检验</span></a><a href="#q05"><b>05</b><span>假定与因果</span></a><a href="#q06"><b>06</b><span>三种解释变量</span></a><a href="#q07"><b>07</b><span>诊断</span></a><a href="#q08"><b>08</b><span>估计与预测</span></a><a href="#q09"><b>09</b><span>留一验证</span></a><a href="#q10"><b>10</b><span>模型复核</span></a></div></aside>
+<div class="items"><div class="notice"><p>除特别说明外，以下习题所使用的汽车数据均来自 R 语言内置的 <code>mtcars</code> 数据集，其中，汽车重量（<code>wt</code>）的单位为千磅，燃油效率（<code>mpg</code>）的单位为英里/美制加仑。涉及假设检验时，取显著性水平 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>，涉及区间估计和预测时，取区间水平为 95%。需要利用 R 语言完成的习题，应给出相应的程序代码、必要的图表及计算结果，并结合实际问题对分析结果进行解释。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。</p></div>
+<section id="q01" class="problem">
+<h2><a href="#q01">第 1 题</a>回归方向</h2>
+<div class="prompt"><p>简述相关分析与回归分析的区别和联系，并结合汽车重量与燃油效率的研究问题，回答下列问题。</p>
+<p>（1）分别说明解释变量、响应变量、条件均值、随机误差、拟合值和残差的含义。</p>
+<p>（2）为什么重量相同的汽车，其燃油效率可能有所不同？这一现象与回归模型中的随机误差项有何关系？</p>
+<p>（3）如果根据燃油效率预测汽车重量，能否直接将原有的样本回归方程进行变形后用于预测？为什么？</p>
+<p>（4）如果对同一辆汽车在一天内连续进行 10 次燃油效率测试，能否将所得的 10 个观测值视为 10 个相互独立的样本观测值？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）相关分析描述两个变量线性联系的方向和强弱，交换两变量不改变相关系数。回归分析指定车重 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 为解释变量、燃油效率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> 为响应变量。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(Y\mid X=x)</annotation></semantics></math> 表示车重为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 时的总体平均燃油效率，拟合值是它的样本估计。随机误差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>−</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>∣</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y-E(Y\mid X)</annotation></semantics></math>，残差为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i-\hat y_i</annotation></semantics></math>。</p><p>（2）发动机和传动系统等存在差别，相同重量的车型也会有不同的燃油效率。未由模型解释的变动反映在误差中。</p><p>（3）预测重量时应改以重量为响应变量。两次回归的斜率分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mi>s</mi><mi>y</mi></msub><mi>/</mi><msub><mi>s</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">rs_y/s_x</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><msub><mi>s</mi><mi>x</mi></msub><mi>/</mi><msub><mi>s</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">rs_x/s_y</annotation></semantics></math>，乘积为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>，一般不互为倒数。</p><p>（4）同车的连续测试共享车况，并可能受温度和驾驶顺序影响。10 次测量不能代替 10 辆独立抽取的汽车。</p>
+<a class="readpdf" href="ch05.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q02" class="problem">
+<h2><a href="#q02">第 2 题</a>最小二乘</h2>
+<div class="prompt"><p>设一元线性回归模型为 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Y_i=\beta_0+\beta_1x_i+\varepsilon_i,\qquad i=1,2,\ldots,n.
+</annotation></semantics></math> 根据最小二乘法的基本原理，完成下列各题。</p>
+<p>（1）写出最小二乘法的目标函数，通过求偏导数建立正规方程组，并推导回归系数的最小二乘估计公式。</p>
+<p>（2）说明为什么要求解释变量的离差平方和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_{xx}&gt;0</annotation></semantics></math>，以及为什么最小二乘法采用观测点与回归直线在响应变量方向上的偏差平方和作为拟合准则。</p>
+<p>（3）证明采用最小二乘法得到的含截距项的样本回归直线通过样本中心点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>,</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\bar{x},\bar{y})</annotation></semantics></math>，且全部残差之和为零。</p>
+<p>（4）在求解回归系数的最小二乘估计值时，是否要求随机误差项服从正态分布？为什么？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Q(a,b)=\sum_i(y_i-a-bx_i)^2</annotation></semantics></math>。分别对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> 求偏导，令其为零，消去公因子 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>，得</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>a</mi><mo>+</mo><mi>b</mi><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mo>∑</mo><msub><mi>y</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">na+b\sum x_i=\sum y_i,\qquad a\sum x_i+b\sum x_i^2=\sum x_iy_i.</annotation></semantics></math></p><p>由第一式得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>b</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">a=\bar y-b\bar x</annotation></semantics></math>。代入第二式并整理，得到</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>∑</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>−</mo><msub><mover><mi>β</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>.</mi></mrow><annotation encoding="application/x-tex">\hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad\hat\beta_0=\bar y-\hat\beta_1\bar x.</annotation></semantics></math></p><p>（2）当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_{xx}=0</annotation></semantics></math> 时所有横坐标相同，截距和斜率不能分别确定。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_{xx}&gt;0</annotation></semantics></math>，目标函数严格凸，上述解为唯一最小值点。给定车重预测燃油效率，误差沿响应方向度量，平方可防止正负抵消。</p><p>（3）令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">x=\bar x</annotation></semantics></math>，代入估计式即得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\hat y=\bar y</annotation></semantics></math>。第一条正规方程又可写为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum(y_i-\hat y_i)=0</annotation></semantics></math>。</p><p>（4）求解只用代数和最小化条件，不要求正态性。精确小样本推断还需分布假设。</p>
+<a class="readpdf" href="ch05.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q03" class="problem">
+<h2><a href="#q03">第 3 题</a>车重模型</h2>
+<div class="prompt"><p>利用 <code>mtcars</code> 数据集，以汽车重量为解释变量、燃油效率为响应变量，建立一元线性回归模型。</p>
+<p>（1）绘制汽车重量与燃油效率的散点图，计算两个变量的皮尔逊相关系数，分析二者之间线性相关的方向和程度。</p>
+<p>（2）在不使用 <code>lm()</code> 函数的情况下，根据最小二乘估计公式，利用 R 语言计算回归截距和回归斜率的估计值，写出样本回归方程，并与 <code>lm()</code> 函数的计算结果进行比较。</p>
+<p>（3）分别计算总离差平方和、回归平方和、残差平方和及决定系数，验证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mo>=</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{TSS}=\mathrm{ESS}+\mathrm{RSS}</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">R^2=r_{xy}^2</annotation></semantics></math> 是否成立。</p>
+<p>（4）将汽车重量的计量单位由千磅改为磅，重新建立一元线性回归模型。比较计量单位改变前后回归截距、回归斜率、拟合值和决定系数的变化，并说明原因。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）（2）先由中心化数据计算斜率、截距和相关系数，再拟合模型核对。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>x &lt;- mtcars$wt
+y &lt;- mtcars$mpg
+Sxx &lt;- sum((x-mean(x))^2)
+b &lt;- sum((x-mean(x))*(y-mean(y)))/Sxx
+a &lt;- mean(y)-b*mean(x)
+c(a=a,b=b,r=cor(x,y))
+f &lt;- lm(mpg~wt,mtcars)
+coef(f)</code></pre></details><pre tabindex="0" class="output"><code>        a         b         r
+37.285126 -5.344472 -0.867659
+(Intercept)          wt
+   37.28513    -5.34447 </code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>plot(x,y,xlab=&quot;Weight (1000 lb)&quot;,ylab=&quot;Miles per gallon&quot;,pch=16)
+abline(a,b,lwd=1.5)</code></pre></details><figure><img src="figures/ch05-q3b2.png" alt="汽车重量与燃油效率的散点图及拟合直线" loading="lazy"><figcaption>汽车重量与燃油效率的散点图及拟合直线</figcaption></figure><p>样本回归方程为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>37.2851</mn><mo>−</mo><mn>5.3445</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=37.2851-5.3445x</annotation></semantics></math>。相关系数约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.868</mn></mrow><annotation encoding="application/x-tex">-0.868</annotation></semantics></math>，呈较强负相关。</p><p>（3）由正规方程，拟合值与残差的样本内积为零。展开总离差平方和时，交叉项消去。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>hat &lt;- a+b*x
+TSS &lt;- sum((y-mean(y))^2)
+ESS &lt;- sum((hat-mean(y))^2)
+RSS &lt;- sum((y-hat)^2)
+c(TSS,ESS,RSS,ESS+RSS,ESS/TSS,cor(x,y)^2)</code></pre></details><pre tabindex="0" class="output"><code>[1] 1126.047188  847.725250  278.321938 1126.047188    0.752833
+[6]    0.752833</code></pre><p>（4）将 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">1000x</annotation></semantics></math>，斜率应除以 1000。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>lb &lt;- lm(y~I(1000*x))
+coef(lb)
+c(max(abs(fitted(lb)-hat)),summary(lb)$r.squared)</code></pre></details><pre tabindex="0" class="output"><code>(Intercept) I(1000 * x)
+37.28512617 -0.00534447
+[1] 4.97380e-14 7.52833e-01</code></pre><p>截距、拟合值及决定系数保持不变，拟合值的微小差异来自浮点运算。</p>
+<a class="readpdf" href="ch05.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q04" class="problem">
+<h2><a href="#q04">第 4 题</a>斜率检验</h2>
+<div class="prompt"><p>根据第 3 题建立的一元线性回归模型，完成下列各题。</p>
+<p>（1）根据各部分平方和及其相应的自由度，计算回归均方、残差均方和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 统计量，编制回归方差分析表，并检验回归方程的显著性。</p>
+<p>（2）计算回归斜率估计量的标准误，利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 检验判断总体回归斜率是否显著异于零，并计算回归斜率的 95% 置信区间。</p>
+<p>（3）验证回归方程的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 统计量与回归斜率的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 统计量之间是否满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F=t^2</annotation></semantics></math>，并比较两种检验的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 值及检验结论。</p>
+<p>（4）如果回归方程通过了显著性检验，能否据此认为汽车重量与燃油效率之间一定具有严格的线性关系？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）总自由度为 31，回归和残差自由度分别为 1 和 30。在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:\beta_1=0</annotation></semantics></math> 下，用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>E</mi><mi>S</mi><mi>S</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>S</mi><mi>S</mi><mi>/</mi><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F=ESS/(RSS/30)</annotation></semantics></math> 作上尾检验。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>anova(f)</code></pre></details><pre tabindex="0" class="output"><code>Analysis of Variance Table
+
+Response: mpg
+          Df Sum Sq Mean Sq F value   Pr(&gt;F)
+wt         1  847.7   847.7   91.38 1.29e-10 ***
+Residuals 30  278.3     9.3
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre><p>（2）（3）由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo>=</mo><mi>R</mi><mi>S</mi><mi>S</mi><mi>/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">\hat\sigma^2=RSS/30</annotation></semantics></math> 得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>b</mi></msub><mo>=</mo><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mi>/</mi><msqrt><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></msqrt></mrow><annotation encoding="application/x-tex">s_b=\hat\sigma/\sqrt{S_{xx}}</annotation></semantics></math>。双侧区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>±</mo><msub><mi>t</mi><mn>0.975</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>s</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">b\pm t_{0.975}(30)s_b</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>se &lt;- sqrt(RSS/30/Sxx)
+t0 &lt;- b/se
+F0 &lt;- ESS/(RSS/30)
+c(se=se,t=t0,F=F0,t2=t0^2)
+c(pF=pf(F0,1,30,lower.tail=FALSE),pt=2*pt(-abs(t0),30))
+b+c(-1,1)*qt(.975,30)*se</code></pre></details><pre tabindex="0" class="output"><code>       se         t         F        t2
+ 0.559101 -9.559044 91.375325 91.375325
+         pF          pt
+1.29396e-10 1.29396e-10
+[1] -6.48631 -4.20263</code></pre><p>由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>S</mi><mi>S</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ESS=b^2S_{xx}</annotation></semantics></math>，有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F=t^2</annotation></semantics></math>。两种检验的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 值均约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.29</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.29\times10^{-10}</annotation></semantics></math>。斜率区间约为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>6.486</mn><mo>,</mo><mi>−</mi><mn>4.203</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-6.486,-4.203]</annotation></semantics></math>。</p><p>（4）显著的线性分量可以与弯曲趋势同时存在，仍需考察残差图。</p>
+<a class="readpdf" href="ch05.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q05" class="problem">
+<h2><a href="#q05">第 5 题</a>假定与因果</h2>
+<div class="prompt"><p>简述一元线性回归模型的基本假定，并回答下列问题。</p>
+<p>（1）分别说明获得唯一的最小二乘估计值、保证最小二乘估计量的无偏性、获得最佳线性无偏估计量以及进行精确的小样本显著性检验所需要的条件。试将有关条件及其作用整理成表格。</p>
+<p>（2）如果随机误差项的方差随解释变量取值的变化而发生变化，可能对回归系数的标准误、显著性检验及区间估计产生哪些影响？</p>
+<p>（3）某研究人员根据例 5.1 的分析结果认为，汽车重量对应的回归系数显著为负，因此，任何一款汽车的重量每减轻 1 千磅，其燃油效率均可提高 5.34 英里/美制加仑。试评价这一结论，并说明还需要哪些资料或研究条件才能评价汽车减重措施的实际效果。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）以下各行在前一行的条件上补充假定。</p><pre tabindex="0" class="example"><code>目的             条件
+唯一解           解释变量有变异，设计矩阵列满秩
+无偏性           条件均值设定正确，误差的条件期望为零
+最佳线性无偏     误差条件等方差且互不相关
+精确小样本推断   给定解释变量时，误差联合正态</code></pre><p>（2）存在异方差时，通常的方差估计公式可能高估或低估标准误，显著性检验的实际水平和区间覆盖率随之改变。可考虑异方差稳健标准误，或依据方差结构加权。</p><p>（3）斜率描述不同车重车型间的条件均值差，不能保证给某辆车减重就会获得同等收益。评价减重措施须控制发动机、车型和行驶条件，可对同型车辆随机分配改装方案，在统一工况下重复测试。</p>
+<a class="readpdf" href="ch05.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q06" class="problem">
+<h2><a href="#q06">第 6 题</a>三种解释变量</h2>
+<div class="prompt"><p>除汽车重量外，发动机功率、排量及加速性能等因素也可能与汽车的燃油效率有关。利用 <code>mtcars</code> 数据集，分别以发动机功率（<code>hp</code>，单位为马力）、发动机排量（<code>disp</code>，单位为立方英寸）和行驶四分之一英里所需时间（<code>qsec</code>，单位为秒）为解释变量，以燃油效率（<code>mpg</code>）为响应变量，建立三个一元线性回归模型。</p>
+<p>（1）分别绘制散点图及样本回归直线，写出三个样本回归方程，并结合各变量的计量单位解释回归斜率的实际含义。</p>
+<p>（2）将三个模型的回归斜率、决定系数、残差标准误及显著性检验结果整理成表格，比较各模型的拟合效果。</p>
+<p>（3）能否直接根据三个模型回归斜率绝对值的大小，判断各解释变量与燃油效率之间线性相关程度的强弱？为什么？</p>
+<p>（4）分别绘制三个模型的残差图，结合拟合优度及残差分布特征，分析哪个模型更适合描述燃油效率的变化规律。如果需要进一步比较三个模型的预测能力，还应进行哪些分析？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）（2）分别拟合三个模型。表中第一列为截距，第二列为斜率，随后为决定系数、残差标准误和斜率检验的概率。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>vars &lt;- c(&quot;hp&quot;,&quot;disp&quot;,&quot;qsec&quot;)
+models &lt;- lapply(vars,function(v) lm(reformulate(v,&quot;mpg&quot;),mtcars))
+names(models) &lt;- vars
+t(sapply(models,function(g) {
+  s &lt;- summary(g)
+  c(a=unname(coef(g)[1]),b=unname(coef(g)[2]),R2=s$r.squared,
+    s=s$sigma,p=coef(s)[2,4])
+}))</code></pre></details><pre tabindex="0" class="output"><code>            a          b       R2       s           p
+hp   30.09886 -0.0682283 0.602437 3.86296 1.78784e-07
+disp 29.59985 -0.0412151 0.718343 3.25145 9.38033e-10
+qsec -5.11404  1.4121248 0.175296 5.56374 1.70820e-02</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,3))
+for(v in vars) {
+  plot(mtcars[[v]],y,xlab=v,ylab=&quot;mpg&quot;,pch=16)
+  abline(models[[v]])
+}</code></pre></details><figure><img src="figures/ch05-q6b2.png" alt="燃油效率分别对马力、排量和加速时间的回归" loading="lazy"><figcaption>燃油效率分别对马力、排量和加速时间的回归</figcaption></figure><p>三个方程依次为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>30.099</mn><mo>−</mo><mn>0.06823</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=30.099-0.06823x</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>29.600</mn><mo>−</mo><mn>0.04122</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=29.600-0.04122x</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>−</mi><mn>5.114</mn><mo>+</mo><mn>1.412</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat y=-5.114+1.412x</annotation></semantics></math>。马力或排量每增加一个单位，平均燃油效率分别降低约 0.068 或 0.041 英里每美制加仑。行驶四分之一英里所需时间每增加 1 秒，平均燃油效率增加约 1.412。</p><p>（3）（4）斜率随单位改变。三个模型使用同一响应变量和样本，故可比较决定系数与残差标准误。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,3))
+for(g in models) {
+  plot(fitted(g),resid(g),xlab=&quot;Fitted&quot;,ylab=&quot;Residual&quot;,pch=16)
+  abline(h=0,lty=2)
+  lines(lowess(fitted(g),resid(g)))
+}</code></pre></details><figure><img src="figures/ch05-q6b5.png" alt="三个一元回归模型的残差与拟合值" loading="lazy"><figcaption>三个一元回归模型的残差与拟合值</figcaption></figure><p>排量模型的决定系数最高，约为 0.718，残差标准误最小。但残差有弯曲趋势，可再考察变换或二次项。预测能力应在相同的验证样本或相同交叉验证划分下比较。</p>
+<a class="readpdf" href="ch05.pdf#page=4" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q07" class="problem">
+<h2><a href="#q07">第 7 题</a>诊断</h2>
+<div class="prompt"><p>根据第 3 题建立的汽车重量与燃油效率的一元线性回归模型，进行残差分析与模型诊断。</p>
+<p>（1）绘制残差与汽车重量的散点图、残差与拟合值的散点图以及残差的正态 Q-Q 图，结合图 5.7 中的典型残差分布形态，分析模型的线性假定、同方差性假定及正态性假定是否合理。</p>
+<p>（2）如果残差在零线附近呈现明显的 U 形分布、漏斗形分布或存在个别明显偏离其他观测的点，分别说明模型可能存在的问题，并提出相应的处理建议。</p>
+<p>（3）计算各观测点的标准化残差、杠杆值和库克距离，分别找出标准化残差绝对值最大、杠杆值最大和库克距离最大的车型，结合计算结果说明异常点、高杠杆点与强影响点之间的区别。</p>
+<p>（4）暂时剔除库克距离最大的车型，重新估计回归模型，比较剔除该观测值前后回归斜率及其 95% 置信区间的变化。能否仅根据库克距离的大小决定是否删除某一观测值？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）一元回归的拟合值是车重的线性函数，斜率为负，前两幅图的横向次序相反。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,3))
+for(a0 in list(x,fitted(f))) {
+  plot(a0,resid(f),xlab=if(identical(a0,x)) &quot;wt&quot; else &quot;Fitted&quot;,
+       ylab=&quot;Residual&quot;,pch=16)
+  abline(h=0,lty=2)
+  lines(lowess(a0,resid(f)))
+}
+qqnorm(rstandard(f),main=&quot;&quot;)
+qqline(rstandard(f))</code></pre></details><figure><img src="figures/ch05-q7b1.png" alt="车重、拟合值与残差的关系及正态 Q-Q 图" loading="lazy"><figcaption>车重、拟合值与残差的关系及正态 Q-Q 图</figcaption></figure><p>（2）两端有偏高趋势，可加入二次项考察。未见明显单向漏斗，若出现则应检查异方差。正态图上尾有偏离，宜复核个别车型。不能因一个点偏离就断言录入错误。</p><p>（3）标准化残差衡量纵向偏离，杠杆值反映解释变量的特殊程度，库克距离考察删除该点对整体拟合的影响。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>diagnosis &lt;- list(residual=abs(rstandard(f)),
+                  leverage=hatvalues(f),cook=cooks.distance(f))
+lapply(diagnosis,function(z) head(sort(z,decreasing=TRUE),3))</code></pre></details><pre tabindex="0" class="output"><code>$residual
+         Fiat 128    Toyota Corolla Chrysler Imperial
+          2.33490           2.21708           2.17353
+
+$leverage
+Lincoln Continental   Chrysler Imperial  Cadillac Fleetwood
+           0.195332            0.183794            0.170477
+
+$cook
+Chrysler Imperial    Toyota Corolla          Fiat 128
+         0.531906          0.259875          0.192986 </code></pre><p>（4）删除库克距离最大点，保持其余条件不变，再估计斜率和区间。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>i &lt;- which.max(cooks.distance(f))
+f1 &lt;- lm(mpg~wt,mtcars[-i,])
+sapply(list(all=f,reduced=f1),function(g)
+  c(coef(g)[2],confint(g)[2,]))</code></pre></details><pre tabindex="0" class="output"><code>            all  reduced
+wt     -5.34447 -5.86983
+2.5 %  -6.48631 -7.03286
+97.5 % -4.20263 -4.70680</code></pre><p>U 形提示非线性，漏斗形提示异方差。最大绝对标准化残差为 Fiat 128，最高杠杆为 Lincoln Continental，最大库克距离为 Chrysler Imperial。暂去最后一款后斜率－5.870，区间 [－7.033,－4.707]，负相关方向稳定。</p><p>应核查资料是否正确和车型是否属于研究总体，同时报告敏感性结果。</p>
+<a class="readpdf" href="ch05.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q08" class="problem">
+<h2><a href="#q08">第 8 题</a>估计与预测</h2>
+<div class="prompt"><p>利用例 5.1 中建立的一元线性回归模型，对汽车重量分别为 2.5 千磅和 4 千磅时的燃油效率进行估计与预测。</p>
+<p>（1）利用 <code>predict()</code> 函数分别计算相应的平均燃油效率估计值及其 95% 置信区间，以及新车型燃油效率的点预测值及其 95% 预测区间，并将计算结果整理成表格。</p>
+<p>（2）任选其中一个重量水平，根据式 5.29 和式 5.33 分别计算两类区间，并与 R 语言的计算结果进行核对。</p>
+<p>（3）为什么在相同的汽车重量水平下，平均燃油效率的点估计与新车型燃油效率的点预测相同，而个体响应的预测区间却更宽？随着样本量的增加，两类区间的宽度将如何变化？</p>
+<p>（4）某企业根据不同销售区域的广告费用与产品销售额建立了一元线性回归模型。如果企业希望估计广告费用为 10 万元时各销售区域的平均销售额，以及预测某一新销售区域在相同广告费用下的实际销售额，应分别采用哪一种区间？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）对同一组车重，分别指定 confidence 与 prediction。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>new &lt;- data.frame(wt=c(2.5,4))
+predict(f,new,interval=&quot;confidence&quot;)
+predict(f,new,interval=&quot;prediction&quot;)</code></pre></details><pre tabindex="0" class="output"><code>      fit     lwr     upr
+1 23.9239 22.5528 25.2951
+2 15.9072 14.4902 17.3243
+      fit      lwr     upr
+1 23.9239 17.55411 30.2938
+2 15.9072  9.52736 22.2871</code></pre><p>（2）取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">x_0=2.5</annotation></semantics></math>，记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mi>n</mi><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h_0=1/n+(x_0-\bar x)^2/S_{xx}</annotation></semantics></math>。均值估计标准误为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><msqrt><msub><mi>h</mi><mn>0</mn></msub></msqrt></mrow><annotation encoding="application/x-tex">s\sqrt{h_0}</annotation></semantics></math>，个体预测标准误为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><msqrt><mrow><mn>1</mn><mo>+</mo><msub><mi>h</mi><mn>0</mn></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">s\sqrt{1+h_0}</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>h0 &lt;- 1/32+(2.5-mean(x))^2/Sxx
+pred &lt;- a+2.5*b
+sapply(c(mean=h0,individual=1+h0),function(v)
+  pred+c(-1,1)*qt(.975,30)*sigma(f)*sqrt(v))</code></pre></details><pre tabindex="0" class="output"><code>        mean individual
+[1,] 22.5528    17.5541
+[2,] 25.2951    30.2938</code></pre><p>（3）点估计均为 23.924。新个体还有独立随机误差，故区间由约 [22.553，25.295] 扩大到 [17.554，30.294]。设计充分且预测点固定时，随样本量增加，均值区间趋窄，个体区间仍包含不可消除的个体波动。</p><p>（4）估计广告费用为 10 万元时各区域的平均销售额用均值置信区间。预测某一新区域的实际销售额用个体预测区间。</p>
+<a class="readpdf" href="ch05.pdf#page=8" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q09" class="problem">
+<h2><a href="#q09">第 9 题</a>留一验证</h2>
+<div class="prompt"><p>某汽车研究机构希望利用汽车重量对燃油效率进行初步评价，并考察所建立的模型对新车型的预测能力。利用 <code>mtcars</code> 数据集，结合本章所学方法完成下列分析，并撰写一份简要的回归分析报告。</p>
+<p>（1）明确研究目的、解释变量和响应变量，建立一元线性回归模型，解释回归系数的实际含义，并结合平方和分解、决定系数和显著性检验结果评价模型的拟合效果。</p>
+<p>（2）进行残差分析和影响点诊断，选择需要重点考察的观测值进行敏感性分析，评价回归结果的稳定性。</p>
+<p>（3）分别对共同均值模型和一元线性回归模型进行留一交叉验证，计算两种模型的均方根误差，分析引入汽车重量后模型预测精度的变化。</p>
+<p>（4）找出留一预测误差绝对值最大的三款车型，并与库克距离最大的三款车型进行比较。结合预测误差、残差及杠杆值的含义，讨论两种排序结果是否必然一致。</p>
+<p>（5）如果研究机构希望利用该模型预测 2026 年某款重量为 7 千磅的新车型的燃油效率，试从解释变量的取值范围、数据来源、车型特征及模型适用条件等方面评价这一做法的合理性，并说明还需要补充哪些数据或开展哪些研究。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）（2）32 款车中，车重每增加 1 千磅，平均燃油效率估计降低 5.34 英里每美制加仑。零重量不在样本范围内，截距不宜作实际解释。总平方和 1126.05 中回归部分占 75.28%，斜率显著。第 7 题暂去 Chrysler Imperial 后负斜率仍明显，但大小发生变化。</p><p>（3）每次留出一款车，以另外 31 款车拟合。线性模型留一误差可由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e_i/(1-h_{ii})</annotation></semantics></math> 直接计算。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>loo &lt;- function(g) resid(g)/(1-hatvalues(g))
+errors &lt;- cbind(base=loo(lm(mpg~1,mtcars)),weight=loo(f))
+sqrt(colMeans(errors^2))
+head(sort(abs(errors[,2]),decreasing=TRUE),3)
+head(sort(cooks.distance(f),decreasing=TRUE),3)
+range(x)</code></pre></details><pre tabindex="0" class="output"><code>   base  weight
+6.12339 3.20167
+         Fiat 128 Chrysler Imperial    Toyota Corolla
+          7.35928           7.32790           7.10103
+Chrysler Imperial    Toyota Corolla          Fiat 128
+         0.531906          0.259875          0.192986
+[1] 1.513 5.424</code></pre><p>（4）（5）留一误差既与残差有关，也受杠杆值影响。库克距离还对模型拟合的变化赋予权重，二者排序不必相同。</p><p>第 7 题中 Chrysler Imperial 的杠杆值约 0.184，库克距离约 0.532，均较高。Fiat 128 的标准化残差约 2.33，应回查车型资料和模型假设，不能仅凭排序删点。</p><p>共同均值与车重模型 RMSE 为 6.123、3.202。预测误差绝对值前三为 Fiat 128、Chrysler Imperial、Toyota Corolla。库克距离前三相同而次序不同，后者还受杠杆影响。7 千磅超过样本上限 5.424，且年代不同，宜补充当代重型车资料。</p><p>尤其要核对 2026 年新车型的动力类型和测试工况，取得同类车数据后另行验证。</p>
+<a class="readpdf" href="ch05.pdf#page=9" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q10" class="problem">
+<h2><a href="#q10">第 10 题</a>模型复核</h2>
+<div class="prompt"><p>利用人工智能工具辅助完成汽车重量与燃油效率的回归分析，比较不同任务要求下人工智能工具所给出的分析方法及结果。</p>
+<p>（1）在同一人工智能模型中分别建立两个独立的对话，提供相同的汽车数据及研究背景。第一次仅提出研究汽车重量与燃油效率之间的关系，以及预测给定重量下汽车燃油效率的要求，由人工智能工具自行选择分析方法。</p>
+<p>（2）第二次在相同研究问题的基础上，结合本章所学知识，进一步提出模型建立、参数估计、显著性检验、残差诊断、强影响点识别、平均响应的置信区间及个体响应的预测区间等方面的具体要求。</p>
+<p>（3）利用 R 语言独立完成相应的统计分析，核对两次输出中的回归方程、回归系数、拟合优度、显著性检验、模型诊断及区间估计结果，检查其计算过程和统计解释是否合理。</p>
+<p>（4）比较两次分析在方法选择、结果准确性、模型假定及结论适用范围等方面的异同，说明统计学知识在提出分析要求和评价人工智能生成结果时所起的作用。</p>
+<p>实践过程中应记录所使用的平台、模型名称、操作日期、提示内容及完整输出，并提交相应的分析对照报告。第一次对话中不提供本章标题、分析步骤及参考答案。比较时应以实际计算结果和统计学原理为依据，不预先设定两次分析结果的优劣。</p>
+<p><a href="../downloads/ch05.zip">配套实践材料（本章实验包）</a>提供本题所需的数据、研究背景、操作指南及记录模板。纸质版读者也可以利用 <code>data(mtcars)</code> 获取相应数据。暂不具备使用人工智能工具条件的读者，可以独立完成回归分析报告，并说明评价相关分析结果时应重点核查的内容。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>第一次只提供相同数据及“考察车重与燃油效率的关系，预测 2.5 千磅新车的燃油效率”。第二次另外要求估计斜率、检验显著性、检查残差和影响点，并分别报告两类区间。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(coef(f),R2=summary(f)$r.squared,p=coef(summary(f))[2,4])
+confint(f,&quot;wt&quot;)
+predict(f,new[1,,drop=FALSE],interval=&quot;prediction&quot;)</code></pre></details><pre tabindex="0" class="output"><code> (Intercept)           wt           R2            p
+ 3.72851e+01 -5.34447e+00  7.52833e-01  1.29396e-10
+      2.5 %   97.5 %
+wt -6.48631 -4.20263
+      fit     lwr     upr
+1 23.9239 17.5541 30.2938</code></pre><p>固定数据和单位，先比较两个独立回答是否给出相同方程，再复算斜率区间、影响点和留一误差。检查是否混淆平均响应和个体预测，记录对外推风险及因果措辞的修正。</p><p>若把斜率区间当作车重为 2.5 千磅时的预测区间，应改用第 8 题的个体区间。以实际输出为据，附平台、日期、完整输入及修改说明。</p>
+<a class="readpdf" href="ch05.pdf#page=10" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section></div></div>
+<div class="next"><a href="ch04.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch06.html">下一章习题 →</a></div></main>
+<footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>

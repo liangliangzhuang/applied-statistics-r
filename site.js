@@ -28,13 +28,13 @@ function hero(){
     '<div class="art" aria-hidden="true">'+wave(false)+'<div class="book"><div class="paper"><b>应用统计分析与</b><strong><em>R</em> 语言实战</strong><small>汪建均　 庄亮亮　 编著</small>'+wave(true)+'<i>配 套 学 习 资 源</i></div></div></div></div></div>';
 }
 function directory(){
-  return '<section class="wrap block" id="chapters"><div class="title"><h2>按章学习</h2><span>13 章　/　65 节</span></div><div class="grid">'+
+  return '<section class="wrap block" id="chapters"><div class="title"><h1>按章学习</h1><span>13 章　/　65 节</span></div><div class="grid">'+
     course.map((c,i)=>'<a class="chapter" href="#'+c.id+'"><div class="num">'+pad(i+1)+'</div><div><h3>'+c.title+'</h3><p>'+c.question+'</p></div><span>→</span></a>').join('')+
     '<a class="chapter extra" href="#appa"><div class="num">A</div><div><h3>第一次使用 R</h3><p>从安装 RStudio 到绘制第一张统计图。</p></div><span>→</span></a>'+
     '<a class="chapter extra" href="#appb"><div class="num">B</div><div><h3>术语与常用 R 函数</h3><p>按中英文术语、函数名或用途检索。</p></div><span>→</span></a></div></section>';
 }
 function cases(){
-  return '<section class="wrap block" id="cases"><div class="title"><h2>综合案例</h2><a href="#ch13">第 13 章 →</a></div><div class="pair">'+
+  return '<section class="wrap block" id="cases"><div class="title"><h1>综合案例</h1><a href="#ch13">第 13 章 →</a></div><div class="pair">'+
     '<article><div class="eyebrow">13.2　世界发展指标 · 2000–2023</div><h3>宏观经济监测</h3><p>切换经济体和观察期，比较经济增长与通货膨胀。选取两项指标，写一页监测简报。</p><p class="result">中国的年通货膨胀率从 2022 年的 1.97% 降至 2023 年的 0.23%。通胀放缓时，价格水平怎样变化？</p><div class="actions"><a href="monitor/index.html" class="fill">打开交互图 ↗</a>'+zip('macro-shiny','本地 Shiny 项目','link')+'</div></article>'+
     '<article><div class="eyebrow">13.3　warpbreaks · 54 条历史记录</div><h3>纺织工艺与断纱次数</h3><p>现行工艺是 A–M。选择候选工艺，判断证据是否支持平均断纱次数减少超过 5 次。</p>'+
     '<div class="switch"><button data-wool="0">A–H</button><button data-wool="1">B–H</button></div><p id="wool" aria-live="polite"></p><a href="#ch13-s03">设计配对确认试验 →</a></article></div></section>';
@@ -43,8 +43,19 @@ function wool(n){
   document.querySelectorAll('[data-wool]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.wool===n));
   $('#wool').textContent='估计减少 '+(n?'5.22 次，Tukey 95% 同时置信区间为 −10.08 至 20.53 次。':'−0.56 次，Tukey 95% 同时置信区间为 −15.86 至 14.75 次。')+'区间下限未超过 5 次，仍需独立确认。';
 }
+const counts = [10, 13, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11];
+function resources(slides){
+ const heading=slides?'教学课件':'课后习题与参考答案';
+ const intro=slides?'PPT 课件将按章陆续发布。现在可以先进入对应章节，查看上机代码与实验资料。':'共 135 道题。选择章节后，先独立作答，再展开参考答案。开放题提供一种分析思路。';
+ return '<section class="wrap inner resources"><div class="kicker">教材配套资源</div><h1>'+heading+'</h1><p>'+intro+'</p><div class="shelf">'+course.map((c,i)=>{
+  const href=slides?'#'+c.id:'exercises/'+c.id+'.html';
+  const label=slides?'课件待发布':counts[i]+' 道题';
+  const action=slides?'<a href="'+href+'">按章学习 →</a>':'<a href="exercises/'+c.id+'.pdf" download>答案 PDF ↓</a>';
+  return '<div class="shelf-row" id="row-'+c.id+'"><span class="num">'+pad(i+1)+'</span><a class="book-name" href="'+href+'">'+c.title+'</a><small>'+label+'</small>'+action+'</div>';
+ }).join('')+'</div></section>';
+}
 function updates(){
-  return '<section class="wrap block" id="updates"><div class="title"><h2>版本与勘误</h2><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues">查看反馈 ↗</a></div><p>2026 年 12 月 24 日　·　资源 v1.0　上线分节代码、上机实验和两项综合案例。数据随实验包保存，宏观指标采用 WDI 2026 年 12 月 16 日快照。</p><p>反馈勘误时请注明章节、页码或脚本行号，以及所用的 R 版本。</p></section>';
+  return '<section class="wrap block" id="updates"><div class="title"><h1>版本与勘误</h1><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues">查看反馈 ↗</a></div><p>2026 年 12 月 24 日　·　资源 v1.1　新增 <a href="#exercises">135 道课后习题与分章参考答案</a>，课件单独列在教学课件页。</p><p>2026 年 12 月 24 日　·　资源 v1.0　上线分节代码、上机实验和两项综合案例。数据随实验包保存，宏观指标采用 WDI 2026 年 12 月 16 日快照。</p><p>反馈勘误时请注明章节、页码或脚本行号，以及所用的 R 版本。</p></section>';
 }
 function code(text,label,open=false){
  return '<details '+(open?'open':'')+'><summary>'+label+'</summary><button class="copy">复制代码</button><pre tabindex="0"><code>'+esc(text)+'</code></pre></details>';
@@ -66,7 +77,7 @@ function chapter(n,j){
  const [start,end,text]=c.snippets[active-1];
  const task=c.sec===active?'<div class="task"><div class="eyebrow">动手练习　/　practice.R</div><h3>'+c.name+'</h3><p>'+esc(c.task)+'</p>'+code(c.starter,'查看练习起始代码')+'</div>':'';
  const extra=n===5&&active===4?intervals():n===13&&active===2?'<p><a href="monitor/index.html">打开宏观经济监测交互图 ↗</a>　<a href="downloads/macro-shiny.zip" download>下载 Shiny 项目 ↓</a></p>':n===13&&active===3?'<p><a href="#cases">比较 A–H 与 B–H 两种工艺 →</a>　实验包中的 confirmation/pairs.csv 是空白记录表。</p>':'';
- return '<div class="wrap inner"><a class="back" href="#chapters">← 全部章节</a><div class="title"><div><div class="kicker">第 '+n+' 章</div><h1>'+c.title+'</h1></div>'+zip(c.id,'本章实验包')+'</div><p class="lead">'+c.question+'</p>'+
+ return '<div class="wrap inner"><a class="back" href="#chapters">← 全部章节</a><div class="title"><div><div class="kicker">第 '+n+' 章</div><h1>'+c.title+'</h1></div>'+zip(c.id,'本章实验包')+'</div><p class="lead">'+c.question+'</p><div class="related"><a href="exercises/'+c.id+'.html">本章习题与答案（'+counts[n-1]+' 题） →</a><a href="#slides-'+c.id+'">教学课件 <small>待发布</small></a></div>'+
  '<div class="lesson"><aside><h3>本章内容</h3>'+links+'</aside><section><h2>'+n+'.'+active+'　'+c.sections[active-1]+'</h2>'+extra+task+
  '<h3>上机准备</h3><p>完整解压后，用 RStudio 打开本章的 <code>course.Rproj</code>。在新会话中先运行 <code>start.R</code> 的准备段，再按节顺序执行。</p>'+
  '<p><b>本章资料　</b>'+esc(c.data)+'</p><p><b>所需扩展包　</b>'+(c.packages.join('、')||'主脚本只需 R 自带程序包')+'</p>'+
@@ -110,13 +121,18 @@ function route(){
   if(a[1])target='#step'+a[1];
  }else if(key==='appb'||key==='glossary'){
   main.innerHTML=glossary();search();$('#query').oninput=search;$('#kind').onchange=search;heading='术语与常用 R 函数';nav='appb';
- }else{
-  if(!$('#chapters')){main.innerHTML=hero()+directory()+cases()+updates();wool(1)}
-  if(['chapters','cases','updates'].includes(key))target='#'+key;else nav='home';
- }
+ }else if(key==='chapters'){main.innerHTML=directory();heading='按章学习'}
+ else if(key==='cases'){main.innerHTML=cases();wool(1);heading='综合案例'}
+ else if(key==='updates'){main.innerHTML=updates();heading='版本与勘误'}
+ else if(key==='exercises'){main.innerHTML=resources(false);heading='课后习题与参考答案'}
+ else if(key==='slides'||/^slides-ch(0[1-9]|1[0-3])$/.test(key)){
+  main.innerHTML=resources(true);heading='教学课件';nav='slides';
+  if(key!=='slides'){target='#row-'+key.slice(7);$(target).classList.add('chosen')}
+ }else{main.innerHTML=hero();nav='home'}
+ document.body.classList.toggle('homepage',nav==='home');
  document.title=(heading?heading+' · ':'')+'应用统计分析与 R 语言实战 · 教材配套资源';
  document.querySelectorAll('nav a').forEach(link=>{if(link.hash==='#'+nav)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
- if(target)$(target).scrollIntoView();else window.scrollTo(0,0);
+ if(target)$(target).scrollIntoView({block:nav==='slides'?'center':'start'});else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 route();

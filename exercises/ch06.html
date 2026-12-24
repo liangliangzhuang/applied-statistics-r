@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06134B">
+<title>第 6 章　多元线性回归 · 习题与答案</title>
+<meta name="description" content="汪建均、庄亮亮编著《应用统计分析与 R 语言实战》配套学习网站。分节查看 R 代码，下载 13 章上机实验与数据，查阅 135 道习题与参考答案，探索综合案例，检索统计术语与常用 R 函数。">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../site.css?v=11">
+<script defer src="practice.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html#home"><img src="../mark.svg" alt="" width="34" height="34">应用统计分析与 R 语言实战</a>
+<nav aria-label="主导航"><a href="../index.html#home">首页</a><a href="../index.html#chapters">按章学习</a><a aria-current="page" href="../index.html#exercises">习题与答案</a><a href="../index.html#slides">教学课件</a><a href="../index.html#cases">综合案例</a><a href="../index.html#appb">术语与函数</a></nav>
+<a class="git" href="https://github.com/liangliangzhuang/applied-statistics-r" aria-label="项目 GitHub 仓库" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.25.81-.57v-2.2c-3.3.72-4-1.39-4-1.39-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.09-.72.09-.72 1.19.09 1.82 1.23 1.82 1.23 1.06 1.82 2.78 1.3 3.46.99.11-.77.41-1.29.75-1.59-2.64-.3-5.41-1.32-5.41-5.85 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.4 11.4 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.54-2.78 5.54-5.43 5.84.43.37.8 1.09.8 2.2v3.24c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+</div></header>
+
+<main class="wrap inner workbook">
+<a class="back" href="../index.html#exercises">← 全部习题与答案</a>
+<div class="title"><div><div class="kicker">第 6 章　/　课后习题</div><h1>多元线性回归</h1></div><a class="fill" href="ch06.pdf" download>下载本章参考答案 ↓</a></div>
+<div class="related"><span>共 10 题</span><a href="../index.html#ch06">回到本章学习 →</a><a href="../downloads/ch06.zip" download>本章实验包 ↓</a></div>
+<div class="lesson"><aside><div><h3>题目导航</h3><a href="#q01"><b>01</b><span>偏回归系数</span></a><a href="#q02"><b>02</b><span>矩阵推导</span></a><a href="#q03"><b>03</b><span>完整模型</span></a><a href="#q04"><b>04</b><span>显著性</span></a><a href="#q05"><b>05</b><span>影响点</span></a><a href="#q06"><b>06</b><span>变换与选择</span></a><a href="#q07"><b>07</b><span>岭回归</span></a><a href="#q08"><b>08</b><span>成分法</span></a><a href="#q09"><b>09</b><span>配合比验证</span></a><a href="#q10"><b>10</b><span>辅助建模</span></a></div></aside>
+<div class="items"><div class="notice"><p>以下第 1～8 题涉及的数据采用本章所使用的波士顿住房价格数据，第 9、10 题采用混凝土抗压强度数据。除特别说明外，假设检验的显著性水平取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha=0.05</annotation></semantics></math>，置信水平取 95%。需要利用 R 语言完成的习题，应给出相应的程序代码、主要计算结果及必要的统计图表，并结合实际问题对结果进行解释。</p><p>请先独立作答，再展开参考答案。开放题的解法仅供参考。复算时在本章工程内按题号依次运行代码。先执行 <code>source("start.R", encoding="UTF-8")</code>。</p></div>
+<section id="q01" class="problem">
+<h2><a href="#q01">第 1 题</a>偏回归系数</h2>
+<div class="prompt"><p>什么是多元线性回归？多元线性回归模型中偏回归系数的含义与一元线性回归模型中回归系数的含义有何区别？以自住房屋价值中位数（<code>medv</code>）为响应变量，分别建立以下两个回归模型。</p>
+<p>（1）以每栋住宅平均房间数（<code>rm</code>）为解释变量的一元线性回归模型。</p>
+<p>（2）以每栋住宅平均房间数（<code>rm</code>）、1940 年以前建成的自住房屋比例（<code>age</code>）和非零售商业用地比例（<code>indus</code>）为解释变量的多元线性回归模型。</p>
+<p>比较上述两个模型中房间数的回归系数，解释其数值产生差异的原因。能否根据多元线性回归模型的估计结果，断定增加住宅的房间数会使住房价值发生相应的变化？为什么？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>多元线性回归用多个解释变量的线性组合描述响应变量的条件均值。以同一批地区为观测单位，先不控制其他变量，再固定房龄结构和非零售商业用地比例。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>one &lt;- lm(medv~rm,boston_base)
+three &lt;- lm(medv~rm+age+indus,boston_base)
+coef(one)
+coef(three)</code></pre></details><pre tabindex="0" class="output"><code>(Intercept)          rm
+  -34.67062     9.10211
+(Intercept)          rm         age       indus
+-21.4727875   7.8455880  -0.0404981  -0.2266279 </code></pre><p>一元方程为－34.671＋9.102rm。加入 age 与 indus 后为－21.473＋7.846rm－0.04050age－0.22663indus。后一个房间数系数控制了房龄结构与工业用地比例。解释变量间相关产生差异，不能据此断定增建房间的因果收益。</p>
+<a class="readpdf" href="ch06.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q02" class="problem">
+<h2><a href="#q02">第 2 题</a>矩阵推导</h2>
+<div class="prompt"><p>设多元线性回归模型的矩阵形式为 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐘</mi><mo>=</mo><mi>𝐗</mi><mi>𝛃</mi><mo>+</mo><mi>𝛆</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}
++\boldsymbol{\varepsilon},
+</annotation></semantics></math> 其中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐗</mi><annotation encoding="application/x-tex">\boldsymbol{X}</annotation></semantics></math> 为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n\times (p+1)</annotation></semantics></math> 阶设计矩阵，且 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>rank</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐗</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\operatorname{rank}(\boldsymbol{X})=p+1</annotation></semantics></math>。</p>
+<p>（1）根据最小二乘原理，写出残差平方和的矩阵表达式，推导正规方程及回归参数的最小二乘估计量。</p>
+<p>（2）在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝛆</mi><mo>∣</mo><mi>𝐗</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">E(\boldsymbol{\varepsilon}\mid\boldsymbol{X})=\boldsymbol{0}</annotation></semantics></math> 的条件下，证明最小二乘估计量的无偏性。</p>
+<p>（3）进一步假设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝛆</mi><mo>∣</mo><mi>𝐗</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>𝐈</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\boldsymbol{\varepsilon}\mid\boldsymbol{X})=\sigma^2\boldsymbol{I}_n</annotation></semantics></math>，推导最小二乘估计量的协方差矩阵，并说明最小二乘估计量具有的统计性质。</p>
+<p>（4）随机误差项的正态性假定在回归分析中有何作用？当解释变量之间存在高度相关关系，但不存在完全线性相关关系时，最小二乘估计量的性质会受到哪些影响？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 含常数列。展开残差平方和得</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>Y</mi><mi>𝖳</mi></msup><mi>Y</mi><mo>−</mo><mn>2</mn><msup><mi>b</mi><mi>𝖳</mi></msup><msup><mi>X</mi><mi>𝖳</mi></msup><mi>Y</mi><mo>+</mo><msup><mi>b</mi><mi>𝖳</mi></msup><msup><mi>X</mi><mi>𝖳</mi></msup><mi>X</mi><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Q(b)=Y^\mathsf TY-2b^\mathsf TX^\mathsf TY+b^\mathsf TX^\mathsf TXb.</annotation></semantics></math></p><p>令梯度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><msup><mi>X</mi><mi>𝖳</mi></msup><mi>Y</mi><mo>+</mo><mn>2</mn><msup><mi>X</mi><mi>𝖳</mi></msup><mi>X</mi><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-2X^\mathsf TY+2X^\mathsf TXb=0</annotation></semantics></math>。因 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 列满秩，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>𝖳</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^\mathsf TX</annotation></semantics></math> 正定，唯一极小点为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mi>𝖳</mi></msup><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>𝖳</mi></msup><mi>Y</mi></mrow><annotation encoding="application/x-tex">\hat\beta=(X^\mathsf TX)^{-1}X^\mathsf TY</annotation></semantics></math>。</p><p>（2）记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mi>𝖳</mi></msup><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>𝖳</mi></msup></mrow><annotation encoding="application/x-tex">A=(X^\mathsf TX)^{-1}X^\mathsf T</annotation></semantics></math>。由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>X</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">AX=I</annotation></semantics></math>，得 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>β</mi><mo>+</mo><mi>A</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">\hat\beta=\beta+A\varepsilon</annotation></semantics></math>。给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> 取期望，第二项为零，故条件无偏。</p><p>（3）由线性变换的协方差公式，</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>∣</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mi>𝖳</mi></msup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mi>𝖳</mi></msup><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{Var}(\hat\beta\mid X)=A(\sigma^2I)A^\mathsf T=\sigma^2(X^\mathsf TX)^{-1}.</annotation></semantics></math></p><p>（4）正态性用于导出有限样本下的精确检验分布。高度相关而不完全相关时，解仍唯一，条件无偏性不变。但较小的特征值取倒数后很大，相应方向估计变得不稳定。</p>
+<a class="readpdf" href="ch06.pdf#page=1" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q03" class="problem">
+<h2><a href="#q03">第 3 题</a>完整模型</h2>
+<div class="prompt"><p>以自住房屋价值中位数（<code>medv</code>）为响应变量，以本章选取的其余 12 个变量为解释变量，建立多元线性回归模型。</p>
+<p>（1）利用 R 中的 <code>lm()</code> 函数拟合回归模型，写出样本回归方程，并解释其中房间数（<code>rm</code>）和财产税率（<code>tax</code>）的偏回归系数。</p>
+<p>（2）构建设计矩阵和响应变量向量，利用矩阵运算计算回归参数的最小二乘估计值，并与 <code>lm()</code> 函数的计算结果进行比较。</p>
+<p>（3）根据观测值和拟合值计算总离差平方和、回归平方和与残差平方和，验证三者之间的关系，并计算决定系数和调整决定系数。</p>
+<p>（4）将变量 <code>rm</code> 的取值扩大为原来的 10 倍，其余变量保持不变，重新拟合回归模型。比较变换前后的回归系数、拟合值和决定系数，并解释产生上述结果的原因。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）（2）用第一列为 1 的设计矩阵拟合。下表第一列为样本方程的系数，第二列由正规方程直接求得。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>f &lt;- lm(medv~.,boston_base)
+X &lt;- model.matrix(f)
+y &lt;- boston_base$medv
+b &lt;- solve(crossprod(X),crossprod(X,y))
+cbind(lm=coef(f),matrix=b[,1])</code></pre></details><pre tabindex="0" class="output"><code>                      lm       matrix
+(Intercept)  41.61727018  41.61727018
+crim         -0.12138862  -0.12138862
+zn            0.04696346   0.04696346
+indus         0.01346769   0.01346769
+chas          2.83999338   2.83999338
+nox         -18.75802201 -18.75802201
+rm            3.65811904   3.65811904
+age           0.00361071   0.00361071
+dis          -1.49075365  -1.49075365
+rad           0.28940452   0.28940452
+tax          -0.01268198  -0.01268198
+ptratio      -0.93753290  -0.93753290
+lstat        -0.55201910  -0.55201910</code></pre><p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_{12}</annotation></semantics></math> 依次表示表中从 crim 到 lstat 的 12 个解释变量。将估计值代入模型，得回归方程</p><p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mn>41.6173</mn><mo>−</mo><mn>0.12139</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>0.04696</mn><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mn>0.01347</mn><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><mn>2.8400</mn><msub><mi>x</mi><mn>4</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>−</mi><mn>18.7580</mn><msub><mi>x</mi><mn>5</mn></msub><mo>+</mo><mn>3.6581</mn><msub><mi>x</mi><mn>6</mn></msub><mo>+</mo><mn>0.00361</mn><msub><mi>x</mi><mn>7</mn></msub><mo>−</mo><mn>1.49075</mn><msub><mi>x</mi><mn>8</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><mn>0.28940</mn><msub><mi>x</mi><mn>9</mn></msub><mo>−</mo><mn>0.01268</mn><msub><mi>x</mi><mn>10</mn></msub><mo>−</mo><mn>0.93753</mn><msub><mi>x</mi><mn>11</mn></msub><mo>−</mo><mn>0.55202</mn><msub><mi>x</mi><mn>12</mn></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\hat y={}&amp;41.6173-0.12139x_1+0.04696x_2+0.01347x_3+2.8400x_4\\&amp;-18.7580x_5+3.6581x_6+0.00361x_7-1.49075x_8\\&amp;+0.28940x_9-0.01268x_{10}-0.93753x_{11}-0.55202x_{12}.\end{aligned}</annotation></semantics></math></p><p>其他变量不变时，平均房间数增加 1，预测的住房价值中位数增加约 3.658 千美元。财产税率变量增加一个计量单位，预测值减少约 0.0127 千美元。</p><p>（3）令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>506</mn><mo>,</mo><mi>p</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">n=506,p=12</annotation></semantics></math>。调整决定系数对残差和总离差按各自自由度作调整。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>n &lt;- nrow(X)
+TSS &lt;- sum((y-mean(y))^2)
+ESS &lt;- sum((fitted(f)-mean(y))^2)
+RSS &lt;- sum(resid(f)^2)
+c(TSS,ESS,RSS,ESS+RSS,1-RSS/TSS,1-(RSS/493)/(TSS/505))</code></pre></details><pre tabindex="0" class="output"><code>[1] 4.27163e+04 3.13669e+04 1.13494e+04 4.27163e+04 7.34307e-01
+[6] 7.27840e-01</code></pre><p>（4）将房间数乘以 10，设计矩阵的列空间不变，故该项系数除以 10，其他系数及拟合结果不变。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>f10 &lt;- lm(medv~.,transform(boston_base,rm=10*rm))
+c(coef(f10)[&quot;rm&quot;],max(abs(fitted(f10)-fitted(f))),
+  summary(f10)$r.squared,max(abs(coef(f10)[-7]-coef(f)[-7])))</code></pre></details><pre tabindex="0" class="output"><code>         rm
+3.65812e-01 3.97904e-13 7.34307e-01 2.13163e-14 </code></pre>
+<a class="readpdf" href="ch06.pdf#page=2" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q04" class="problem">
+<h2><a href="#q04">第 4 题</a>显著性</h2>
+<div class="prompt"><p>根据第 3 题建立的多元线性回归模型，完成下列各题。</p>
+<p>（1）写出回归方程整体显著性检验的原假设和备择假设，编制方差分析表，并利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 检验判断回归方程是否显著。</p>
+<p>（2）分别对各偏回归系数进行 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 检验，指出哪些解释变量的偏回归系数在给定的显著性水平下显著，并计算相应的置信区间。</p>
+<p>（3）从原模型中删除变量 <code>rm</code>，建立简化模型，利用部分 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 检验判断删除该变量是否会显著降低模型的拟合效果。比较这一检验与原模型中 <code>rm</code> 的回归系数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> 检验的结果，验证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F=t^2</annotation></semantics></math>。</p>
+<p>（4）若回归方程的整体显著性检验通过，而部分偏回归系数的显著性检验未通过，二者是否矛盾？能否据此直接删除所有未通过显著性检验的解释变量？说明理由。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）原假设为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mi>⋯</mi><mo>=</mo><msub><mi>β</mi><mn>12</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:\beta_1=\cdots=\beta_{12}=0</annotation></semantics></math>，备择假设为至少有一个不为零。将仅含截距的模型与完整模型比较。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>anova(lm(medv~1,boston_base),f)
+c(MSR=ESS/12,MSE=RSS/493,F=(ESS/12)/(RSS/493))</code></pre></details><pre tabindex="0" class="output"><code>Analysis of Variance Table
+
+Model 1: medv ~ 1
+Model 2: medv ~ crim + zn + indus + chas + nox + rm + age + dis + rad +
+    tax + ptratio + lstat
+  Res.Df   RSS Df Sum of Sq     F Pr(&gt;F)
+1    505 42716
+2    493 11349 12     31367 113.5 &lt;2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+      MSR       MSE         F
+2613.9064   23.0211  113.5438 </code></pre><p>（2）各项系数估计除以相应标准误，按自由度 493 作双侧检验。区间的半宽为该标准误乘 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0.975</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>493</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t_{0.975}(493)</annotation></semantics></math>。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>signif(cbind(coef(summary(f))[-1,3:4],confint(f)[-1,]),5)</code></pre></details><pre tabindex="0" class="output"><code>          t value   Pr(&gt;|t|)      2.5 %      97.5 %
+crim     -3.67840 2.6053e-04  -0.186230  -0.0565500
+zn        3.38380 7.7200e-04   0.019694   0.0742330
+indus     0.21672 8.2852e-01  -0.108630   0.1355700
+chas      3.26430 1.1735e-03   1.130600   4.5494000
+nox      -4.87050 1.5021e-06 -26.325000 -11.1910000
+rm        8.70470 4.8080e-17   2.832400   4.4838000
+age       0.27088 7.8659e-01  -0.022579   0.0298000
+dis      -7.39380 6.1709e-13  -1.886900  -1.0946000
+rad       4.32540 1.8436e-05   0.157940   0.4208600
+tax      -3.33650 9.1245e-04  -0.020150  -0.0052139
+ptratio  -7.09140 4.6302e-12  -1.197300  -0.6777800
+lstat   -10.89700 6.3921e-25  -0.651550  -0.4524900</code></pre><p>（3）部分检验用删项前后残差平方和的增量除以完整模型的误差均方。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>small &lt;- update(f,.~.-rm)
+anova(small,f)
+coef(summary(f))[&quot;rm&quot;,3]^2</code></pre></details><pre tabindex="0" class="output"><code>Analysis of Variance Table
+
+Model 1: medv ~ crim + zn + indus + chas + nox + age + dis + rad + tax +
+    ptratio + lstat
+Model 2: medv ~ crim + zn + indus + chas + nox + rm + age + dis + rad +
+    tax + ptratio + lstat
+  Res.Df   RSS Df Sum of Sq     F Pr(&gt;F)
+1    494 13094
+2    493 11349  1      1744 75.77 &lt;2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[1] 75.772</code></pre><p>（4）除 indus 和 age 外，其余 10 个偏回归系数均显著。整体检验显著只说明至少一项有贡献。删除 rm 使残差平方和显著增加，部分 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> 约为 75.77。变量间相关，逐项检验不显著的变量联合起来仍可能有解释作用，应结合研究目的再作联合检验。</p>
+<a class="readpdf" href="ch06.pdf#page=3" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q05" class="problem">
+<h2><a href="#q05">第 5 题</a>影响点</h2>
+<div class="prompt"><p>对第 3 题建立的多元线性回归模型进行残差分析与模型诊断。</p>
+<p>（1）绘制残差与拟合值的散点图、标准化残差的正态 Q-Q 图以及尺度—位置图，分别说明各图的作用，并根据图形判断模型是否存在非线性关系、异方差或残差偏离正态分布等问题。</p>
+<p>（2）计算各观测的标准化残差、杠杆值和库克距离，识别可能存在的异常点、高杠杆点和强影响点，并说明三者之间的区别。</p>
+<p>（3）选取库克距离最大的观测，结合其原始数据分析该观测对回归模型产生较大影响的可能原因。暂时剔除该观测后重新拟合模型，比较剔除前后的主要回归系数和拟合优度指标。</p>
+<p>（4）能否仅根据标准化残差或库克距离的大小决定是否删除某一观测？在实际分析中，还应考虑哪些因素？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）残差对拟合值图用于检查条件均值，正态图检查尾部，尺度位置图检查波动是否随拟合值而改变。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,3))
+plot(f,which=c(1,2,3),id.n=0,ask=FALSE)</code></pre></details><figure><img src="figures/ch06-q5b1.png" alt="完整模型的三种诊断图" loading="lazy"><figcaption>完整模型的三种诊断图</figcaption></figure><p>平滑线有弯曲，残差散布不均，正态图尾部偏离直线，应注意非线性、异方差和个别大残差。</p><p>（2）（3）按纵向异常、解释变量组合特殊和删除后的整体影响分别排序。用绝对标准化残差、杠杆值和库克距离筛查。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>Z &lt;- cbind(r=abs(rstandard(f)),h=hatvalues(f),D=cooks.distance(f))
+apply(Z,2,function(v) head(order(-v),3))
+i &lt;- which.max(Z[,3])
+boston_base[i,]
+Z[i,]
+g &lt;- lm(medv~.,boston_base[-i,])
+sapply(list(all=f,without=g),function(a)
+  c(coef(a)[c(&quot;rm&quot;,&quot;tax&quot;,&quot;lstat&quot;)],R2=summary(a)$r.squared))</code></pre></details><pre tabindex="0" class="output"><code>       r   h   D
+[1,] 369 381 369
+[2,] 372 419 373
+[3,] 373 406 366
+       crim zn indus chas   nox   rm age    dis rad tax ptratio
+369 4.89822  0  18.1    0 0.631 4.97 100 1.3325  24 666    20.2
+    lstat medv
+369  3.26   50
+        r         h         D
+5.6625257 0.0663204 0.1751969
+            all    without
+rm     3.658119  4.1284434
+tax   -0.012682 -0.0125196
+lstat -0.552019 -0.4904917
+R2     0.734307  0.7471121</code></pre><p>（4）第 369 行平均房间数仅 4.97，响应却达到 50，残差较大。删去后房间数系数由 3.658 增至 4.128。第 381 行杠杆值最大，与前一观测不同。须检查价格上限、原始记录及模型设定，不能为提高决定系数而任意删点。</p>
+<a class="readpdf" href="ch06.pdf#page=5" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q06" class="problem">
+<h2><a href="#q06">第 6 题</a>变换与选择</h2>
+<div class="prompt"><p>在第 3 题和第 5 题分析结果的基础上，进一步考察变量变换与变量选择对回归模型的影响。</p>
+<p>（1）利用 Box-Cox 变换确定响应变量 <code>medv</code> 的适当变换形式，绘制轮廓对数似然曲线，给出变换参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 的估计值及其置信区间。</p>
+<p>（2）利用变换后的响应变量重新建立回归模型，比较变换前后的残差诊断图，分析变量变换是否改善了模型。变换后的回归系数应如何解释？能否直接根据变换前后的残差平方和判断模型的优劣？</p>
+<p>（3）以未经变换的 <code>medv</code> 为响应变量，以本章选取的 12 个解释变量为候选变量，以 AIC 为变量选择准则，分别采用前进法、后退法和双向逐步回归法进行变量选择。</p>
+<p>（4）比较上述 3 种方法最终保留的解释变量、调整决定系数及 AIC。若 3 种方法得到相同的回归模型，能否说明该模型是所有候选模型中的最优模型？为什么？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）在正响应上最大化 Box-Cox 轮廓对数似然。取不低于最大值减去 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>χ</mi><mn>0.95</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\chi^2_{0.95}(1)/2</annotation></semantics></math> 的网格点构造近似区间。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>bc &lt;- MASS::boxcox(f,lambda=seq(-2,2,.01),plotit=FALSE)
+cutoff &lt;- max(bc$y)-qchisq(.95,1)/2
+c(bc$x[which.max(bc$y)],range(bc$x[bc$y&gt;=cutoff]))</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.11 0.00 0.22</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>plot(bc$x,bc$y,type=&quot;l&quot;,xlab=&quot;Lambda&quot;,ylab=&quot;Log likelihood&quot;,
+     xlim=c(-.5,.7),ylim=c(max(bc$y)-40,max(bc$y)))
+abline(h=cutoff,lty=2)</code></pre></details><figure><img src="figures/ch06-q6b2.png" alt="变换参数的轮廓对数似然及区间界限" loading="lazy"><figcaption>变换参数的轮廓对数似然及区间界限</figcaption></figure><p>（2）估计值约 0.11，区间约为 [0，0.22]。取便于解释的对数变换，与第 5 题对照。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>lg &lt;- lm(log(medv)~.,boston_base)
+par(mfrow=c(1,3))
+plot(lg,which=c(1,2,3),id.n=0,ask=FALSE)</code></pre></details><figure><img src="figures/ch06-q6b4.png" alt="对数响应模型的诊断图" loading="lazy"><figcaption>对数响应模型的诊断图</figcaption></figure><p>变换后部分弯曲有所减弱，尾部仍有偏离。其他条件不变时，解释变量增加一单位，对应的条件几何均值乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(b_j)</annotation></semantics></math>。两种残差尺度不同，不能直接比较平方和。</p><p>（3）（4）在原尺度上固定候选范围，分别从空模型和完整模型出发。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>null &lt;- lm(medv~1,boston_base)
+fw &lt;- step(null,scope=formula(f),direction=&quot;forward&quot;,trace=0)
+bw &lt;- step(f,direction=&quot;backward&quot;,trace=0)
+both &lt;- step(f,direction=&quot;both&quot;,trace=0)
+lapply(list(fw,bw,both),function(a)
+  list(names(coef(a)),c(summary(a)$adj.r.squared,AIC(a))))</code></pre></details><pre tabindex="0" class="output"><code>[[1]]
+[[1]][[1]]
+ [1] &quot;(Intercept)&quot; &quot;lstat&quot;       &quot;rm&quot;          &quot;ptratio&quot;
+ [5] &quot;dis&quot;         &quot;nox&quot;         &quot;chas&quot;        &quot;zn&quot;
+ [9] &quot;crim&quot;        &quot;rad&quot;         &quot;tax&quot;
+
+[[1]][[2]]
+[1]    0.728873 3033.944058
+
+
+[[2]]
+[[2]][[1]]
+ [1] &quot;(Intercept)&quot; &quot;crim&quot;        &quot;zn&quot;          &quot;chas&quot;
+ [5] &quot;nox&quot;         &quot;rm&quot;          &quot;dis&quot;         &quot;rad&quot;
+ [9] &quot;tax&quot;         &quot;ptratio&quot;     &quot;lstat&quot;
+
+[[2]][[2]]
+[1]    0.728873 3033.944058
+
+
+[[3]]
+[[3]][[1]]
+ [1] &quot;(Intercept)&quot; &quot;crim&quot;        &quot;zn&quot;          &quot;chas&quot;
+ [5] &quot;nox&quot;         &quot;rm&quot;          &quot;dis&quot;         &quot;rad&quot;
+ [9] &quot;tax&quot;         &quot;ptratio&quot;     &quot;lstat&quot;
+
+[[3]][[2]]
+[1]    0.728873 3033.944058</code></pre><p>三法均删除 indus 和 age，调整决定系数约为 0.729。逐步搜索只比较路径上的相邻模型，不能由此证明已找到全部 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>12</mn></msup><annotation encoding="application/x-tex">2^{12}</annotation></semantics></math> 个子集中的最优者。</p>
+<a class="readpdf" href="ch06.pdf#page=6" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q07" class="problem">
+<h2><a href="#q07">第 7 题</a>岭回归</h2>
+<div class="prompt"><p>利用波士顿住房价格数据，分析多重共线性对回归参数估计的影响，并采用岭回归方法进行处理。</p>
+<p>（1）计算各解释变量之间的相关系数，绘制相关系数矩阵图，初步判断哪些解释变量之间存在较强的线性相关关系。仅根据两两相关系数能否判断模型中是否存在多重共线性？</p>
+<p>（2）以财产税率（<code>tax</code>）为被解释变量，以其余 11 个候选解释变量为解释变量建立辅助回归模型。根据该模型的决定系数计算 <code>tax</code> 的方差膨胀因子和容忍度，并与 <code>car</code> 包中 <code>vif()</code> 函数的计算结果进行比较。</p>
+<p>（3）计算第 3 题所建立模型中各解释变量的方差膨胀因子，结合回归参数估计量的协方差矩阵，说明多重共线性对偏回归系数估计精度及显著性检验的影响。</p>
+<p>（4）对解释变量进行标准化处理，建立岭回归模型，绘制岭迹图，观察随着岭参数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> 的增大，各回归系数估计值的变化规律。</p>
+<p>（5）采用 10 折交叉验证选择岭参数，比较 <code>lambda.min</code> 和 <code>lambda.1se</code> 对应的岭参数、回归系数及交叉验证误差，并说明两种参数选择方法的区别。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）去掉截距列，按原变量顺序画相关矩阵。即使两两相关不大，某列也可能被其他多列的线性组合近似表示。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>xx &lt;- X[,-1]
+C &lt;- cor(xx)
+par(mar=c(4,5,1,1))
+image(1:12,1:12,C,col=gray.colors(40,start=.98,end=.1),
+      axes=FALSE,xlab=&quot;&quot;,ylab=&quot;&quot;,zlim=c(-1,1))
+axis(1,1:12,colnames(xx),las=2,cex.axis=.75)
+axis(2,1:12,colnames(xx),las=2,cex.axis=.72)</code></pre></details><figure><img src="figures/ch06-q7b1.png" alt="解释变量相关矩阵（颜色由浅至深表示相关系数由负至正）" loading="lazy"><figcaption>解释变量相关矩阵（颜色由浅至深表示相关系数由负至正）</figcaption></figure><p>（2）（3）将 tax 对其余 11 个变量回归，容忍度为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msubsup><mi>R</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">1-R_j^2</annotation></semantics></math>，其倒数为方差膨胀因子。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>aux &lt;- lm(tax~.,as.data.frame(xx))
+r2 &lt;- summary(aux)$r.squared
+c(C[&quot;tax&quot;,&quot;rad&quot;],r2,1-r2,1/(1-r2))
+car::vif(f)</code></pre></details><pre tabindex="0" class="output"><code>[1] 0.910228 0.888916 0.111084 9.002158
+   crim      zn   indus    chas     nox      rm     age     dis
+1.76749 2.29846 3.98718 1.07117 4.36909 1.91253 3.08823 3.95404
+    rad     tax ptratio   lstat
+7.44530 9.00216 1.79706 2.87078 </code></pre><p>tax 与 rad 的相关系数约为 0.910。其余条件相同时，tax 的估计方差被放大约 9 倍，标准误约为原来的 3 倍，单项显著性更难检出。</p><p>（4）对标准化解释变量的系数施加平方和惩罚，截距不受惩罚。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>path &lt;- glmnet::glmnet(scale(xx),y,alpha=0,standardize=FALSE)
+matplot(log(path$lambda),t(as.matrix(path$beta)),type=&quot;l&quot;,
+        col=1,xlab=&quot;log(lambda)&quot;,ylab=&quot;Coefficient&quot;)
+abline(h=0,lty=3)</code></pre></details><figure><img src="figures/ch06-q7b6.png" alt="标准化后的岭迹图" loading="lazy"><figcaption>标准化后的岭迹图</figcaption></figure><p>（5）采用与正文相同的折号。在每折内部标准化，按验证均方误差选择参数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>set.seed(20260715)
+fold &lt;- sample(rep(1:10,length.out=n))
+cv &lt;- glmnet::cv.glmnet(xx,y,alpha=0,foldid=fold,standardize=TRUE)
+lam &lt;- c(cv$lambda.min,cv$lambda.1se)
+cbind(lambda=lam,RMSE=sqrt(cv$cvm[match(lam,cv$lambda)]))
+as.matrix(coef(cv,s=lam))</code></pre></details><pre tabindex="0" class="output"><code>       lambda    RMSE
+[1,] 0.677765 4.97472
+[2,] 3.969686 5.26413
+              s=0.677765  s=3.969686
+(Intercept)  32.75114945 24.41784644
+crim         -0.10033626 -0.07704719
+zn            0.03282792  0.02023527
+indus        -0.04416578 -0.07346540
+chas          3.03907830  2.85340824
+nox         -12.71594624 -5.87866443
+rm            3.89971111  3.57688841
+age          -0.00187891 -0.00745549
+dis          -1.12649530 -0.51575661
+rad           0.13951629  0.02326797
+tax          -0.00619799 -0.00329424
+ptratio      -0.84252256 -0.66662320
+lstat        -0.49401902 -0.35882594</code></pre><p>最小误差对应约 0.678，一倍标准误规则在允许范围内取最大的参数，约 3.970。后者收缩较强，误差由约 4.975 增至 5.264。随惩罚增大，系数整体趋向零，单个系数未必单调。</p>
+<a class="readpdf" href="ch06.pdf#page=9" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q08" class="problem">
+<h2><a href="#q08">第 8 题</a>成分法</h2>
+<div class="prompt"><p>利用波士顿住房价格数据，分别建立主成分回归模型和偏最小二乘回归模型。</p>
+<p>（1）简述主成分回归与偏最小二乘回归的基本思想，说明两种方法在提取成分时所利用的信息有何不同。</p>
+<p>（2）对解释变量进行标准化处理，分别计算各主成分的方差贡献率和累计方差贡献率。若要求累计方差贡献率达到 90%，至少应保留几个主成分？</p>
+<p>（3）采用相同的 10 折交叉验证划分，分别绘制主成分回归和偏最小二乘回归的预测均方根误差随成分个数变化的曲线，并据此选择适当的成分个数。比较按照累计方差贡献率和交叉验证误差选择主成分个数的结果，说明二者可能存在差异的原因。</p>
+<p>（4）在相同的数据划分和评价指标下，比较普通最小二乘回归、岭回归、主成分回归和偏最小二乘回归的交叉验证误差，结合各方法的特点对结果进行分析。</p>
+<p>（5）在交叉验证过程中，为什么应当利用每一折的训练数据进行标准化和成分提取？利用交叉验证选择岭参数或成分个数后，为什么还需要对最终选定模型的预测能力进行独立评价？</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）（2）主成分回归先寻找解释变量变异最大的正交方向，再用成分回归。偏最小二乘提取方向时同时利用响应信息。标准化后按各特征值占总和的比例计算贡献率。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>ev &lt;- prcomp(xx,scale.=TRUE)$sdev^2
+p &lt;- ev/sum(ev)
+cbind(p,cumulative=cumsum(p))
+which(cumsum(p)&gt;=.90)[1]</code></pre></details><pre tabindex="0" class="output"><code>               p cumulative
+ [1,] 0.49225715   0.492257
+ [2,] 0.11667186   0.608929
+ [3,] 0.09839138   0.707320
+ [4,] 0.07120348   0.778524
+ [5,] 0.06686240   0.845386
+ [6,] 0.04468200   0.890068
+ [7,] 0.03300880   0.923077
+ [8,] 0.02316465   0.946242
+ [9,] 0.01876363   0.965005
+[10,] 0.01551715   0.980522
+[11,] 0.01418398   0.994706
+[12,] 0.00529354   1.000000
+[1] 7</code></pre><p>（3）以相同折号进行十折验证。每一折的均值、标准差和方向均由训练部分估计。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>seg &lt;- split(seq_len(n),fold)
+pc &lt;- pls::pcr(medv~.,data=boston_base,scale=TRUE,
+               validation=&quot;CV&quot;,segments=seg,ncomp=12)
+pl &lt;- pls::plsr(medv~.,data=boston_base,scale=TRUE,
+                validation=&quot;CV&quot;,segments=seg,ncomp=12)
+err &lt;- function(g) drop(pls::RMSEP(g,estimate=&quot;CV&quot;)$val)[-1]
+E &lt;- cbind(PCR=err(pc),PLS=err(pl))
+apply(E,2,which.min)
+c(OLS=E[12,1],ridge=sqrt(min(cv$cvm)),apply(E,2,min))</code></pre></details><pre tabindex="0" class="output"><code>PCR PLS
+ 12  10
+    OLS   ridge     PCR     PLS
+4.94902 4.97472 4.94902 4.94885 </code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>matplot(1:12,E,type=&quot;b&quot;,col=1,pch=c(1,2),xlab=&quot;Components&quot;,
+        ylab=&quot;RMSE&quot;)
+legend(&quot;topright&quot;,colnames(E),lty=1:2,pch=1:2)</code></pre></details><figure><img src="figures/ch06-q8b4.png" alt="两种成分回归的十折验证误差" loading="lazy"><figcaption>两种成分回归的十折验证误差</figcaption></figure><p>（4）（5）前 7 个主成分累计贡献率已超过 90%，但并未用到房价信息。按预测误差分别选 12 和 10 个成分。全成分回归与最小二乘等价，二者和偏最小二乘误差均约 4.95，岭回归略大。若先用全样本提取成分，就会让验证数据参与训练。调参后的误差还应另用独立样本或嵌套验证评估。</p>
+<a class="readpdf" href="ch06.pdf#page=11" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q09" class="problem">
+<h2><a href="#q09">第 9 题</a>配合比验证</h2>
+<div class="prompt"><p>某混凝土生产企业拟利用已有试验数据，根据各种材料的用量和混凝土的龄期预测抗压强度，为新配合比的设计和试验方案的选择提供参考。利用第 6.7 节的混凝土抗压强度数据，完成下列分析。</p>
+<p>（1）对各变量进行描述性统计分析，检查数据中的缺失值和重复记录，绘制必要的统计图形，分析各材料用量及龄期与抗压强度之间的关系。</p>
+<p>（2）按照第 6.7 节的数据划分方法，将全部观测随机划分为训练集和验证集。利用训练集分别建立完整线性模型、逐步回归模型和包含水泥用量二次项、用水量二次项及龄期对数项的扩展回归模型，并对模型进行必要的诊断。</p>
+<p>（3）利用验证集计算各模型的均方根误差、平均绝对误差及验证集决定系数，比较各模型的预测效果。结合回归系数和变量变换的实际含义，分析不同模型预测效果产生差异的原因。</p>
+<p>（4）将 7 种材料用量均相同的观测视为具有相同的配合比，按照第 6.7 节的方法，以配合比为单位重新划分训练集和验证集。重新建立上述 3 个回归模型，并将其预测效果与采用训练集抗压强度均值进行预测的基准模型进行比较。</p>
+<p>（5）比较上述两种数据划分方式的区别。若企业的主要目的是预测新配合比下混凝土的抗压强度，应采用哪一种划分方式评价模型的预测能力？说明理由。</p>
+<p>（6）从按配合比划分得到的验证集中，选取龄期为 28 天的观测记录，利用所选模型预测其抗压强度，并分析预测误差的分布情况。结合实际工程要求，讨论利用该模型进行配合比设计时还需要考虑哪些因素。</p>
+<p>根据上述分析结果，撰写一份简要的统计分析报告，说明模型选择的依据、预测效果及模型的适用范围，并对企业的后续试验提出建议。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>（1）以试件记录为单位，前 7 列为材料用量，第 8 列为龄期，第 9 列为抗压强度。先检查数值范围、缺失及重复。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>D &lt;- concrete_data
+t(sapply(D,function(v) c(min=min(v),avg=mean(v),
+  sd=sd(v),max=max(v),NAcount=sum(is.na(v)))))
+c(sum(duplicated(D)),sum(duplicated(D[1:8])))</code></pre></details><pre tabindex="0" class="output"><code>                           min       avg        sd       max
+cement               102.00000 281.16563 104.50714  540.0000
+blast_furnace_slag     0.00000  73.89549  86.27910  359.4000
+fly_ash                0.00000  54.18714  63.99647  200.1000
+water                121.75000 181.56636  21.35557  247.0000
+superplasticizer       0.00000   6.20311   5.97349   32.2000
+coarse_aggregate     801.00000 972.91859  77.75382 1145.0000
+fine_aggregate       594.00000 773.57888  80.17543  992.6000
+age                    1.00000  45.66214  63.16991  365.0000
+compressive_strength   2.33181  35.81784  16.70568   82.5992
+                     NAcount
+cement                     0
+blast_furnace_slag         0
+fly_ash                    0
+water                      0
+superplasticizer           0
+coarse_aggregate           0
+fine_aggregate             0
+age                        0
+compressive_strength       0
+[1] 25 34</code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(2,4),mar=c(2.7,2.4,.5,.3),mgp=c(1.4,.4,0),
+    cex.axis=.75,cex.lab=.8)
+for(i in 1:8) plot(D[[i]],D[[9]],pch=16,cex=.32,
+  xlab=c(&quot;Cement&quot;,&quot;Slag&quot;,&quot;Fly ash&quot;,&quot;Water&quot;,&quot;Admixture&quot;,
+         &quot;Coarse&quot;,&quot;Fine&quot;,&quot;Age&quot;)[i],ylab=&quot;MPa&quot;)</code></pre></details><figure><img src="figures/ch06-q9b2.png" alt="各材料用量、龄期与抗压强度的散点图" loading="lazy"><figcaption>各材料用量、龄期与抗压强度的散点图</figcaption></figure><p>水泥用量较大时强度通常较高，用水量较大时往往较低。骨料用量与强度的边际关系较分散，龄期效应有弯曲。重复记录应先核实是否为试验重复。</p><p>（2）（3）先按记录抽取 80%，再按配合比抽取 80%。每次都只用训练集拟合。扩展模型保留原变量，并加入两个平方项和龄期对数。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>set.seed(20260715)
+id &lt;- sample(nrow(D),floor(.8*nrow(D)))
+key &lt;- apply(D[1:7],1,paste,collapse=&quot;|&quot;)
+set.seed(20261022)
+u &lt;- unique(key)
+bykey &lt;- key %in% sample(u,floor(.8*length(u)))
+stopifnot(length(intersect(key[bykey],key[!bykey]))==0L)
+c(train=length(id),valid=nrow(D)-length(id),
+  shared=length(intersect(key[id],key[-id])),
+  train_mix=sum(bykey),valid_mix=sum(!bykey))
+add_concrete_features &lt;- function(data) {
+  transform(data,cement_sq=cement^2,log_age=log(age),
+            water_sq=water^2)
+}
+compare &lt;- function(tr,va) {
+  f0 &lt;- lm(compressive_strength~.,tr)
+  f1 &lt;- step(f0,direction=&quot;both&quot;,trace=0)
+  f2 &lt;- lm(compressive_strength~.,add_concrete_features(tr))
+  actual &lt;- va$compressive_strength
+  pr &lt;- cbind(base=mean(tr$compressive_strength),
+    full=predict(f0,va),step=predict(f1,va),
+    ext=predict(f2,add_concrete_features(va)))
+  e &lt;- actual-pr
+  sst &lt;- sum((actual-mean(actual))^2)
+  rbind(RMSE=sqrt(colMeans(e^2)),MAE=colMeans(abs(e)),
+        R2=1-colSums(e^2)/sst)
+}
+compare(D[id,],D[-id,])
+compare(D[bykey,],D[!bykey,])
+coef(concrete_extended_lm)</code></pre></details><pre tabindex="0" class="output"><code>    train     valid    shared train_mix valid_mix
+      824       206       114       823       207
+            base      full      step      ext
+RMSE 16.08343784 10.974762 10.974762 7.002737
+MAE  12.92060184  8.663623  8.663623 5.533234
+R2   -0.00322498  0.532878  0.532878 0.809815
+           base      full      step      ext
+RMSE 17.9525593 10.679298 10.727188 6.975686
+MAE  14.1142077  8.553256  8.576855 5.528737
+R2   -0.0093635  0.642826  0.639615 0.847606
+       (Intercept)             cement blast_furnace_slag
+      -7.27593e+01        1.99190e-01        1.25992e-01
+           fly_ash              water   superplasticizer
+       1.02492e-01       -4.64070e-01        3.39082e-02
+  coarse_aggregate     fine_aggregate                age
+       3.59934e-02        4.24178e-02       -3.62094e-02
+         cement_sq            log_age           water_sq
+      -9.30925e-05        1.01923e+01        9.48856e-04 </code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>par(mfrow=c(1,3))
+for(item in concrete_candidates) {
+  a &lt;- item$model
+  plot(fitted(a),resid(a),cex=.45,xlab=&quot;Fitted&quot;,ylab=&quot;Residual&quot;)
+  abline(h=0,lty=2)
+  lines(lowess(fitted(a),resid(a)))
+}</code></pre></details><figure><img src="figures/ch06-q9b6.png" alt="按记录划分时三种模型的训练残差图" loading="lazy"><figcaption>按记录划分时三种模型的训练残差图</figcaption></figure><p>（4）（5）将残差平方和除以验证集的总离差平方和，再用 1 减去该比值即得验证集决定系数。扩展模型允许水泥和用水的边际效应随用量改变，也允许龄期效应随时间减弱。按行划分时相同配合比可能跨组，新配合比预测应侧重按组验证。</p><p>（6）取 28 天子集，用实测值减去预测值。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>d28 &lt;- subset(recipe_validation,age==28)
+e &lt;- d28$compressive_strength -
+  predict(recipe_extended_lm,add_concrete_features(d28))
+c(n=length(e),bias=mean(e),RMSE=sqrt(mean(e^2)))
+quantile(e)</code></pre></details><pre tabindex="0" class="output"><code>        n      bias      RMSE
+89.000000 -0.604162  7.136485
+       0%       25%       50%       75%      100%
+-14.90429  -5.19181  -2.15988   4.14480  19.29893 </code></pre><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>hist(e,xlab=&quot;Error (MPa)&quot;,main=&quot;&quot;)
+abline(v=0,lty=2)</code></pre></details><figure><img src="figures/ch06-q9b10.png" alt="验证集中龄期为 28 天的预测误差" loading="lazy"><figcaption>验证集中龄期为 28 天的预测误差</figcaption></figure><p>1030 行中完整重复 25 行，解释变量重复 34 行。随机划分下扩展模型 RMSE、MAE、验证 R² 为 7.003、5.533、0.810，按配合比分组为 6.976、5.529、0.848，优于两种线性模型。新配合比应优先看分组验证。28 天 89 条，实测减预测平均－0.604 MPa，RMSE 为 7.136 MPa。还需检查耐久性、成本与试配结果。</p><p>负的平均误差表示略有高估。对接近设计下限的新配合比，宜安排独立试配和强度检验，不能直接按点预测投产。</p>
+<a class="readpdf" href="ch06.pdf#page=13" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section><section id="q10" class="problem">
+<h2><a href="#q10">第 10 题</a>辅助建模</h2>
+<div class="prompt"><p>利用人工智能（AI）辅助完成第 9 题中的混凝土抗压强度预测问题，比较不同提问方式对统计分析结果的影响。</p>
+<p>（1）在同一人工智能模型的两个独立对话中，分别提供相同的混凝土抗压强度数据及研究背景。第一次仅提出预测混凝土抗压强度的要求，由人工智能自行选择分析方法。第二次结合本章所学知识，进一步明确预测对象、变量选择、模型诊断、按配合比划分数据及预测效果评价等要求。</p>
+<p>（2）比较两次分析所采用的回归模型、变量处理方法、训练集与验证集的划分方式及预测评价指标，判断其是否符合实际研究目的。</p>
+<p>（3）利用 R 语言独立复核两次分析中的主要计算结果，检查是否存在回归系数解释不当、验证数据提前参与模型建立、不同响应尺度下的预测误差直接比较等问题。</p>
+<p>（4）结合第 9 题的分析结果，评价两次人工智能辅助分析的合理性，说明统计学专业知识在人工智能辅助数据分析中的作用。</p>
+<p>保留所使用的人工智能平台、模型名称、使用日期、完整提问内容及原始回答，撰写对比分析报告。评价应以实际分析结果为依据，不预先假定某种提问方式能够获得更好的结果。相关数据、实践指南及记录模板见<a href="../downloads/ch06.zip">本章配套实践材料（本章实验包）</a>。无法使用人工智能工具时，可独立完成模型建立、结果复核与评价。</p></div>
+<details class="answer"><summary><span>参考答案</span></summary><div class="solution"><p>初次可只要求“依据配合比及龄期预测混凝土强度”。另一次限定预测对象为从未参加拟合的配合比，要求分组留出、设置基准并在原单位下报告误差。分别保存数据版本、模型、日期和完整回答。</p><details class="snippet"><summary>查看 R 代码</summary><button class="copy">复制代码</button><pre tabindex="0" class="program"><code>c(row_split=sum(key[-id]%in%key[id]),
+  group_split=sum(key[!bykey]%in%key[bykey]))
+compare(recipe_training,recipe_validation)</code></pre></details><pre tabindex="0" class="output"><code>  row_split group_split
+        159           0
+           base      full      step      ext
+RMSE 17.9525593 10.679298 10.727188 6.975686
+MAE  14.1142077  8.553256  8.576855 5.528737
+R2   -0.0093635  0.642826  0.639615 0.847606</code></pre><p>固定七项材料定义和划分规则，对照两次回答中的训练样本、特征构造与误差。核查相同配合比有无跨组、是否用验证集选模型。保留原始提示和输出，以第 9 题的同一验证集复算。</p><p>例如，含水泥二次项时，水泥用量的边际效应为一次项系数加上两倍二次项系数与当前用量的乘积。将一次项误读为固定增量，或把对数尺度的误差与 MPa 直接比较，均应更正。</p>
+<a class="readpdf" href="ch06.pdf#page=17" target="_blank" rel="noopener">查看本题所在 PDF 页 ↗</a></div></details>
+</section></div></div>
+<div class="next"><a href="ch05.html">← 上一章习题</a><a href="#">回到顶部 ↑</a><a href="ch07.html">下一章习题 →</a></div></main>
+<footer><div class="wrap bar"><span>《应用统计分析与 R 语言实战》　汪建均　庄亮亮 编著</span><a href="../index.html#updates">版本与勘误</a><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues/new">反馈问题 ↗</a></div></footer></body></html>
