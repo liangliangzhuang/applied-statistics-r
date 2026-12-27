@@ -70,15 +70,46 @@ function car(n){
  $('.plot b').style.cssText=n?'left:12.06%;right:8.94%;background:#c65223':'left:44.5%;right:41.38%';
  $('#mpg').textContent='点估计为 21.25。'+(n?'单辆车的 95% 预测区间为 14.93 至 27.57，还需考虑个体差异。':'同等车重下平均燃油效率的 95% 置信区间为 20.12 至 22.38。')+'模型基于 mtcars 历史车型。';
 }
-function chapter(n,j){
- const c=course[n-1], active=j||c.sec, links=c.sections.map((name,k)=>{
+function practicePrompt(item){
+ return '<h4>先想一想</h4><p>'+esc(item.task)+'</p><h4>动手验证</h4><ol>'+
+  item.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>';
+}
+function practiceReview(item,label=''){
+ const table=item.table, example=item.counterexample;
+ let answer='';
+ if(table){
+  const heads=table[0].map(x=>'<th scope="col">'+esc(x)+'</th>').join('');
+  const rows=table.slice(1).map(row=>'<tr><th scope="row">'+esc(row[0])+'</th>'+
+   row.slice(1).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
+  answer='<div class="table-scroll" role="region" tabindex="0" aria-label="参考结果对照表"><table><thead><tr>'+
+   heads+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+ }
+ answer+='<p>'+esc(item.reference)+'</p>';
+ if(example)answer+='<p class="caution"><strong>'+esc(example.warning)+'</strong></p><pre tabindex="0"><code>'+
+  esc(example.code)+'</code></pre><p>'+esc(example.explain)+'</p>';
+ return '<details class="hint"><summary>'+label+'查看操作提示</summary><p>'+esc(item.hint)+'</p></details>'+
+  '<details class="reference"><summary>'+label+'查看参考结果与解释</summary>'+answer+'</details>';
+}
+function practice(c){
+ const options=c.scenarios;
+ const prompt=options?'<p class="choice">'+esc(c.task)+'</p>'+options.map((s,i)=>
+  '<h4 class="scenario">'+esc(s.title)+'</h4>'+practicePrompt(s)+
+  (i===1?'<a href="#cases">前往综合案例核对工艺比较 →</a>':'')).join(''):practicePrompt(c);
+ const review=options?options.map(s=>practiceReview(s,esc(s.title.split('　')[0])+'　')).join(''):practiceReview(c);
+ return '<div class="task" id="task-'+c.id+'" tabindex="-1"><div class="eyebrow">统计思考与实践　/　practice.R</div>'+
+  '<h3>'+esc(c.name)+'</h3>'+prompt+
+  '<p class="run-note">先写下判断。打开本章实验包中的 <code>course.Rproj</code>，在新会话中独立运行 <code>practice.R</code>，无须先运行 <code>start.R</code>。</p>'+
+  code(c.starter,'查看起始代码')+'<h4>解释结果</h4><p>'+esc(c.submit)+'</p>'+review+'</div>';
+}
+function chapter(c,j){
+ const n=+c.id.slice(2), active=j||c.sec, links=c.sections.map((name,k)=>{
    const a=k+1;
-   return '<a '+(active===a?'aria-current="location"':'')+' href="#'+c.id+'-s'+pad(a)+'"><b>'+n+'.'+a+'</b><span>'+name+(c.sec===a?' <small>练习</small>':'')+'</span></a>';
+   return '<a '+(active===a?'aria-current="location"':'')+' href="#'+c.id+'-s'+pad(a)+'"><b>'+n+'.'+a+'</b><span>'+name+(c.sec===a?' <small>实践</small>':'')+'</span></a>';
  }).join('');
  const [start,end,text]=c.snippets[active-1];
- const task=c.sec===active?'<div class="task"><div class="eyebrow">动手练习　/　practice.R</div><h3>'+c.name+'</h3><p>'+esc(c.task)+'</p>'+code(c.starter,'查看练习起始代码')+'</div>':'';
- const extra=n===5&&active===4?intervals():n===13&&active===2?'<p><a href="monitor/index.html">打开宏观经济监测交互图 ↗</a>　<a href="downloads/macro-shiny.zip" download>下载 Shiny 项目 ↓</a></p>':n===13&&active===3?'<p><a href="#cases">比较 A–H 与 B–H 两种工艺 →</a>　实验包中的 confirmation/pairs.csv 是空白记录表。</p>':'';
- return '<div class="wrap inner"><a class="back" href="#chapters">← 全部章节</a><div class="title"><div><div class="kicker">第 '+n+' 章</div><h1>'+c.title+'</h1></div>'+zip(c.id,'本章实验包')+'</div><p class="lead">'+c.question+'</p><div class="related"><a href="exercises/'+c.id+'.html">本章习题与答案（'+counts[n-1]+' 题） →</a><a href="#slides-'+c.id+'">教学课件 <small>待发布</small></a></div>'+
+ const task=c.sec===active?practice(c):'';
+ const extra=n===5&&active===4?intervals():n===13&&active===2?'<p><a href="monitor/index.html">打开宏观经济监测交互图 ↗</a>　<a href="downloads/macro-shiny.zip" download>下载 Shiny 项目 ↓</a></p>':n===13&&active===3?'<p><a href="#cases">比较 A–H 与 B–H 两种工艺 →</a>　实验包中的 confirmation/pairs.csv 是空白记录表。 <a href="#ch13-s02">返回本章实践 →</a></p>':'';
+ return '<div class="wrap inner"><a class="back" href="#chapters">← 全部章节</a><div class="title"><div><div class="kicker">第 '+n+' 章</div><h1>'+c.title+'</h1></div>'+zip(c.id,'本章实验包')+'</div><p class="lead">'+esc(c.question)+'</p><div class="related"><a href="exercises/'+c.id+'.html">本章习题与答案（'+counts[n-1]+' 题） →</a><a href="#slides-'+c.id+'">教学课件 <small>待发布</small></a></div>'+
  '<div class="lesson"><aside><h3>本章内容</h3>'+links+'</aside><section><h2>'+n+'.'+active+'　'+c.sections[active-1]+'</h2>'+extra+task+
  '<h3>上机准备</h3><p>完整解压后，用 RStudio 打开本章的 <code>course.Rproj</code>。在新会话中先运行 <code>start.R</code> 的准备段，再按节顺序执行。</p>'+
  '<p><b>本章资料　</b>'+esc(c.data)+'</p><p><b>所需扩展包　</b>'+(c.packages.join('、')||'主脚本只需 R 自带程序包')+'</p>'+
@@ -110,13 +141,38 @@ document.addEventListener('click',async e=>{
   setTimeout(()=>b.textContent='复制代码',2000);
  }
 });
+const practiceKey=/^practice-(ch(?:0[1-9]|1[0-3]))$/;
+function hasPractice(c){
+ if(!c?.name||!c.task||!c.starter||!c.submit||!Number.isInteger(c.sec))return false;
+ if(!c.sections?.[c.sec-1]||!c.snippets?.[c.sec-1])return false;
+ const tasks=c.scenarios||[c];
+ return Array.isArray(tasks)&&tasks.length>0&&tasks.every(item=>
+  item?.task&&Array.isArray(item.steps)&&item.steps.length&&item.hint&&item.reference);
+}
+function locatePractice(task){
+ // Limit the gap to the task margin so the previous heading stays behind the sticky header.
+ requestAnimationFrame(()=>{
+  if(!task.isConnected)return;
+  const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+  const bottom=$('header').getBoundingClientRect().bottom;
+  const gap=Math.min(inset-bottom,parseFloat(getComputedStyle(task).marginTop));
+  task.focus({preventScroll:true});
+  window.scrollTo(0,window.scrollY+task.getBoundingClientRect().top-bottom-Math.max(8,gap));
+ });
+}
 function route(){
  const key=location.hash.slice(1)||'home', m=key.match(/^ch(\d{2})(?:-s(\d{2}))?$/), a=key.match(/^appa(?:-s0([1-6]))?$/);
+ const entry=key.match(practiceKey);
+ const c=entry?course.find(item=>item.id===entry[1]):m&&course[+m[1]-1];
  let nav=key, target='', heading='';
- if(m&&course[+m[1]-1]&&(!m[2]||course[+m[1]-1].sections[+m[2]-1])){
-  main.innerHTML=chapter(+m[1],+m[2]); nav='chapters';heading=course[+m[1]-1].title;
+ if(entry&&!hasPractice(c)){
+  nav='chapters';heading='统计思考与实践';
+  main.innerHTML='<div class="wrap inner"><h1>'+heading+'</h1><p>'+entry[1]+' 的实践数据或小节配置不完整。</p><a href="#chapters">返回章节目录</a></div>';
+ }else if(entry||(m&&c&&(!m[2]||c.sections[+m[2]-1]))){
+  main.innerHTML=chapter(c,entry?c.sec:+m[2]); nav='chapters';heading=c.title;
   if($('#mpg'))car(0);
-  if(m[2]&&matchMedia('(max-width:800px)').matches) target='.lesson section';
+  if(entry)target='#task-'+c.id;
+  else if(m[2]&&matchMedia('(max-width:800px)').matches) target='.lesson section';
  }else if(a){
   main.innerHTML='<div class="wrap inner beginner">'+back+$('#first').innerHTML+'</div>';heading='第一次使用 R';nav='chapters';
   if(a[1])target='#step'+a[1];
@@ -133,7 +189,11 @@ function route(){
  document.body.classList.toggle('homepage',nav==='home');
  document.title=(heading?heading+' · ':'')+'应用统计分析与 R 语言实战 · 教材配套资源';
  document.querySelectorAll('nav a').forEach(link=>{if(link.hash==='#'+nav)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
- if(target)$(target).scrollIntoView({block:nav==='slides'?'center':'start'});else window.scrollTo(0,0);
+ if(entry&&target)locatePractice($(target));
+ else if(target)$(target).scrollIntoView({block:nav==='slides'?'center':'start'});else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+window.addEventListener('pageshow',e=>{
+ if(e.persisted&&practiceKey.test(location.hash.slice(1)))route();
+});
 route();

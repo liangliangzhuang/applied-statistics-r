@@ -262,3 +262,32 @@ nav{gap:clamp(18px,2.1vw,36px)}
  .workbook h1{font-size:25px}
 }
 .problem p:has(math[display="inline"]){max-width:100%;overflow-x:auto}
+
+/* 统计思考与实践 */
+.task h4{color:var(--teal);font-size:1em;line-height:1.55;margin:1.1em 0 .3em}
+.task .scenario{border-top:1px solid var(--line);padding-top:1em;color:var(--navy);font-size:1.08em}
+.task .choice{margin:.4em 0;color:var(--teal);font-weight:600}
+.task ol{list-style:decimal;padding-left:1.55em;margin:.4em 0}
+.task li{padding:0}
+.task li::marker{color:var(--teal);font-weight:600}
+.task li+li{margin-top:.25em}
+.task .run-note{margin:1em 0 .4em;color:var(--muted);font-size:.94em}
+.task :is(.hint,.reference) summary{padding-right:16px}
+.task details p{margin:0 0 1em}
+.task details:last-child{margin-bottom:0}
+.task .reference .caution{color:#983f1c;margin:1em 0 .4em}
+.task .reference pre{margin-bottom:.8em}
+.task .table-scroll{overflow-x:auto;margin:0 16px 1em}
+.task table{width:100%;font-size:.92em;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+.task th,.task td{text-align:right;padding:.5em .75em;border-bottom:1px solid var(--line)}
+.task th:first-child{text-align:left}
+.task thead{background:var(--pale);color:var(--navy)}
+.task tbody th{font-weight:500}
+.task pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){
+ .task{padding:16px}
+ .task .eyebrow{letter-spacing:.04em}
+ .task summary{padding-left:12px}
+ .task .copy{right:8px}
+ .task pre{padding:12px;font-size:14px}
+}
