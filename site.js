@@ -44,19 +44,26 @@ function wool(n){
   $('#wool').textContent='估计减少 '+(n?'5.22 次，Tukey 95% 同时置信区间为 −10.08 至 20.53 次。':'−0.56 次，Tukey 95% 同时置信区间为 −15.86 至 14.75 次。')+'区间下限未超过 5 次，仍需独立确认。';
 }
 const counts = [10, 13, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11];
+const slidePages = {
+ ch02:75, ch03:62, ch04:68, ch05:70, ch06:99, ch07:93,
+ ch08:78, ch09:82, ch10:82, ch11:59, ch12:79, ch13:84
+};
+const slidePDF = id => 'slides/'+id+'.pdf';
 function resources(slides){
  const heading=slides?'教学课件':'习题与答案';
  const full=slides?'':'<a class="fill" href="exercises/all.pdf" download>'+download+'下载全书习题与答案 PDF</a>';
- const intro=slides?'PPT 课件将按章陆续发布。现在可以先进入对应章节，查看上机代码与实验资料。':'全书 135 道题，每题后附参考答案。';
+ const intro=slides?'点击章名在线阅读课堂版 PDF，或下载课件离线学习。':'全书 135 道题，每题后附参考答案。';
  return '<section class="wrap inner resources"><div class="kicker">教材配套资源</div><div class="title"><h1>'+heading+'</h1>'+full+'</div><p>'+intro+'</p><div class="shelf">'+course.map((c,i)=>{
-  const href=slides?'#'+c.id:'exercises/'+c.id+'.html';
-  const label=slides?'课件待发布':counts[i]+' 道题';
-  const action=slides?'<a href="'+href+'">按章学习 →</a>':'<a href="exercises/'+c.id+'.pdf?v=12" download>习题与答案 PDF ↓</a>';
+  const pages=slides && slidePages[c.id];
+  const href=pages?slidePDF(c.id):slides?'#'+c.id:'exercises/'+c.id+'.html';
+  const label=pages?pages+' 页 · PDF':slides?'课件待发布':counts[i]+' 道题';
+  const action=pages?'<a href="'+href+'" download="第'+(i+1)+'章 '+esc(c.title)+'.pdf">下载课件 ↓</a>':
+   slides?'<a href="'+href+'">按章学习 →</a>':'<a href="exercises/'+c.id+'.pdf?v=12" download>习题与答案 PDF ↓</a>';
   return '<div class="shelf-row" id="row-'+c.id+'"><span class="num">'+pad(i+1)+'</span><a class="book-name" href="'+href+'">'+c.title+'</a><small>'+label+'</small>'+action+'</div>';
  }).join('')+'</div></section>';
 }
 function updates(){
-  return '<section class="wrap block" id="updates"><div class="title"><h1>版本与勘误</h1><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues">查看反馈 ↗</a></div><p>2026 年 12 月 24 日　·　资源 v1.2　<a href="exercises/all.pdf">全书习题与答案 PDF</a> 和各章 PDF 均按题号配对排版。</p><p>2026 年 12 月 24 日　·　资源 v1.1　新增 <a href="#exercises">135 道课后习题与分章参考答案</a>，课件单独列在教学课件页。</p><p>2026 年 12 月 24 日　·　资源 v1.0　上线分节代码、上机实验和两项综合案例。数据随实验包保存，宏观指标采用 WDI 2026 年 12 月 16 日快照。</p><p>反馈勘误时请注明章节、页码或脚本行号，以及所用的 R 版本。</p></section>';
+  return '<section class="wrap block" id="updates"><div class="title"><h1>版本与勘误</h1><a href="https://github.com/liangliangzhuang/applied-statistics-r/issues">查看反馈 ↗</a></div><p>2026 年 12 月 28 日　·　新增第 2 至 13 章<a href="#slides">课堂版 PDF 课件</a>，可按章阅读和下载。</p><p>2026 年 12 月 24 日　·　资源 v1.2　<a href="exercises/all.pdf">全书习题与答案 PDF</a> 和各章 PDF 均按题号配对排版。</p><p>2026 年 12 月 24 日　·　资源 v1.1　新增 <a href="#exercises">135 道课后习题与分章参考答案</a>，课件单独列在教学课件页。</p><p>2026 年 12 月 24 日　·　资源 v1.0　上线分节代码、上机实验和两项综合案例。数据随实验包保存，宏观指标采用 WDI 2026 年 12 月 16 日快照。</p><p>反馈勘误时请注明章节、页码或脚本行号，以及所用的 R 版本。</p></section>';
 }
 function code(text,label,open=false){
  return '<details '+(open?'open':'')+'><summary>'+label+'</summary><button class="copy">复制代码</button><pre tabindex="0"><code>'+esc(text)+'</code></pre></details>';
@@ -108,8 +115,9 @@ function chapter(c,j){
  }).join('');
  const [start,end,text]=c.snippets[active-1];
  const task=c.sec===active?practice(c):'';
+ const slides=slidePages[c.id]?'<a href="'+slidePDF(c.id)+'">教学课件（PDF，'+slidePages[c.id]+' 页） →</a>':'<a href="#slides-'+c.id+'">教学课件 <small>待发布</small></a>';
  const extra=n===5&&active===4?intervals():n===13&&active===2?'<p><a href="monitor/index.html">打开宏观经济监测交互图 ↗</a>　<a href="downloads/macro-shiny.zip" download>下载 Shiny 项目 ↓</a></p>':n===13&&active===3?'<p><a href="#cases">比较 A–H 与 B–H 两种工艺 →</a>　实验包中的 confirmation/pairs.csv 是空白记录表。 <a href="#ch13-s02">返回本章实践 →</a></p>':'';
- return '<div class="wrap inner"><a class="back" href="#chapters">← 全部章节</a><div class="title"><div><div class="kicker">第 '+n+' 章</div><h1>'+c.title+'</h1></div>'+zip(c.id,'本章实验包')+'</div><p class="lead">'+esc(c.question)+'</p><div class="related"><a href="exercises/'+c.id+'.html">本章习题与答案（'+counts[n-1]+' 题） →</a><a href="#slides-'+c.id+'">教学课件 <small>待发布</small></a></div>'+
+ return '<div class="wrap inner"><a class="back" href="#chapters">← 全部章节</a><div class="title"><div><div class="kicker">第 '+n+' 章</div><h1>'+c.title+'</h1></div>'+zip(c.id,'本章实验包')+'</div><p class="lead">'+esc(c.question)+'</p><div class="related"><a href="exercises/'+c.id+'.html">本章习题与答案（'+counts[n-1]+' 题） →</a>'+slides+'</div>'+
  '<div class="lesson"><aside><h3>本章内容</h3>'+links+'</aside><section><h2>'+n+'.'+active+'　'+c.sections[active-1]+'</h2>'+extra+task+
  '<h3>上机准备</h3><p>完整解压后，用 RStudio 打开本章的 <code>course.Rproj</code>。在新会话中先运行 <code>start.R</code> 的准备段，再按节顺序执行。</p>'+
  '<p><b>本章资料　</b>'+esc(c.data)+'</p><p><b>所需扩展包　</b>'+(c.packages.join('、')||'主脚本只需 R 自带程序包')+'</p>'+
